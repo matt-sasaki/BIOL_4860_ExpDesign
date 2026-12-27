@@ -136,7 +136,7 @@ Both regular attendance and active participation are essential given the nature 
 Your personal health and well-being are important to all of us at the university.
 
 | Service / Office | Description | Contact |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Counseling Services | Crisis intervention, assessment, referrals, short-term individual counseling and group therapy | \(978\) 934-6800 |
 | UMatter2 | University-wide initiative supporting mental health, including the Togetherall peer-to-peer platform | \(978\) 934-6671 |
 | CLASS Advising | Advising services: goal setting, course selection, SIS functions, major/minor changes, course deletions | \(978\) 934-2936 · Advisement\@uml.edu |
