@@ -146,3 +146,32 @@ R packages needed: `tidyverse`, `broom`, `car`, `marginaleffects`, `lme4`, `lmer
 
 - `execute.freeze: auto` in `_quarto.yml` caches code output so re-rendering the whole site doesn't re-run every chunk unless the source has changed.
 - `.gitignore` excludes `.quarto/`, `.Rproj.user/`, and other local build/session files — `_freeze/` is intentionally *not* ignored, so cached results travel with the repo.
+
+## Releasing weeks to students
+
+Nothing is released automatically. The block of `- "!lectures/weekNN-*.qmd"` /
+`- "!assignments/weekNN-*.qmd"` lines under `project: render:` in `_quarto.yml`
+is the list of **unreleased** content. Currently all weeks (1–14) and the four
+`project-0N-*` checkpoints are listed, so the site shows only the syllabus,
+schedule, and assignments overview.
+
+**To release a week:** delete its two lines (e.g. `week01`), then re-render
+(`quarto render`) and publish `docs/`. That week's slides, tutorial, assignment
+PDF, Data Safari, and downloadable `.qmd` template all appear, and the links
+in the schedule turn on. To hide it again, put the lines back.
+
+What the list controls: which files are rendered, which assignment templates
+are copied to `templates/` (`scripts/build-templates.R`), stale output of
+unreleased files being deleted from `docs/`, and links to unreleased files in
+the schedule/assignments pages becoming plain text (`filters/hide-unreleased.lua`).
+
+Caveats:
+
+- The source `.qmd` files for later weeks are still in the project folder.
+  If the repository is public or students can see it, they can read them. Use a
+  private repo, or publish only the contents of `docs/`.
+- Do not commit `docs/` from a render in which a week was released, if you
+  later hide it again; re-render first and check `docs/`.
+- `code-tools` ("View source") is turned off on the schedule and assignments
+  pages, because it embeds the page's own source text, which names every week.
+- Use the pattern `week04-*` for Data Safari files too (they share the prefix).

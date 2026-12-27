@@ -20,40 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -163,7 +129,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Weekly Schedule</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<h1 class="title">Weekly Schedule</h1>
 <p class="subtitle lead">Spring 2027 · Mondays are lecture, Wednesdays are tutorials</p>
 </div>
 
@@ -191,11 +157,20 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Mondays:</strong> lecture (slides linked below). <strong>Wednesdays:</strong> hands-on tutorial in class, which feeds directly into that week’s assignment. Data Safari exercises appear in Weeks 4, 7, 10, and 13, alongside the regular assignment.</p>
-<p>Each assignment/Data Safari link (e.g.&nbsp;“PS1”) downloads the blank Quarto template (<code>.qmd</code>) — fill it in and render it yourself to produce your submission PDF. Tutorials and slides can be viewed with <strong>Code → View Source</strong> (top right of the page) if you’d like their <code>.qmd</code> source too.</p>
+<p><strong>Mondays:</strong> lecture. <strong>Wednesdays:</strong> hands-on tutorial. Weekly problem sets build on concepts from lecture and tutorial. Data Safari exercises appear in Weeks 4, 7, 10, and 13.</p>
+<p>Each assignment/Data Safari link (e.g.&nbsp;“PS1”) downloads the blank Quarto template (<code>.qmd</code>) — fill it in and render it yourself to produce your submission PDF.</p>
 </div>
 </div>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: center;">Week</th>
@@ -211,64 +186,64 @@ Note
 <tr class="odd">
 <td style="text-align: center;">1</td>
 <td>Course introduction: the two trajectories of the course; RStudio and project folders</td>
-<td style="text-align: center;"><a href="./lectures/week01-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week01-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week01-assignment.qmd" download="week01-assignment.qmd">PS1</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS1</td>
 <td style="text-align: center;"></td>
 <td>No lecture on Monday</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
 <td>Principles of experimental design I: hypotheses and how we know things; basics of R</td>
-<td style="text-align: center;"><a href="./lectures/week02-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week02-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week02-assignment.qmd" download="week02-assignment.qmd">PS2</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS2</td>
 <td style="text-align: center;"></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
 <td>Principles of experimental design II: sketching designs, sample size, and bias; data wrangling with the tidyverse</td>
-<td style="text-align: center;"><a href="./lectures/week03-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week03-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week03-assignment.qmd" download="week03-assignment.qmd">PS3</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS3</td>
 <td style="text-align: center;"></td>
 <td></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">4</td>
 <td>Exploratory data analysis I: visualization</td>
-<td style="text-align: center;"><a href="./lectures/week04-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week04-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week04-assignment.qmd" download="week04-assignment.qmd">PS4</a></td>
-<td style="text-align: center;"><a href="templates/week04-data-safari.qmd" download="week04-data-safari.qmd">Safari 1</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS4</td>
+<td style="text-align: center;">Safari 1</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">5</td>
 <td>Exploratory data analysis II: data summaries</td>
-<td style="text-align: center;"><a href="./lectures/week05-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week05-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week05-assignment.qmd" download="week05-assignment.qmd">PS5</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS5</td>
 <td style="text-align: center;"></td>
 <td>Monday Holiday - Monday Schedule on Tuesday the 16th</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">6</td>
 <td>Exploratory data analysis III: distributions, SD, and SE</td>
-<td style="text-align: center;"><a href="./lectures/week06-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week06-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week06-assignment.qmd" download="week06-assignment.qmd">PS6</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS6</td>
 <td style="text-align: center;"></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">7</td>
 <td>Group comparisons: t-test, chi-square, and ANOVA</td>
-<td style="text-align: center;"><a href="./lectures/week07-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week07-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week07-assignment.qmd" download="week07-assignment.qmd">PS7</a></td>
-<td style="text-align: center;"><a href="templates/week07-data-safari.qmd" download="week07-data-safari.qmd">Safari 2</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS7</td>
+<td style="text-align: center;">Safari 2</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -283,54 +258,54 @@ Note
 <tr class="odd">
 <td style="text-align: center;">9</td>
 <td>Correlation</td>
-<td style="text-align: center;"><a href="./lectures/week09-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week09-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week09-assignment.qmd" download="week09-assignment.qmd">PS9</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS9</td>
 <td style="text-align: center;"></td>
 <td></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">10</td>
 <td>Everything is a linear model; introducing effect sizes</td>
-<td style="text-align: center;"><a href="./lectures/week10-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week10-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week10-assignment.qmd" download="week10-assignment.qmd">PS10</a></td>
-<td style="text-align: center;"><a href="templates/week10-data-safari.qmd" download="week10-data-safari.qmd">Safari 3</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS10</td>
+<td style="text-align: center;">Safari 3</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">11</td>
 <td>Multiple linear regression: interactions and effect sizes</td>
-<td style="text-align: center;"><a href="./lectures/week11-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week11-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week11-assignment.qmd" download="week11-assignment.qmd">PS11</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS11</td>
 <td style="text-align: center;"></td>
 <td></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">12</td>
 <td>Generalized linear models: binary and count data; chi-square as a linear model</td>
-<td style="text-align: center;"><a href="./lectures/week12-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week12-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week12-assignment.qmd" download="week12-assignment.qmd">PS12</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS12</td>
 <td style="text-align: center;"></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">13</td>
 <td>Mixed-effects models: random intercepts, random slopes, nested vs.&nbsp;crossed designs</td>
-<td style="text-align: center;"><a href="./lectures/week13-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week13-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week13-assignment.qmd" download="week13-assignment.qmd">PS13</a></td>
-<td style="text-align: center;"><a href="templates/week13-data-safari.qmd" download="week13-data-safari.qmd">Safari 4</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS13</td>
+<td style="text-align: center;">Safari 4</td>
 <td></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">14</td>
 <td>Simulation, permutation, and breaking out of the mold</td>
-<td style="text-align: center;"><a href="./lectures/week14-slides.html">Slides</a></td>
-<td style="text-align: center;"><a href="./lectures/week14-tutorial.html">Tutorial</a></td>
-<td style="text-align: center;"><a href="templates/week14-assignment.qmd" download="week14-assignment.qmd">PS14</a></td>
+<td style="text-align: center;">Slides</td>
+<td style="text-align: center;">Tutorial</td>
+<td style="text-align: center;">PS14</td>
 <td style="text-align: center;"></td>
 <td>Monday Holiday - Monday Schedule on Wednesday the 21st</td>
 </tr>
@@ -365,22 +340,22 @@ Note
 <tr class="odd">
 <td>Week 7</td>
 <td>Experimental design and planned hypothesis testing</td>
-<td style="text-align: center;"><a href="templates/project-01-design-and-hypotheses.qmd" download="project-01-design-and-hypotheses.qmd">Part 1</a></td>
+<td style="text-align: center;">Part 1</td>
 </tr>
 <tr class="even">
 <td>Week 10</td>
 <td>Data carpentry and exploration</td>
-<td style="text-align: center;"><a href="templates/project-02-data-carpentry.qmd" download="project-02-data-carpentry.qmd">Part 2</a></td>
+<td style="text-align: center;">Part 2</td>
 </tr>
 <tr class="odd">
 <td>Week 13</td>
 <td>Statistical modeling</td>
-<td style="text-align: center;"><a href="templates/project-03-statistical-modeling.qmd" download="project-03-statistical-modeling.qmd">Part 3</a></td>
+<td style="text-align: center;">Part 3</td>
 </tr>
 <tr class="even">
 <td>Week 14</td>
 <td>Visualization</td>
-<td style="text-align: center;"><a href="templates/project-04-visualization.qmd" download="project-04-visualization.qmd">Part 4</a></td>
+<td style="text-align: center;">Part 4</td>
 </tr>
 <tr class="odd">
 <td>Week 15</td>
@@ -390,8 +365,6 @@ Note
 </tbody>
 </table>
 
-
-<!-- -->
 
 </section>
 
@@ -483,57 +456,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
     clipboardModal.on('success', onCopySuccess);
-  }
-  const viewSource = window.document.getElementById('quarto-view-source') ||
-                     window.document.getElementById('quarto-code-tools-source');
-  if (viewSource) {
-    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-    viewSource.addEventListener("click", function(e) {
-      if (sourceUrl) {
-        // rstudio viewer pane
-        if (/\bcapabilities=\b/.test(window.location)) {
-          window.open(sourceUrl);
-        } else {
-          window.location.href = sourceUrl;
-        }
-      } else {
-        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-        modal.show();
-      }
-      return false;
-    });
-  }
-  function toggleCodeHandler(show) {
-    return function(e) {
-      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-      for (let i=0; i<detailsSrc.length; i++) {
-        const details = detailsSrc[i].parentElement;
-        if (show) {
-          details.open = true;
-        } else {
-          details.removeAttribute("open");
-        }
-      }
-      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
-      const fromCls = show ? "hidden" : "unhidden";
-      const toCls = show ? "unhidden" : "hidden";
-      for (let i=0; i<cellCodeDivs.length; i++) {
-        const codeDiv = cellCodeDivs[i];
-        if (codeDiv.classList.contains(fromCls)) {
-          codeDiv.classList.remove(fromCls);
-          codeDiv.classList.add(toCls);
-        } 
-      }
-      return false;
-    }
-  }
-  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-  if (hideAllCode) {
-    hideAllCode.addEventListener("click", toggleCodeHandler(false));
-  }
-  const showAllCode = window.document.getElementById("quarto-show-all-code");
-  if (showAllCode) {
-    showAllCode.addEventListener("click", toggleCodeHandler(true));
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
@@ -868,87 +790,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
   }
 });
-</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Weekly Schedule"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Spring 2027 · Mondays are lecture, Wednesdays are tutorials"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">toc:</span><span class="co"> false</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  typst:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    papersize: us-letter</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    margin:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">      x: 1in</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">      y: 1in</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">  - at: pre-ast</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">    path: filters/typst-friendly.lua</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="html"}</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>**Mondays:** lecture (slides linked below). **Wednesdays:** hands-on tutorial in class, which feeds directly into that week's assignment. Data Safari exercises appear in Weeks 4, 7, 10, and 13, alongside the regular assignment.</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Each assignment/Data Safari link (e.g. "PS1") downloads the blank Quarto template (<span class="in">`.qmd`</span>) — fill it in and render it yourself to produce your submission PDF. Tutorials and slides can be viewed with **Code → View Source** (top right of the page) if you'd like their <span class="in">`.qmd`</span> source too.</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>::::</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="typst"}</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>**Mondays** are lecture; **Wednesdays** are hands-on tutorials that feed into that week's assignment. Data Safari exercises appear in Weeks 4, 7, 10, and 13. Slides, tutorials, and downloadable assignment templates are on the course website.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>| Week | Topic | Slides | Tutorial | Assignment | Data Safari | Note |</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>|:--:|----|:--:|:--:|:--:|:--:|----|</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>| 1 | Course introduction: the two trajectories of the course; RStudio and project folders | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week01-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week01-tutorial.qmd)</span> | &lt;a href="templates/week01-assignment.qmd" download="week01-assignment.qmd"&gt;PS1&lt;/a&gt; |  | No lecture on Monday |</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>| 2 | Principles of experimental design I: hypotheses and how we know things; basics of R | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week02-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week02-tutorial.qmd)</span> | &lt;a href="templates/week02-assignment.qmd" download="week02-assignment.qmd"&gt;PS2&lt;/a&gt; |  |  |</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>| 3 | Principles of experimental design II: sketching designs, sample size, and bias; data wrangling with the tidyverse | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week03-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week03-tutorial.qmd)</span> | &lt;a href="templates/week03-assignment.qmd" download="week03-assignment.qmd"&gt;PS3&lt;/a&gt; |  |  |</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>| 4 | Exploratory data analysis I: visualization | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week04-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week04-tutorial.qmd)</span> | &lt;a href="templates/week04-assignment.qmd" download="week04-assignment.qmd"&gt;PS4&lt;/a&gt; | &lt;a href="templates/week04-data-safari.qmd" download="week04-data-safari.qmd"&gt;Safari 1&lt;/a&gt; |  |</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>| 5 | Exploratory data analysis II: data summaries | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week05-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week05-tutorial.qmd)</span> | &lt;a href="templates/week05-assignment.qmd" download="week05-assignment.qmd"&gt;PS5&lt;/a&gt; |  | Monday Holiday - Monday Schedule on Tuesday the 16th |</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>| 6 | Exploratory data analysis III: distributions, SD, and SE | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week06-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week06-tutorial.qmd)</span> | &lt;a href="templates/week06-assignment.qmd" download="week06-assignment.qmd"&gt;PS6&lt;/a&gt; |  |  |</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>| 7 | Group comparisons: t-test, chi-square, and ANOVA | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week07-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week07-tutorial.qmd)</span> | &lt;a href="templates/week07-assignment.qmd" download="week07-assignment.qmd"&gt;PS7&lt;/a&gt; | &lt;a href="templates/week07-data-safari.qmd" download="week07-data-safari.qmd"&gt;Safari 2&lt;/a&gt; |  |</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>| 8 | **Spring Break** |  |  |  |  |  |</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>| 9 | Correlation | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week09-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week09-tutorial.qmd)</span> | &lt;a href="templates/week09-assignment.qmd" download="week09-assignment.qmd"&gt;PS9&lt;/a&gt; |  |  |</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>| 10 | Everything is a linear model; introducing effect sizes | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week10-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week10-tutorial.qmd)</span> | &lt;a href="templates/week10-assignment.qmd" download="week10-assignment.qmd"&gt;PS10&lt;/a&gt; | &lt;a href="templates/week10-data-safari.qmd" download="week10-data-safari.qmd"&gt;Safari 3&lt;/a&gt; |  |</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>| 11 | Multiple linear regression: interactions and effect sizes | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week11-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week11-tutorial.qmd)</span> | &lt;a href="templates/week11-assignment.qmd" download="week11-assignment.qmd"&gt;PS11&lt;/a&gt; |  |  |</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>| 12 | Generalized linear models: binary and count data; chi-square as a linear model | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week12-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week12-tutorial.qmd)</span> | &lt;a href="templates/week12-assignment.qmd" download="week12-assignment.qmd"&gt;PS12&lt;/a&gt; |  |  |</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>| 13 | Mixed-effects models: random intercepts, random slopes, nested vs. crossed designs | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week13-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week13-tutorial.qmd)</span> | &lt;a href="templates/week13-assignment.qmd" download="week13-assignment.qmd"&gt;PS13&lt;/a&gt; | &lt;a href="templates/week13-data-safari.qmd" download="week13-data-safari.qmd"&gt;Safari 4&lt;/a&gt; |  |</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>| 14 | Simulation, permutation, and breaking out of the mold | <span class="co">[</span><span class="ot">Slides</span><span class="co">](lectures/week14-slides.qmd)</span> | <span class="co">[</span><span class="ot">Tutorial</span><span class="co">](lectures/week14-tutorial.qmd)</span> | &lt;a href="templates/week14-assignment.qmd" download="week14-assignment.qmd"&gt;PS14&lt;/a&gt; |  | Monday Holiday - Monday Schedule on Wednesday the 21st |</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>| 15 | **Final Project Presentations** |  |  |  |  |  |</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="typst"}</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>| Week | Topic | Assignment | Data Safari | Note |</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>|:--:|----|:--:|:--:|----|</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>| 1 | Course introduction: the two trajectories of the course; RStudio and project folders | PS1 |  | No lecture on Monday |</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>| 2 | Principles of experimental design I: hypotheses and how we know things; basics of R | PS2 |  |  |</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>| 3 | Principles of experimental design II: sketching designs, sample size, and bias; data wrangling with the tidyverse | PS3 |  |  |</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>| 4 | Exploratory data analysis I: visualization | PS4 | Safari 1 |  |</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>| 5 | Exploratory data analysis II: data summaries | PS5 |  | Monday Holiday - Monday Schedule on Tuesday the 16th |</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>| 6 | Exploratory data analysis III: distributions, SD, and SE | PS6 |  |  |</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>| 7 | Group comparisons: t-test, chi-square, and ANOVA | PS7 | Safari 2 |  |</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>| 8 | **Spring Break** |  |  |  |</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>| 9 | Correlation | PS9 |  |  |</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>| 10 | Everything is a linear model; introducing effect sizes | PS10 | Safari 3 |  |</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>| 11 | Multiple linear regression: interactions and effect sizes | PS11 |  |  |</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>| 12 | Generalized linear models: binary and count data; chi-square as a linear model | PS12 |  |  |</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>| 13 | Mixed-effects models: random intercepts, random slopes, nested vs. crossed designs | PS13 | Safari 4 |  |</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>| 14 | Simulation, permutation, and breaking out of the mold | PS14 |  | Monday Holiday - Monday Schedule on Wednesday the 21st |</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>| 15 | **Final Project Presentations** |  |  |  |</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## Graduate project milestones (BIOL 5860 only)</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>Four checkpoint deliverables spread across the semester, each documenting one stage of your independent project. See the <span class="co">[</span><span class="ot">Assignments overview</span><span class="co">](assignments.qmd#project-graduate-students-only)</span> for the full description. As with weekly assignments, click the name to download the blank <span class="in">`.qmd`</span> template.</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>| Due by end of | Milestone | Template |</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>|----|----|:--:|</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>| Week 7 | Experimental design and planned hypothesis testing | &lt;a href="templates/project-01-design-and-hypotheses.qmd" download="project-01-design-and-hypotheses.qmd"&gt;Part 1&lt;/a&gt; |</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>| Week 10 | Data carpentry and exploration | &lt;a href="templates/project-02-data-carpentry.qmd" download="project-02-data-carpentry.qmd"&gt;Part 2&lt;/a&gt; |</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>| Week 13 | Statistical modeling | &lt;a href="templates/project-03-statistical-modeling.qmd" download="project-03-statistical-modeling.qmd"&gt;Part 3&lt;/a&gt; |</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>| Week 14 | Visualization | &lt;a href="templates/project-04-visualization.qmd" download="project-04-visualization.qmd"&gt;Part 4&lt;/a&gt; |</span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>| Week 15 | Final presentation covering the entire process | — |</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
-</div></div></div></div></div>
+</script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

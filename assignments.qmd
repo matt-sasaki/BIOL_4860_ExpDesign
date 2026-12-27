@@ -1,6 +1,7 @@
 ---
 title: "Assignments"
 toc: true
+code-tools: false
 ---
 
 Over the semester you'll complete a range of assignments designed to build on the lecture material. Each assignment is available as a **Quarto** (`.qmd`) template — download it from the [Schedule](schedule.qmd) page, fill in your answers and code directly in the file, then render it. Quarto compiles it straight to **PDF** via Typst (bundled with Quarto — no separate LaTeX install needed). Submit both the completed `.qmd` and the rendered `.pdf` via Canvas.

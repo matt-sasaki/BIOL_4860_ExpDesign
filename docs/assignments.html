@@ -20,40 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -172,7 +138,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Assignments</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<h1 class="title">Assignments</h1>
 </div>
 
 
@@ -189,8 +155,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Over the semester you’ll complete a range of assignments designed to build on the lecture material. Each one starts life as a <strong>Quarto</strong> (<code>.qmd</code>) template — download it from the <a href="./schedule.html">Schedule</a> page, fill in your answers and code directly in the file, then render it. Quarto compiles it straight to <strong>PDF</strong> via Typst (bundled with Quarto — no separate LaTeX install needed). Submit both the completed <code>.qmd</code> and the rendered <code>.pdf</code> via Canvas.</p>
-<p>Each week follows the same rhythm: a Monday lecture, a Wednesday hands-on tutorial, and a problem set due before the following Monday. See the <a href="./schedule.html">Schedule</a> for links to every week’s specific slides, tutorial, and assignment files — click an assignment’s name (e.g.&nbsp;“PS1”) to download its blank <code>.qmd</code> template.</p>
+<p>Over the semester you’ll complete a range of assignments designed to build on the lecture material. Each assignment is available as a <strong>Quarto</strong> (<code>.qmd</code>) template — download it from the <a href="./schedule.html">Schedule</a> page, fill in your answers and code directly in the file, then render it. Quarto compiles it straight to <strong>PDF</strong> via Typst (bundled with Quarto — no separate LaTeX install needed). Submit both the completed <code>.qmd</code> and the rendered <code>.pdf</code> via Canvas.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -220,9 +185,13 @@ Late policy
 </section>
 <section id="project-graduate-students-only" class="level2">
 <h2 class="anchored" data-anchor-id="project-graduate-students-only">Project (graduate students only)</h2>
-<p>Graduate students (BIOL 5860) are required to complete a project over the course of the semester, presented in <strong>Week 15</strong>.</p>
+<p>Graduate students (or undergraduates enrolled in BIOL.5860) are required to complete a project over the course of the semester, presented in <strong>Week 15</strong>.</p>
 <p>The project is broken into the main analytic steps covered in the course — experimental design and planned hypothesis testing, data carpentry and exploration, statistical modeling, and visualization. Ideally you’ll use your own research data, though data from the published literature is also acceptable. Quarto files detailing each of these major steps will be due throughout the semester, with the expectation that the final presentation will cover the entirety of the process.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Checkpoint</th>
@@ -231,19 +200,19 @@ Late policy
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="./assignments/project-01-design-and-hypotheses.pdf">Part 1: Experimental design and planned hypothesis testing</a></td>
+<td>Part 1: Experimental design and planned hypothesis testing</td>
 <td>Week 7</td>
 </tr>
 <tr class="even">
-<td><a href="./assignments/project-02-data-carpentry.pdf">Part 2: Data carpentry and exploration</a></td>
+<td>Part 2: Data carpentry and exploration</td>
 <td>Week 10</td>
 </tr>
 <tr class="odd">
-<td><a href="./assignments/project-03-statistical-modeling.pdf">Part 3: Statistical modeling</a></td>
+<td>Part 3: Statistical modeling</td>
 <td>Week 13</td>
 </tr>
 <tr class="even">
-<td><a href="./assignments/project-04-visualization.pdf">Part 4: Visualization</a></td>
+<td>Part 4: Visualization</td>
 <td>Week 14</td>
 </tr>
 <tr class="odd">
@@ -254,8 +223,6 @@ Late policy
 </table>
 <p>See the <a href="./schedule.html#graduate-project-milestones-biol-5860-only">Schedule</a> for downloadable templates of each checkpoint.</p>
 
-
-<!-- -->
 
 </section>
 
@@ -347,57 +314,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
     clipboardModal.on('success', onCopySuccess);
-  }
-  const viewSource = window.document.getElementById('quarto-view-source') ||
-                     window.document.getElementById('quarto-code-tools-source');
-  if (viewSource) {
-    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-    viewSource.addEventListener("click", function(e) {
-      if (sourceUrl) {
-        // rstudio viewer pane
-        if (/\bcapabilities=\b/.test(window.location)) {
-          window.open(sourceUrl);
-        } else {
-          window.location.href = sourceUrl;
-        }
-      } else {
-        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-        modal.show();
-      }
-      return false;
-    });
-  }
-  function toggleCodeHandler(show) {
-    return function(e) {
-      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-      for (let i=0; i<detailsSrc.length; i++) {
-        const details = detailsSrc[i].parentElement;
-        if (show) {
-          details.open = true;
-        } else {
-          details.removeAttribute("open");
-        }
-      }
-      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
-      const fromCls = show ? "hidden" : "unhidden";
-      const toCls = show ? "unhidden" : "hidden";
-      for (let i=0; i<cellCodeDivs.length; i++) {
-        const codeDiv = cellCodeDivs[i];
-        if (codeDiv.classList.contains(fromCls)) {
-          codeDiv.classList.remove(fromCls);
-          codeDiv.classList.add(toCls);
-        } 
-      }
-      return false;
-    }
-  }
-  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-  if (hideAllCode) {
-    hideAllCode.addEventListener("click", toggleCodeHandler(false));
-  }
-  const showAllCode = window.document.getElementById("quarto-show-all-code");
-  if (showAllCode) {
-    showAllCode.addEventListener("click", toggleCodeHandler(true));
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
@@ -732,52 +648,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
   }
 });
-</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Assignments"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">toc:</span><span class="co"> true</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Over the semester you'll complete a range of assignments designed to build on the lecture material. Each one starts life as a **Quarto** (`.qmd`) template — download it from the [Schedule](schedule.qmd) page, fill in your answers and code directly in the file, then render it. Quarto compiles it straight to **PDF** via Typst (bundled with Quarto — no separate LaTeX install needed). Submit both the completed <span class="in">`.qmd`</span> and the rendered <span class="in">`.pdf`</span> via Canvas.</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Each week follows the same rhythm: a Monday lecture, a Wednesday hands-on tutorial, and a problem set due before the following Monday. See the <span class="co">[</span><span class="ot">Schedule</span><span class="co">](schedule.qmd)</span> for links to every week's specific slides, tutorial, and assignment files — click an assignment's name (e.g. "PS1") to download its blank <span class="in">`.qmd`</span> template.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Late policy</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Late assignments can be submitted for credit up to **three weeks** past the deadline, but are docked **2% per day late** (weekends included).</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Problem sets</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>These problem sets combine conceptual questions (theory, application to hypothetical and real-world scenarios) with applied analysis of example datasets. When analyzing example data, you'll describe the methods and interpret results the way you would in a scientific publication. These assignments are **graded on completion, but questions may be recycled in quizzes.**</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Safari exercises</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Four times this semester — Weeks 4, 7, 10, and 13 — you'll replicate a figure from the published literature using the publicly available data from that study and reflect on the process:</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How easy was it to follow the published methods?</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How well does your plot match the published version?</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How would you change the paper, plot, or data to improve reproducibility?</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>These assignments are graded on completion of a figure, clarity of the code, and quality of the reflections on the process.</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Project (graduate students only)</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Graduate students (BIOL 5860) are required to complete a project over the course of the semester, presented in **Week 15**.</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>The project is broken into the main analytic steps covered in the course — experimental design and planned hypothesis testing, data carpentry and exploration, statistical modeling, and visualization. Ideally you'll use your own research data, though data from the published literature is also acceptable. Quarto files detailing each of these major steps will be due throughout the semester, with the expectation that the final presentation will cover the entirety of the process.</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>| Checkpoint | Due by end of |</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>|----|----|</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Part 1: Experimental design and planned hypothesis testing</span><span class="co">](assignments/project-01-design-and-hypotheses.qmd)</span> | Week 7 |</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Part 2: Data carpentry and exploration</span><span class="co">](assignments/project-02-data-carpentry.qmd)</span> | Week 10 |</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Part 3: Statistical modeling</span><span class="co">](assignments/project-03-statistical-modeling.qmd)</span> | Week 13 |</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Part 4: Visualization</span><span class="co">](assignments/project-04-visualization.qmd)</span> | Week 14 |</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>| Final presentation (entire process) | Week 15 |</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>See the <span class="co">[</span><span class="ot">Schedule</span><span class="co">](schedule.qmd#graduate-project-milestones-biol-5860-only)</span> for downloadable templates of each checkpoint.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
-</div></div></div></div></div>
+</script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

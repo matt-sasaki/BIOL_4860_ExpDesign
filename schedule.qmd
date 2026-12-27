@@ -3,7 +3,8 @@ title: "Weekly Schedule"
 subtitle: "Spring 2027 · Mondays are lecture, Wednesdays are tutorials"
 toc: false
 format:
-  html: default
+  html:
+    code-tools: false
   typst:
     papersize: us-letter
     margin:

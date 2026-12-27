@@ -6,8 +6,48 @@ project:
     - "*.qmd"
     - "!README.md"
     - "!templates/*.qmd"
+    # ---- UNRELEASED CONTENT -------------------------------------------------
+    # Each line below keeps one week (or project checkpoint) OFF the website.
+    # To release it, delete its line(s) and re-render. Everything is driven by
+    # these lines: files are not rendered or published, no template is copied,
+    # and schedule/assignments links to them turn into plain text
+    # (see scripts/build-templates.R and filters/hide-unreleased.lua).
+    - "!lectures/week01-*.qmd"
+    - "!assignments/week01-*.qmd"
+    - "!lectures/week02-*.qmd"
+    - "!assignments/week02-*.qmd"
+    - "!lectures/week03-*.qmd"
+    - "!assignments/week03-*.qmd"
+    - "!lectures/week04-*.qmd"
+    - "!assignments/week04-*.qmd"
+    - "!lectures/week05-*.qmd"
+    - "!assignments/week05-*.qmd"
+    - "!lectures/week06-*.qmd"
+    - "!assignments/week06-*.qmd"
+    - "!lectures/week07-*.qmd"
+    - "!assignments/week07-*.qmd"
+    - "!lectures/week09-*.qmd"
+    - "!assignments/week09-*.qmd"
+    - "!lectures/week10-*.qmd"
+    - "!assignments/week10-*.qmd"
+    - "!lectures/week11-*.qmd"
+    - "!assignments/week11-*.qmd"
+    - "!lectures/week12-*.qmd"
+    - "!assignments/week12-*.qmd"
+    - "!lectures/week13-*.qmd"
+    - "!assignments/week13-*.qmd"
+    - "!lectures/week14-*.qmd"
+    - "!assignments/week14-*.qmd"
+    - "!assignments/project-01-*.qmd"
+    - "!assignments/project-02-*.qmd"
+    - "!assignments/project-03-*.qmd"
+    - "!assignments/project-04-*.qmd"
+    # ---- end of unreleased content ------------------------------------------
   resources:
     - "templates/*.qmd"
+
+filters:
+  - filters/hide-unreleased.lua
 
 website:
   title: "Experimental Design & Analysis in Biology"
