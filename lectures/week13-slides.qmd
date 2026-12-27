@@ -1,5 +1,5 @@
 ---
-title: "Mixed-Effects Models II"
+title: "Mixed-Effects Models"
 subtitle: "Week 13 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,47 +13,66 @@ format:
       grid: false
 ---
 
-## Last week
+## Replication review
 
-- Random intercepts: each group has its own baseline
-- But groups often differ in **how they respond** too
+- Replication means **independent experimental units**
+- Pseudoreplication: treating non-independent measurements as independent replicates
+- It inflates your effective sample size and your false-positive rate
+- Today: a proper tool for handling it, instead of only avoiding it
+
+## Concept: common structure in data
+
+- Chicks measured repeatedly; plants within pots; pots within greenhouses; fish within tanks
+- Measurements from the same group are **more alike** than measurements from different groups
+- That similarity is the **non-independence** a model must account for
+
+## Activity: spot the structure
+
+- Each group gets a short methods paragraph
+- Identify: what is measured, what is the grouping unit, and what was the treatment applied to?
+- Draw the nesting on the board
+
+## You've already seen it
+
+- The **paired t-test** handles non-independence: each patient measured twice
+- Week 10: `lm(y2 - y1 ~ 1)`
+- Another way: keep both measurements, and give each subject its own intercept
+
+## Random intercepts
+
+$$y_{ij} = \beta_0 + \beta_1 x_{ij} + u_j + \varepsilon_{ij}, \quad u_j \sim N(0, \sigma_u^2)$$
+
+- Each group *j* has its own baseline $u_j$
+- One shared effect $\beta_1$ is estimated for everyone
+- `lmer(y ~ x + (1 | subject))`
+
+## Fixed vs. random effects
+
+- **Fixed:** levels you care about (treatment, diet)
+- **Random:** groups sampled from a larger population (site, subject, tank)
+- Random effects estimate a **variance**, not one coefficient per level
 
 ## Random slopes
 
 - `lmer(y ~ x + (1 + x | subject))`
 - Each subject gets their own intercept **and** their own slope
 - The fixed effect is the *average* slope; the random effect is how much it varies
+- If the effect truly varies and you leave out the random slope, standard errors are too small
 
-## Why random slopes matter
+## Nested vs. crossed designs
 
-- If the effect truly varies across groups and you leave out the random slope, standard errors are too small
-- **Keep it maximal where design supports it**: random slopes for effects that vary within groups
-- If the model won't converge, simplify (and report it)
+- **Nested:** each lower unit belongs to exactly one higher unit (cask within batch): `(1 | batch/cask)`
+- **Crossed:** every unit appears in several higher units (every sample on every plate): `(1 | plate) + (1 | sample)`
+- Draw your design: the structure comes from the design, not from the data
 
-## Nested vs. crossed
+## Reading a mixed model with marginaleffects
 
-- **Nested**: each lower unit belongs to exactly one higher unit (cask within batch)
-  - `(1 | batch/cask)`
-- **Crossed**: every unit appears in several higher units (every sample on every plate)
-  - `(1 | plate) + (1 | sample)`
-- Draw your design — the structure comes from the design, not from the data
-
-## Marginal effects in mixed models
-
-- Fixed-effect marginal effects: same `avg_slopes()` / `avg_comparisons()`
-- Population-level: `re.form = NA`
-- Subject-specific predictions are possible too, via `newdata`
-- Report the **variance components** alongside the fixed effects
-
-## Everything is a model, so models combine
-
-- Week 9: tests as linear models
-- Week 10: more predictors
-- Week 11: other response types (GLM)
-- Weeks 12–13: non-independence (mixed)
-- GLMM: `glmer(y ~ x + (1 | group), family = binomial)` — all of them together
+- `avg_comparisons()` and `avg_slopes()`: same calls as before
+- `re.form = NA` gives **population-level** predictions
+- The **variance of the random effect** tells you how much groups differ (`VarCorr()`)
+- A model fixes the statistics, not the design: you still need enough groups (≥ 5–6 per random effect)
 
 ## This week
 
-- **Wednesday (tutorial):** random slopes with `sleepstudy`; nested and crossed variance components
+- **Wednesday (tutorial):** fit and interpret a mixed-effects model
 - **Assignment + Data Safari #4:** due this week

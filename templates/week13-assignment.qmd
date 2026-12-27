@@ -1,6 +1,6 @@
 ---
 title: "Week 13 Assignment"
-subtitle: "Mixed-effects models II"
+subtitle: "Mixed-effects models"
 format: typst
 ---
 
@@ -15,28 +15,40 @@ library(lmerTest)
 library(marginaleffects)
 ```
 
-**Part A: Random slopes.** Using `ChickWeight` (diet 1 only):
+**Part A: Pairing as a mixed model.** Using the built-in `sleep` data (rename `group` to `drug` first):
 
-1.  Fit a random-intercept model and a random-slope model for `weight ~ Time`, with `Chick` as the grouping variable.
-
-```{r}
-
-```
-
-2.  Compare them with `anova()`. Which is better supported?
+1.  Run a paired t-test, then fit `lmer(extra ~ drug + (1 | ID))`, and use `avg_comparisons()` to get the drug effect. Do the estimates match?
 
 ```{r}
 
 ```
 
-3.  Use `avg_slopes()` on both. What changes between the two, and why? <!--# Include your answer below -->
+**Part B: Repeated measures.** Using `ChickWeight` (diet 1 only):
+
+2.  Plot individual chick trajectories.
 
 ```{r}
 
 ```
 
-**Part B: Design structure.**
+3.  Fit a random-intercept model and a random-slope model for `weight ~ Time`, with `Chick` as the grouping variable, and compare them with `anova()`. Which is better supported?
 
-4.  A researcher counts parasites in 6 fish from each of 10 ponds, in 3 lakes. What is the random-effects structure? Write the `lmer()` formula. <!--# Include your answer below -->
+```{r}
 
-5.  Each of 15 leaves is cut into 3 discs, and each disc is assigned to a different light condition. Are leaf and light nested or crossed? Write the formula. <!--# Include your answer below -->
+```
+
+4.  Use `avg_slopes()` on both. What changes between the two, and why? <!--# Include your answer below -->
+
+```{r}
+
+```
+
+**Part C: Design structure.**
+
+5.  A student measures 5 fish from each of 4 tanks (2 tanks per temperature treatment). What is the experimental unit for the temperature effect? How would you model it? <!--# Include your answer below -->
+
+6.  A researcher counts parasites in 6 fish from each of 10 ponds, in 3 lakes. What is the random-effects structure? Write the `lmer()` formula. <!--# Include your answer below -->
+
+7.  Each of 15 leaves is cut into 3 discs, and each disc is assigned to a different light condition. Are leaf and light nested or crossed? Write the formula. <!--# Include your answer below -->
+
+8.  In 2–3 sentences: what does `re.form = NA` change in `predictions()`? <!--# Include your answer below -->

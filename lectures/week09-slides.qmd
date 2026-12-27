@@ -1,5 +1,5 @@
 ---
-title: "Everything Is a Linear Model"
+title: "Correlation"
 subtitle: "Week 9 · BIOL 4860/5860"
 format:
   revealjs:
@@ -15,88 +15,56 @@ format:
 
 ## Welcome back
 
-- Weeks 7 gave you a menu: t-test, ANOVA, ...
-- The second half of the course replaces the menu with **one idea**:
+- Weeks 7: comparing **groups**: is the mean different?
+- Today's question: **are these two values related?**
+- Both variables are now numeric
 
-> Most common statistical tests are special cases of the **linear model**. — Jonas Lindeløv, *Common statistical tests are linear models*
+## Concept: what does "related" mean?
 
-- Learn one framework deeply, and you can answer almost any question in this course
+- When one value is higher, is the other usually higher too (or lower)?
+- We want a single number for the **strength and direction** of that pattern
+- That number is the **correlation coefficient**, *r*, from −1 to 1
 
-## The one equation
+## Activity: guess the correlation
 
-$$y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \varepsilon$$
+- Look at a set of scatterplots, and guess *r* for each
+- Then we compute it
+- Where were you most wrong? What fooled you?
 
-- In R: `lm(y ~ 1 + x1 + x2)`
-- The test you want is almost always **a question about one or more β's**
-- Different tests = different choices of what goes on the right-hand side
+## Correlation
 
-## One sample and paired t-tests
+- `cor(x, y)` gives *r*; `cor.test(x, y)` adds a confidence interval and p-value
+- *r* = 0: no linear relationship; *r* = ±1: all points on a line
+- *r* measures how **tightly** points follow a line, not how **steep** the line is
 
-| Classic test      | Linear model      |
-|-------------------|-------------------|
-| One-sample t-test | `lm(y ~ 1)`       |
-| Paired t-test     | `lm(y2 - y1 ~ 1)` |
+## What contributes to r
 
-- The intercept **is** the mean (or the mean difference)
-- The test of the intercept against 0 **is** the t-test
+- A tight relationship with a *small* slope can have *r* near 1
+- A noisy relationship with a *steep* slope can have *r* near 0
+- A strong curved relationship can have *r* near 0
+- One outlier can create or destroy a correlation
 
-## Two groups and many groups
+## Assumptions
 
-| Classic test      | Linear model                    |
-|-------------------|---------------------------------|
-| Two-sample t-test | `lm(y ~ 1 + group)`             |
-| One-way ANOVA     | `lm(y ~ 1 + group)` + `anova()` |
+- Observations are **independent** (a design issue)
+- The relationship is roughly **linear**
+- No extreme **outliers**
+- Both variables are roughly normal, for the usual significance test
+- If not: Spearman's **rank** correlation (`method = "spearman"`)
 
-- With a categorical predictor, R creates 0/1 **dummy variables**
-- Intercept = mean of the reference group; each slope = difference from it
-- t-test and ANOVA are the *same model* — two groups vs. three or more
+## Interpretation: correlation is not causation
 
-## Continuous predictors
+- `trees`: girth predicts volume, but nobody *assigned* girth
+- Three explanations for any correlation: X causes Y, Y causes X, or something else causes both
+- Only an experiment, with random assignment of the predictor, rules out the third
 
-| Classic test         | Linear model                   |
-|----------------------|--------------------------------|
-| Pearson correlation  | `lm(y ~ 1 + x)` (standardized) |
-| Simple regression    | `lm(y ~ 1 + x)`                |
-| Spearman correlation | `lm(rank(y) ~ 1 + rank(x))`    |
+## Experimental design decisions to consider
 
-- Slope = change in y per one-unit change in x
-- Correlation is just the slope when both variables are z-scored
-
-## Why bother?
-
-- **Fewer things to learn** — and the assumptions are the same ones every time
-- **Easy to extend** — add a covariate, an interaction, a random effect
-- **Better communication** — an estimate with an interval, not just a p-value
-- Weeks 10–14 build directly on this: every new test is a small extension
-
-## A tool for reading models: `marginaleffects`
-
-- Model coefficients depend on how the model was coded (reference levels, interactions, link functions...)
-- `marginaleffects` asks questions in the units of the **data**:
-
-| Question | Function |
-|------------------------------------|------------------------------------|
-| What does the model predict? | `predictions()`, `avg_predictions()` |
-| How does the outcome differ between groups / treatments? | `comparisons()`, `avg_comparisons()` |
-| What's the slope of the outcome in x? | `slopes()`, `avg_slopes()` |
-| Custom tests of combinations | `hypotheses()` |
-
-## The same three questions, every week
-
-1.  **Fit** a model (`lm`, `glm`, `lmer`, ...)
-2.  **Check** its assumptions
-3.  **Ask** the question with `marginaleffects`
-
-- Same workflow Weeks 9–14, only the model in step 1 changes
-- Docs: [marginaleffects.com](https://marginaleffects.com)
-
-## Design still matters
-
-- A linear model can't tell you whether the data *can* answer your question
-- Randomized treatment → causal estimate; measured predictor → association
-- The model describes; the **design** justifies
+- Did you **measure** both variables, or **manipulate** one?
+- Is each pair of observations from an independent unit?
+- Is the range of X wide enough to see a pattern?
 
 ## This week
 
-- **Wednesday (tutorial):** reproduce `t.test()`, `aov()`, and `cor.test()` with `lm()`, then read the same models with `marginaleffects`
+- **Wednesday (tutorial):** quantify correlation, and see what changes *r*
 - **Assignment:** due this week

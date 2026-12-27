@@ -1,6 +1,6 @@
 ---
 title: "Week 12 Assignment"
-subtitle: "Accounting for non-independence: mixed-effects models I"
+subtitle: "Generalized linear models"
 format: typst
 ---
 
@@ -8,47 +8,55 @@ Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via C
 
 ```{r}
 library(tidyverse)
-library(lme4)
-library(lmerTest)
 library(marginaleffects)
 ```
 
-**Part A: Pairing as a mixed model.** Using the built-in `sleep` data (rename `group` to `drug` first):
+**Part A: Binary response.** Using the built-in `mtcars` data, model whether a car has a manual transmission (`am`) as a function of weight (`wt`).
 
-1.  Run a paired t-test.
-
-```{r}
-
-```
-
-2.  Fit `lmer(extra ~ drug + (1 | ID))`, and use `avg_comparisons()` to get the drug effect. Do the estimates match?
+1.  Fit a logistic regression.
 
 ```{r}
 
 ```
 
-**Part B: Repeated measures.** Using `ChickWeight` restricted to diets 3 and 4:
-
-3.  Plot individual chick trajectories coloured by diet.
+2.  Use `avg_slopes()` to report the average change in the probability of a manual transmission per 1,000 lb (1 unit of `wt`). Interpret it in one sentence. <!--# Include your answer below -->
 
 ```{r}
 
 ```
 
-4.  Fit a random-intercept model `weight ~ Time * Diet + (1 | Chick)`.
+3.  Plot predicted probability against weight with `plot_predictions()`.
 
 ```{r}
 
 ```
 
-5.  Use `avg_slopes()` with `by = "Diet"` to estimate growth rates. Which diet leads to faster growth, and by how much (with a 95% CI)? <!--# Include your answer below -->
+**Part B: Count response.** Using `InsectSprays`:
+
+4.  Fit a Poisson regression of `count ~ spray`. Check for overdispersion.
 
 ```{r}
 
 ```
 
-**Part C: Concept.**
+5.  Use `avg_comparisons()` to report rate ratios of each spray relative to spray A. Which sprays differ most from A? <!--# Include your answer below -->
 
-6.  A student measures 5 fish from each of 4 tanks (2 tanks per temperature treatment). What is the experimental unit for the temperature effect? How would you model it? <!--# Include your answer below -->
+```{r}
 
-7.  In 2–3 sentences: what does `re.form = NA` change in `predictions()`? <!--# Include your answer below -->
+```
+
+**Part C: Chi-square as a linear model.** A survey of 100 plants: 40 of 60 plants in sun had flowers; 10 of 40 plants in shade had flowers.
+
+6.  Build the 2×2 table, then run `chisq.test(correct = FALSE)`.
+
+```{r}
+
+```
+
+7.  Run the same test as a Poisson `glm()` with an interaction, and show the test statistics match.
+
+```{r}
+
+```
+
+8.  In 2–3 sentences: explain why the interaction (rather than a main effect) is the test of association. <!--# Include your answer below -->

@@ -1,5 +1,5 @@
 ---
-title: "Visualizing Relationships and Group Comparisons"
+title: "Exploratory Data Analysis I: Visualization"
 subtitle: "Week 4 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,45 +13,75 @@ format:
       grid: false
 ---
 
-## Last week vs. this week
+## From design to data
 
-- Last week: one variable at a time (distributions, group comparisons)
-- This week: how do **two or more** variables relate?
+- Weeks 2–3: how to design a study that can answer a question
+- Now: you have data. **What do you do first?**
+- Answer: *look at it*
 
-## Two numeric variables
+## Concept: why look first?
 
-- `geom_point()` for the raw relationship
-- Add `geom_smooth(method = "lm")` to show the trend
-- Color points by a grouping variable to see if the relationship differs by group
+- Summary numbers can hide almost anything
+- Every model we'll fit later assumes something about the data
+- EDA is how you check those assumptions *before* it's too late to notice
 
-## Faceting: many small multiples
+## Steps of EDA
 
-- `facet_wrap(~group)` — one panel per group, same axes
-- Easier to compare *within* each group than cramming everything into one busy plot
+1. Check the **structure**: rows, columns, types, units
+2. Check for **problems**: missing values, impossible values, duplicates
+3. Look at **each variable** on its own
+4. Look at **relationships** between variables
+5. Write down what surprised you
 
-## Choosing a plot deliberately
+## Activity: same numbers, different pictures
 
-| You have...                          | Reach for...               |
-|--------------------------------------|----------------------------|
-| One numeric variable                 | Histogram / density        |
-| One numeric + one categorical        | Boxplot / jitter           |
-| Two numeric variables                | Scatterplot (+ trend line) |
-| A relationship that differs by group | Color by group, or facet   |
-| A variable over time, per individual | Line plot grouped by ID    |
+- We'll look at four small datasets with identical means, SDs, and correlations
+- Before we plot them, predict: will they look alike?
+- Then plot them (`anscombe`) and discuss what the summaries missed
 
-## Introducing: Data Safari
+## The grammar of graphics
 
-- Starting this week, you'll periodically replicate a **published figure** using the actual publicly available data
-- Goal: connect "here's a plot in a paper" to "here's the code that makes that plot"
-- Also a chance to reflect on how reproducible published methods actually are in practice
+- `ggplot(data, aes(x, y)) + geom_*()`
+- Three ingredients, every time: **data**, **aesthetic mappings**, **geometry**
 
-## What Data Safari asks of you
+``` r
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) + # <1>
+  geom_point() + # <2>
+  geom_smooth(method = "lm", se = FALSE) # <3>
+```
 
-1.  Find a paper with a figure and open data
-2.  Recreate the figure as closely as you can
-3.  Reflect: how easy was it? How well does yours match? What would you change about the paper's methods or data to make this easier?
+1. Which data, and which variables map to which visual properties.
+2. Draw a point for each row.
+3. Add a fitted line for each group.
+
+## Choosing a plot: a question-based decision tree
+
+| You are asking... | Reach for... |
+|----|----|
+| How is one variable distributed? | Histogram / density |
+| How do groups compare? | Boxplot + jittered points |
+| How are two numeric variables related? | Scatterplot (+ trend line) |
+| Does the relationship differ by group? | Color by group, or facet |
+| How does something change over time, per individual? | Line plot grouped by ID |
+
+## Precision and graphical literacy
+
+- Position along a common scale is read most accurately; angle and area are read poorly
+- Pie charts and 3D effects make comparisons harder
+- Always show the data, not just a summary, when you can
+
+## Aesthetics influence trust
+
+- Polished, professional-looking charts are judged as more trustworthy, whether or not they are accurate
+- That is a reason to make **honest** figures, and to read other people's figures critically
+- Reading: [Visualization aesthetics influence trust in science (preprint)](https://osf.io/preprints/psyarxiv/dnr9s_v1)
+
+## Data Safari
+
+- Starting this week, you'll periodically replicate a **published figure** using the actual public data
+- See this week's Data Safari file for details
 
 ## This week
 
-- **Wednesday (tutorial):** scatterplots, faceting, and picking the right plot type
+- **Wednesday (tutorial):** Exploratory data analysis and visualization I: histograms, boxplots, scatterplots, faceting
 - **Assignment + Data Safari #1:** due this week

@@ -1,5 +1,5 @@
 ---
-title: "Non-Independence: Mixed-Effects Models I"
+title: "Generalized Linear Models"
 subtitle: "Week 12 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,64 +13,86 @@ format:
       grid: false
 ---
 
-## A problem we've flagged since Week 5
+## Last week
 
-- Pseudoreplication: measurements from the same site, subject, or plot aren't independent
-- Ignoring this inflates your effective sample size and false-positive rate
-- Today: a proper tool for handling it, instead of just avoiding it
+- Multiple predictors, interactions, and effect sizes, all with `lm()`
+- Today: what if the response isn't a continuous, bell-shaped number?
 
-## You've already seen it
+## Concept: how does the likelihood of something change?
 
-- The **paired t-test** handles non-independence: each patient measured twice
-- In Week 9: `lm(y2 - y1 ~ 1)`
-- Another way: keep both measurements, and give each subject its own intercept
+- Survived or died. Germinated or didn't. The number of insects on a plant
+- A straight-line model can predict *impossible* values: negative counts, probabilities above 1
+- Fix: keep the linear model, but model a **transformation of the mean**
 
-## Random intercepts
+## Distributions refresher
 
-$$y_{ij} = \beta_0 + \beta_1 x_{ij} + u_j + \varepsilon_{ij}, \quad u_j \sim N(0, \sigma_u^2)$$
+| Response | Distribution | Typical parameter |
+|----|----|----|
+| Binary (0/1) | Bernoulli / binomial | probability |
+| Counts | Poisson | rate |
+| Continuous | Normal | mean |
 
-- Each group *j* (subject, site, chick) has its own baseline $u_j$
-- One shared effect $\beta_1$ is estimated for everyone
-- `lmer(y ~ x + (1 | subject))`
+- Each distribution describes the *noise* around the average
 
-## Fixed vs. random effects
+## Activity: generate the distributions
 
-- **Fixed**: levels you care about (treatment, diet)
-- **Random**: groups sampled from a larger population (site, subject, tank)
-- Random effects estimate a **variance**, not one coefficient per level
+- Each person flips a coin 10 times (binomial) and counts the heads
+- Each person counts the vehicles passing a window in one minute (Poisson), or we simulate it
+- Pool the class's numbers into a histogram: what shape appears, and how does variance relate to the mean?
 
-## Paired t-test = random-intercept model
+## The generalized linear model
 
-| Classic test              | Linear model                           |
-|---------------------------|----------------------------------------|
-| Paired t-test             | `lm(y2 - y1 ~ 1)`                      |
-| Paired t-test (long data) | `lmer(y ~ condition + (1 \| subject))` |
+$$g(\text{mean of } y) = \beta_0 + \beta_1 x_1 + \dots$$
 
-- Same estimate, same t, same p
-- But the mixed model **generalizes**: unbalanced data, more than two time points, covariates
+- The right-hand side is still the linear model you know
+- `g()` is the **link function**; the **family** describes the noise
 
-## Population vs. subject-specific predictions
+| Response | Family | Link |
+|----|----|----|
+| Continuous | gaussian | identity (= `lm`) |
+| Binary | binomial | logit |
+| Counts | poisson | log |
 
-- With random effects, "the prediction" is ambiguous:
-  - for a typical subject (random effects set to zero)?
-  - for a specific subject?
-- In `marginaleffects`: `re.form = NA` gives population-level predictions
-- Marginal effects of the fixed effects are on the same scale as before
+## Logistic regression
 
-## Reading a mixed model
+- `glm(survived ~ shade, family = binomial)`
+- Coefficients are **log-odds**: hard to think in!
+- `marginaleffects` returns **probabilities**:
+  - `avg_predictions(m)`: predicted probabilities
+  - `avg_comparisons(m)`: the difference in probability
+  - `comparison = "ratio"`: the risk ratio
 
-- `avg_comparisons()` for the treatment contrast
-- `avg_slopes(..., by = "diet")` for slopes within groups
-- `plot_predictions(m, condition = "Time", re.form = NA)` for the population trend
-- The **variance of the random effect** tells you how much groups differ at baseline (`VarCorr()`)
+## Poisson regression for counts
 
-## Design reminder
+- `glm(count ~ treatment, family = poisson)`
+- Coefficients are log rate ratios
+- `avg_comparisons(..., comparison = "ratio")` gives rate ratios
+- **Overdispersion:** variance bigger than the mean → `quasipoisson` or a negative binomial
 
-- A mixed model fixes the statistics, not the design
-- You still need enough groups (≥5–6 for each random effect)
-- Replication happens at the level where treatment is applied
+## Assumptions
+
+- Independence of observations
+- The right distribution for the response
+- Linearity **on the link scale**
+- No complete separation (a predictor that perfectly predicts the outcome)
+
+## Experimental designs and interpretation
+
+- Binary outcomes need larger samples than continuous ones
+- Replication unit still matters: 100 seeds in 1 dish is *n* = 1 for dish effects
+- Randomized treatment: the probability difference is a causal effect; a measured predictor is an association
+
+## Chi-square is a linear model too
+
+| Classic test | Model |
+|----|----|
+| Goodness of fit | `glm(n ~ 1, poisson)` |
+| Chi-square test of independence | `glm(n ~ row * col, poisson)` |
+
+- Cell counts are the response; the **interaction** is the test of association
+- Same result as `chisq.test()`, but now you can add predictors
 
 ## This week
 
-- **Wednesday (tutorial):** paired t-test as a mixed model; chick growth under different diets
+- **Wednesday (tutorial):** case study 1, logistic regression; case study 2, Poisson regression compared against chi-square
 - **Assignment:** due this week

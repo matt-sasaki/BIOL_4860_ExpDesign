@@ -1,5 +1,5 @@
 ---
-title: "Why Experimental Design Matters"
+title: "Course Introduction"
 subtitle: "Week 1 · BIOL 4860/5860"
 format:
   revealjs:
@@ -16,52 +16,55 @@ format:
 ## Welcome
 
 - Experiments are one of the main ways we expand our understanding of biology
-- This course: **design** experiments well, **analyze** the data in R, **communicate** the results
-- Three modules: R Crash Course → Data Exploration → Statistical Analysis and Interpretation
+- This course has **two trajectories**, running side by side all semester:
+  1. **The philosophy and implementation of experiments** — how we know things, and how to design studies that can answer a question
+  2. **The technical skills to analyze the data** — R, Quarto, and the statistical models behind most of biology
+- There is **no Monday lecture this week**; we start together on Wednesday
 
-## A question to sit with
+## Three principles for this course
 
-> If you ran the same experiment twice, would you trust the second result as much as the first?
+1. **Qualitative basis for quantitative processes** — we reason about the biology before we reach for a formula
+2. **Do less, and do it well** — a strong foundation now; advanced topics belong in later courses
+3. **Apply it to real data** — every week ends in data you could have collected
 
-- A good design makes the answer "yes"
-- A bad design can make even a huge effect impossible to trust
+## How each week works
 
-## Why design comes before analysis
+- **Monday lecture:** a short conceptual intro, an activity or data-collection exercise, then the lecture component
+- **Wednesday tutorial:** hands-on R, building directly on Monday
+- **Assignment:** a problem set that finishes the tutorial's work
+- **Data Safari** (four times): replicate a published figure from real data
 
-- No statistical test can fix a poorly designed study
-- Common failure modes we'll dissect this semester:
-  - Pseudoreplication (measuring the same unit many times, treating it as many replicates)
-  - Confounding (treatment tangled up with some other variable)
-  - Underpowered studies (too few replicates to detect a real effect)
+## Where we're headed
 
-## A biology example
+| Weeks | Focus |
+|----|----|
+| 1–3 | Principles of experimental design and the basics of R |
+| 4–6 | Exploring data: visualization, summaries, distributions |
+| 7 | Comparing groups |
+| 9–14 | Everything is a model: correlation, linear models, GLMs, mixed models, simulation |
+| 15 | Final project presentations |
 
-- Question: does a fertilizer increase plant growth?
-- Naive approach: one plant, control side vs. treated side, measured many times
-- Problem: **n = 1 plant** — no replication of the actual experimental unit
-- We'll spend Weeks 5–6 building the vocabulary to catch this
+## An AI statement
 
-## What "medium complexity" looks like by the end
+- You are strongly discouraged from using AI and LLM agents in this course
+- Using AI when learning to code often blocks the skill you are trying to build
+- Any use must be documented, and you must be able to explain your own work
+- The full policy is in the [syllabus](../syllabus.qmd#academic-integrity-policy)
 
-- Import and clean real data
-- Visualize it honestly
-- Choose a design and a matching statistical test
-- Fit that model in R, check its assumptions, interpret the result
+## Experimental design: a first overview
+
+- An experiment **intervenes** on something to learn what it causes
+- Good designs make competing explanations unlikely: replication, randomization, controls, blocking
+- Weeks 2–3 are devoted to these ideas
+
+## The replication crisis
+
+- Many published results fail to replicate when other labs repeat them
+- Common contributors: small samples, flexible analyses, selective reporting, pseudoreplication
+- Better design and transparent analysis are the main defenses
+- This is why we write our analysis in code, in a document, that others can rerun
 
 ## This week
 
-- **Monday (today):** why design matters, course logistics
-- **Wednesday (tutorial):** install R/RStudio/Quarto, write your first lines of R
-- **This week's assignment:** a short reflection + a tiny R warm-up
-
-## Logistics
-
-- Course site: this website — syllabus, schedule, and all materials live here
-- Assignments submitted via Canvas as rendered `.qmd` files
-- Office hours: see the syllabus — use them, especially in Weeks 1–3
-
-## Questions?
-
-- Syllabus: policies, grading, required text
-- Schedule: what we're covering and when
-- Let's get R installed
+- **Wednesday (tutorial):** tour of RStudio, basics of R, and how we organize course and project folders
+- **Assignment:** a short reflection and a tiny R warm-up

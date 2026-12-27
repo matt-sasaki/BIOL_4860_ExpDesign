@@ -1,6 +1,6 @@
 ---
 title: "Week 4 Assignment"
-subtitle: "Visualizing relationships"
+subtitle: "Exploratory data analysis and visualization I"
 format: typst
 ---
 
@@ -10,26 +10,28 @@ Render this file to PDF and submit both the `.qmd` and the rendered `.pdf`, alon
 
 Using the built-in `trees` dataset (`data(trees)`):
 
-1.  Make a scatterplot of `Volume` vs. `Girth`, with a linear trend line added.
+1.  Check the structure of the data (`glimpse()` and `summary()`). Are there any missing or implausible values? <!--# Include your answer below -->
 
 ```{r}
 
 ```
 
-2.  Make a second scatterplot of `Volume` vs. `Height`.
+2.  Make a scatterplot of `Volume` vs. `Girth`, with a linear trend line added.
 
 ```{r}
 
 ```
 
-Which of the two predictors looks more strongly related to `Volume`, just from the plots? <!--# Include your answer below -->
-
-3.  `trees` has no grouping variable, so faceting isn't useful here — instead, using the built-in `iris` dataset, make a faceted scatterplot of `Petal.Length` vs. `Petal.Width`, one panel per `Species`.
+3.  Make a second scatterplot of `Volume` vs. `Height`. Which of the two predictors looks more strongly related to `Volume`, just from the plots? <!--# Include your answer below -->
 
 ```{r}
 
 ```
 
-Does the relationship look similar across species, or different? <!--# Include your answer below -->
+4.  Using the built-in `iris` dataset, make a faceted scatterplot of `Petal.Length` vs. `Petal.Width`, one panel per `Species`. Does the relationship look similar across species, or different? <!--# Include your answer below -->
 
-4.  In 2–3 sentences: pick one plot from this course so far (any week) that you think could be improved, and describe what you'd change (labels, color palette, plot type) and why. <!--# Include your answer below -->
+```{r}
+
+```
+
+5.  In 2–3 sentences: pick one plot from this course so far that you think could be improved, and describe what you'd change (labels, color palette, plot type) and why. <!--# Include your answer below -->

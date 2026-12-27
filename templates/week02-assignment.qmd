@@ -1,55 +1,45 @@
 ---
 title: "Week 2 Assignment"
-subtitle: "R fundamentals and data wrangling"
+subtitle: "Principles of experimental design I; basics of R"
 format: typst
 ---
 
 Complete this after Wednesday's tutorial. Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 3's lecture (Monday). See the [syllabus](../syllabus.qmd#assignments) for the late policy.
 
-## Part 1: Functions and control flow
+## Part 1: Hypothesis exercise
 
-1.  Write a function `classify_mass(x, threshold)` that returns `"heavy"` if `x > threshold` and `"light"` otherwise (default `threshold = 20`).
+Using the [spurious correlations](https://www.tylervigen.com/spurious-correlations) site, pick one chart you did not use in class.
 
-```{r}
+1.  Name the two variables. <!--# Include your answer below -->
 
-```
+2.  Write a hypothesis that links them, including a **mechanism**. <!--# Include your answer below -->
 
-2.  Create a `body_mass` vector with 6 values of your choosing and apply your function to it with `sapply()`.
+3.  Explain why your hypothesis is **testable** and **falsifiable**: what result would count against it? <!--# Include your answer below -->
 
-```{r}
+4.  Describe, in 3–4 sentences, an experiment (not an observational comparison) that could test it, including the experimental unit and the treatment. <!--# Include your answer below -->
 
-```
+## Part 2: Basics of R
 
-3.  Combine `body_mass` with a `species` vector (your choosing) into a tibble, and compute the mean mass per species.
-
-```{r}
-
-```
-
-## Part 2: Data wrangling
-
-Using the `ChickWeight` built-in dataset (`data(ChickWeight)`):
-
-1.  `glimpse()` and `summary()` the data.
+1.  Create a numeric vector `body_mass` with 6 values and a character vector `species` with 6 labels (two species).
 
 ```{r}
 
 ```
 
-What are the columns, and what type is each? <!--# Include your answer below -->
-
-2.  Filter to just `Diet == 1` and compute the mean `weight` at each `Time` point.
+2.  Use `class()` and `str()` to report the data type of each. Then use a logical test to find which animals weigh more than the mean.
 
 ```{r}
 
 ```
 
-3.  The data are already in long format (one row per chick per time point). Use `pivot_wider()` to reshape it so each chick is one row, with one column per time point.
+3.  Convert `species` to a factor, and print its levels.
 
 ```{r}
 
 ```
 
-What does a row represent now? <!--# Include your answer below -->
+4.  Combine the two into a tibble, and describe in one sentence what each row represents. <!--# Include your answer below -->
 
-4.  In 2–3 sentences: why would you want the long format for fitting a model, but the wide format might be more useful for, say, a table in a report? <!--# Include your answer below -->
+```{r}
+
+```

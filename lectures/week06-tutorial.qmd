@@ -1,82 +1,97 @@
 ---
-title: "Week 6 Tutorial: Design in Practice"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture on reading designs in the published literature"
+title: "Week 6 Tutorial: Exploratory Data Analysis and Visualization III"
+subtitle: "Wednesday tutorial · distributions, SD, and SE"
 toc: true
 ---
 
 ## Goals
 
-- Practice identifying the elements of an experimental design from a
-  methods section, rather than from a textbook diagram
-- Build a habit of asking the same short list of questions of any
-  paper you read
+- Simulate data from several distributions, and recognize their shapes
+- Distinguish SD from SE
+- See the central limit theorem happen
 
-## A framework for reading a methods section
+## Setup
 
-Whenever you read the methods of a paper, try to answer these
-questions, in this order:
+```{r}
+#| label: setup
+library(tidyverse)
+set.seed(6)
+```
 
-1. **What is the experimental unit?** The thing that was
-   independently assigned to a treatment — not necessarily the thing
-   that was measured (recall Week 5's pseudoreplication discussion).
-2. **What are the treatments/groups, and how many levels does each
-   factor have?**
-3. **How many experimental units per treatment (the replication)?**
-4. **Was assignment to treatment randomized?** If so, how — and if
-   not, is it an observational study instead?
-5. **Was there any blocking, matching, or other control for a known
-   source of variation?**
-6. **What was the response variable, and how was it measured?**
-7. **What statistical test or model did the authors use to analyze
-   it** — and does that choice match the design (matching what we
-   covered in Weeks 5 and 7 onward)?
+## Common distributions
 
-## Worked example (hypothetical)
+```{r}
+#| label: fig-dists
+#| fig-cap: "Four common distributions"
+n <- 1000
+dists <- tibble(
+  normal = rnorm(n, mean = 20, sd = 3),
+  binomial = rbinom(n, size = 20, prob = 0.3),
+  poisson = rpois(n, lambda = 4),
+  exponential = rexp(n, rate = 0.5)
+) |>
+  pivot_longer(everything(), names_to = "distribution", values_to = "value")
 
-Consider a hypothetical study: researchers want to know whether a
-soil amendment increases seedling survival in a restoration
-planting. They have 40 plots across a hillside, and randomly assign
-half to receive the amendment and half to serve as controls. Survival
-is recorded after one growing season.
+ggplot(dists, aes(value)) +
+  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  facet_wrap(~distribution, scales = "free") +
+  theme_minimal()
+```
 
-Applying the framework:
+## SD vs. SE
 
-1. **Experimental unit:** the plot (not the individual seedling —
-   seedlings within a plot share soil and microclimate, so they
-   aren't independent).
-2. **Treatments:** one factor, two levels (amendment vs. control).
-3. **Replication:** 20 plots per treatment.
-4. **Randomization:** yes — amendment assigned randomly across plots.
-5. **Blocking:** none mentioned; if the hillside has a known
-   elevation gradient, that's a missed opportunity to block.
-6. **Response variable:** proportion of seedlings surviving per plot.
-7. **Analysis:** a logistic regression or a t-test on
-   arcsine-transformed proportions would both be defensible choices
-   here — this connects to Week 11's lecture on the logistic
-   alternative to `lm()`.
+```{r}
+x <- rnorm(25, mean = 50, sd = 8)
+c(sd = sd(x), se = sd(x) / sqrt(length(x))) # <1>
+```
 
-## Exercise: find your own paper
+1. SE shrinks with the square root of the sample size.
 
-::: {.callout-note}
+```{r}
+#| label: fig-se
+#| fig-cap: "SD stays flat, SE shrinks, as sample size grows"
+sizes <- c(5, 10, 20, 50, 100, 500)
+map_dfr(sizes, \(n) {
+  x <- rnorm(n, 50, 8)
+  tibble(n = n, SD = sd(x), SE = sd(x) / sqrt(n))
+}) |>
+  pivot_longer(c(SD, SE), names_to = "statistic") |>
+  ggplot(aes(n, value, color = statistic)) +
+  geom_line() +
+  geom_point() +
+  scale_x_log10() +
+  theme_minimal()
+```
+
+## The sampling distribution of the mean
+
+```{r}
+#| label: fig-clt
+#| fig-cap: "Means of skewed samples are approximately normal"
+means <- replicate(2000, mean(rexp(30, rate = 1))) # <1>
+ggplot(tibble(means), aes(means)) +
+  geom_histogram(bins = 40, fill = "steelblue", color = "white") +
+  theme_minimal()
+```
+
+1. Draw 30 values from a skewed distribution, take the mean, and repeat 2,000 times.
+
+The raw data are skewed, but the means are close to normal, and their spread is about $1/\sqrt{30}$.
+
+```{r}
+c(sd_of_means = sd(means), predicted_se = 1 / sqrt(30))
+```
+
+::: callout-note
 ## Exercise 1
-Find one primary research article in your own subfield that includes
-an experiment (not a purely observational study). Using the
-framework above, answer all seven questions for that paper's design.
-If any answer isn't clear from the methods section, say so — that's
-itself a useful finding about how clearly (or not) the study reported
-its design.
+Repeat the sampling-distribution simulation with samples of size 5 and size 100. How does the spread of the means change?
 :::
 
-::: {.callout-note}
+::: callout-note
 ## Exercise 2
-Would you have designed the study differently? Propose one concrete
-change (e.g., adding a blocking factor, increasing replication,
-changing what's randomized) and explain what it would buy you.
+Which distribution would you use for: (a) the number of seeds that germinate out of 50 sown, (b) the number of aphids on a leaf, (c) body mass of adult mice? Explain.
 :::
 
 ## Wrap-up
 
-This tutorial is deliberately close to this week's
-[assignment](../assignments/week06-assignment.qmd) — the assignment
-asks you to do a more polished, formally written version of exactly
-this exercise with a paper of your choosing.
+Keep this file — the exercises feed directly into this week's [assignment](../assignments/week06-assignment.qmd).

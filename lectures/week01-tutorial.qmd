@@ -1,26 +1,67 @@
 ---
 title: "Week 1 Tutorial: Getting R Running"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture on setup and why design matters"
+subtitle: "Wednesday tutorial · course introduction, RStudio, and project folders"
 toc: true
 ---
 
 ## Goals
 
+- Understand the two trajectories of the course and how we'll work
 - Confirm R, RStudio, and Quarto are installed and working
-- Get comfortable with the RStudio panes and project workflow
+- Tour RStudio, and set up a course folder and project
 - Write and run your first few lines of R
+
+## Course intro
+
+The course introduction slides are [here](week01-slides.qmd). Three things to take away today:
+
+- The course runs along **two trajectories**: (I) the philosophy and implementation of experiments and (II) the technical skills to analyze the data.
+- The **AI statement** in the syllabus: please read it now.
+- The **replication crisis** is why design and transparent analysis matter.
 
 ## Installation check
 
-Run this chunk. If it errors, come to office hours or post on Canvas
-for install help — don't struggle with this alone before Week 2.
+Run this chunk. If it errors, come to office hours or post on Canvas for install help — don't struggle with this alone before Week 2.
 
 ```{r}
 #| label: setup
-r_version <- R.version.string
+r_version <- R.version.string # <1>
 r_version
-library(tidyverse)
+library(tidyverse) # <2>
 ```
+
+1. `R.version.string` stores a piece of text describing your R version.
+2. Loads the `tidyverse` collection of packages we'll use all semester.
+
+## A tour of RStudio
+
+RStudio has four panes. Open one with **File → New File → Quarto Document** and find each:
+
+| Pane | What it does |
+|---|---|
+| Source (top left) | Where you write `.qmd` and `.R` files |
+| Console (bottom left) | Where R actually runs code |
+| Environment (top right) | Objects R is currently holding |
+| Files / Plots / Help (bottom right) | Your folder, your figures, documentation |
+
+## Course and project folders
+
+Every analysis should live in its own **project folder**. For this course:
+
+```
+biol4860/
+├── week01/
+│   ├── week01-assignment.qmd
+│   └── data/
+├── week02/
+└── ...
+```
+
+1. Make a folder called `biol4860` somewhere you will remember.
+2. In RStudio: **File → New Project → Existing Directory**, and choose that folder.
+3. Keep each week's files in their own subfolder, with data in a `data/` folder.
+
+Opening the `.Rproj` file sets R's working directory to the project folder, so file paths like `data/file.csv` just work.
 
 ## File types you'll see in this course
 
@@ -35,20 +76,23 @@ library(tidyverse)
 ## Your first R
 
 ```{r}
-# Assignment
-wing_length <- c(23.1, 25.4, 22.8, 26.0, 24.3)
+wing_length <- c(23.1, 25.4, 22.8, 26.0, 24.3) # <1>
 
-# Basic functions
-mean(wing_length)
+mean(wing_length) # <2>
 sd(wing_length)
 length(wing_length)
 ```
 
+1. `<-` stores the values in an object named `wing_length`.
+2. Functions take an object and return a result.
+
 ```{r}
-# Indexing
-wing_length[1]
-wing_length[wing_length > 24]
+wing_length[1] # <1>
+wing_length[wing_length > 24] # <2>
 ```
+
+1. Square brackets pick out elements by position.
+2. A logical test inside brackets keeps only the values where it is `TRUE`.
 
 ## Your first plot
 
@@ -67,21 +111,14 @@ tibble(wing_length) |>
 
 ::: {.callout-note}
 ## Exercise 1
-Create a vector `body_mass` with 5 values of your choosing (grams).
-Compute its mean, standard deviation, and range using built-in
-functions (don't hardcode the answers).
+Create a vector `body_mass` with 5 values of your choosing (grams). Compute its mean, standard deviation, and range using built-in functions (don't hardcode the answers).
 :::
 
 ::: {.callout-note}
 ## Exercise 2
-In a sentence or two: why might a biologist care about *designing*
-an experiment carefully, rather than just collecting data and running
-a statistical test afterward? There's no single right answer — this
-is meant to get you thinking ahead of Week 5.
+In a sentence or two: why might a biologist care about *designing* an experiment carefully, rather than just collecting data and running a statistical test afterward? There's no single right answer — this is meant to get you thinking ahead of Week 2.
 :::
 
 ## Wrap-up
 
-Keep this file — the exercises here feed directly into this week's
-[assignment](../assignments/week01-assignment.qmd). Next week we go
-much further into R syntax and start wrangling real data.
+Keep this file — the exercises here feed directly into this week's [assignment](../assignments/week01-assignment.qmd). Next week we start on the principles of experimental design, and the basics of R syntax.

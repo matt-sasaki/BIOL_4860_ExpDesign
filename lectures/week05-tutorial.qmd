@@ -1,98 +1,90 @@
 ---
-title: "Week 5 Tutorial: Randomization, Replication, and Blocking"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture on design principles"
+title: "Week 5 Tutorial: Exploratory Data Analysis and Visualization II"
+subtitle: "Wednesday tutorial · summaries and intuition"
 toc: true
 ---
 
 ## Goals
 
-- Distinguish true replicates from pseudoreplicates
-- Simulate a randomized block design in R
-- See how blocking can reduce residual variance
+- Compute and interpret summary statistics by group
+- Build intuition for what means, medians, and spreads do
+- Show data and summaries together
 
-## Warm-up discussion
-
-::: {.callout-note}
-## Exercise 1: Spot the pseudoreplication
-A student measures leaf area on 40 leaves taken from a single tree
-per treatment (2 trees total, one per treatment) and treats each leaf
-as an independent replicate. What is the true experimental unit here?
-What would you recommend instead?
-:::
-
-## Simulating a randomized complete block design
-
-Suppose greenhouse bench position affects plant growth independent of
-treatment. A randomized block design assigns each treatment once per
-bench (block), so bench-to-bench variation can be separated from
-treatment effects.
+## Setup
 
 ```{r}
 #| label: setup
 library(tidyverse)
-set.seed(1)
 ```
 
+## Summaries by group
+
 ```{r}
-#| label: simulate-rcbd
-n_blocks <- 6
-treatments <- c("Control", "Low_N", "High_N")
-
-design <- expand_grid(block = factor(1:n_blocks), treatment = treatments)
-
-block_effect <- rnorm(n_blocks, mean = 0, sd = 3)
-names(block_effect) <- levels(design$block)
-
-design <- design |>
-  mutate(
-    trt_effect = case_when(
-      treatment == "Control" ~ 0,
-      treatment == "Low_N"   ~ 2,
-      treatment == "High_N"  ~ 5
-    ),
-    growth = 20 + trt_effect + block_effect[as.character(block)] +
-      rnorm(n(), 0, 1.5)
-  )
-
-design
+chickwts |>
+  group_by(feed) |> # <1>
+  summarise(n = n(),
+            mean = mean(weight),
+            median = median(weight),
+            sd = sd(weight),
+            iqr = IQR(weight),
+            .groups = "drop") |>
+  arrange(desc(mean))
 ```
 
+1. Everything after `group_by()` is computed within each feed.
+
+## Summaries and data together
+
 ```{r}
-#| label: fig-rcbd
-#| fig-cap: "Simulated growth by treatment, colored by block"
-ggplot(design, aes(treatment, growth, color = block, group = block)) +
-  geom_point(size = 2) +
-  geom_line(alpha = 0.4) +
+#| label: fig-summary
+#| fig-cap: "Chick weights by feed, with group means"
+ggplot(chickwts, aes(reorder(feed, weight), weight)) +
+  geom_jitter(width = 0.15, alpha = 0.6) +
+  stat_summary(fun = mean, geom = "point", color = "red", size = 3) +
+  coord_flip() +
+  labs(x = "Feed", y = "Weight (g)") +
   theme_minimal()
 ```
 
-## Compare a naive vs. blocked model
+## Intuition: what does an outlier do?
 
 ```{r}
-m_naive  <- aov(growth ~ treatment, data = design)
-m_blocked <- aov(growth ~ treatment + block, data = design)
+set.seed(5)
+x <- rnorm(20, mean = 50, sd = 5)
+c(mean = mean(x), median = median(x), sd = sd(x))
 
-summary(m_naive)
-summary(m_blocked)
+x_out <- c(x, 120) # <1>
+c(mean = mean(x_out), median = median(x_out), sd = sd(x_out))
 ```
 
-::: {.callout-note}
-## Exercise 2
-Compare the residual (within-group) mean square between the two
-models. What happened to it once `block` was added, and why? How
-does this affect your ability to detect the treatment effect?
+1. Add one extreme value.
+
+The median barely moves; the mean and SD move a lot.
+
+## Intuition: same mean, different spread
+
+```{r}
+#| label: fig-spread
+#| fig-cap: "Two groups with the same mean but different spread"
+spread_demo <- tibble(
+  group = rep(c("Low spread", "High spread"), each = 100),
+  value = c(rnorm(100, 50, 2), rnorm(100, 50, 10))
+)
+ggplot(spread_demo, aes(value, fill = group)) +
+  geom_density(alpha = 0.5) +
+  theme_minimal()
+```
+
+::: callout-note
+## Exercise 1
+For `PlantGrowth`, compute `n`, mean, median, and SD of `weight` for each `group`. Make a plot that shows both the individual points and the group means.
 :::
 
-::: {.callout-note}
-## Exercise 3
-Re-run the simulation with `block_effect` set to have `sd = 0.5`
-instead of `3`. Does blocking still help as much? What does this tell
-you about when blocking is worth the added design complexity?
+::: callout-note
+## Exercise 2
+Simulate 30 values from a right-skewed distribution (`rexp(30)`). Compute the mean and median. Which better describes a "typical" value, and why?
 :::
 
 ## Wrap-up
 
-Keep this file — the exercises here feed directly into this week's
-[assignment](../assignments/week05-assignment.qmd). Next week we
-practice recognizing these same design principles in published
-studies.
+Keep this file — the exercises feed directly into this week's [assignment](../assignments/week05-assignment.qmd).

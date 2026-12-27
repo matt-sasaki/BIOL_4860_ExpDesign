@@ -1,14 +1,14 @@
 ---
-title: "Week 11 Tutorial: Generalized Linear Models"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture"
+title: "Week 11 Tutorial: Multiple Linear Regression"
+subtitle: "Wednesday tutorial · multiple predictors, interactions, and effect sizes"
 toc: true
 ---
 
 ## Goals
 
--   Fit logistic and Poisson regression with `glm()`
--   Use `marginaleffects` to report effects on the response scale
--   Show that the chi-square test is a log-linear model
+-   Fit linear models with more than one predictor, with and without interactions
+-   Understand Type I, II, and III sums of squares
+-   Calculate and interpret effect sizes with `marginaleffects`
 
 ## Setup
 
@@ -16,131 +16,145 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(car) # <1>
 library(marginaleffects)
 ```
 
-## Binary data: logistic regression
+1. For `Anova()`, which gives Type II and III tests.
 
-Simulated seedling survival in sun vs. shade (60 seedlings each):
+## Case study 1: two numeric predictors
 
 ```{r}
-set.seed(11)
-seedlings <- tibble(light = rep(c("Sun", "Shade"), each = 60)) |>
-  mutate(light = factor(light, levels = c("Shade", "Sun")),
-         survived = rbinom(n(), 1, ifelse(light == "Sun", 0.7, 0.4)))
+m_trees <- lm(Volume ~ Girth + Height, data = trees)
+summary(m_trees)
 ```
 
 ```{r}
-m_log <- glm(survived ~ light, family = binomial, data = seedlings)
-summary(m_log)
+avg_slopes(m_trees) # <1>
 ```
 
-The `lightSun` coefficient is a **log odds ratio**. Few people can interpret that. Ask in the units of the data:
+1. The slope of each predictor, holding the other fixed, with confidence intervals.
+
+Compare the `Height` slope here with the simple `Volume ~ Height` model:
 
 ```{r}
-avg_predictions(m_log, by = "light")
+coef(lm(Volume ~ Height, data = trees))
+cor(trees$Girth, trees$Height) # <1>
 ```
 
-```{r}
-avg_comparisons(m_log, variables = "light")
-```
-
-The difference in survival probability is the effect size most biologists want. Ratios are available too:
-
-```{r}
-avg_comparisons(m_log, variables = "light", comparison = "ratio")
-```
-
-```{r}
-avg_comparisons(m_log, variables = "light", comparison = "lnor", transform = "exp")
-```
+1. Girth and height are correlated, so each one partly stands in for the other when alone in the model.
 
 ::: callout-note
 ## Exercise 1
-
-Which is more informative to report: the risk difference, the risk ratio, or the odds ratio? When might they tell very different stories?
+Use `plot_slopes(m_trees, variables = "Height", condition = "Girth")`. Is the slope constant across girth? Why should it be, in this model?
 :::
 
-## A continuous predictor in a GLM
+## Case study 2: groups and a covariate, with and without an interaction
 
-Add seedling height:
-
-```{r}
-seedlings$height <- round(rnorm(nrow(seedlings), 10, 2), 1)
-m_log2 <- glm(survived ~ light + height, family = binomial, data = seedlings)
-```
+Using `iris`: does sepal length differ among species after accounting for petal length?
 
 ```{r}
-#| label: fig-logit
-#| fig-cap: "Predicted survival probability across height and light"
-plot_predictions(m_log2, condition = c("height", "light")) +
+#| label: fig-iris
+#| fig-cap: "Sepal vs. petal length by species"
+ggplot(iris, aes(Petal.Length, Sepal.Length, color = Species)) +
+  geom_point() +
   theme_minimal()
 ```
 
 ```{r}
-avg_slopes(m_log2, variables = "height")
+m_add <- lm(Sepal.Length ~ Species + Petal.Length, data = iris)
+m_int <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+anova(m_add, m_int) # <1>
 ```
 
-## Count data: Poisson regression
+1. Does letting the slope differ by species improve the fit?
 
-`InsectSprays`: insects surviving six insecticide sprays.
+The raw interaction coefficients are hard to read. Ask for the slope in each species instead:
 
 ```{r}
-ggplot(InsectSprays, aes(spray, count)) +
-  geom_boxplot() +
+avg_slopes(m_int, variables = "Petal.Length", by = "Species")
+```
+
+```{r}
+avg_slopes(m_int, variables = "Petal.Length", by = "Species", hypothesis = "pairwise")
+```
+
+```{r}
+#| label: fig-int
+#| fig-cap: "Model predictions with an interaction"
+plot_predictions(m_int, condition = c("Petal.Length", "Species")) +
   theme_minimal()
 ```
 
+## Case study 3: two factors, and Type I/II/III
+
+`ToothGrowth`: tooth length by supplement and dose. First the balanced design:
+
 ```{r}
-m_pois <- glm(count ~ spray, family = poisson, data = InsectSprays)
+tg <- ToothGrowth |> mutate(dose = factor(dose))
+m_tg <- lm(len ~ supp * dose, data = tg)
+anova(m_tg)
+```
+
+Now make the data **unbalanced**, as real data often are:
+
+```{r}
+set.seed(11)
+tg_unbal <- tg |> slice(-sample(which(tg$supp == "VC" & tg$dose == "2"), 7))
+table(tg_unbal$supp, tg_unbal$dose)
 ```
 
 ```{r}
-avg_predictions(m_pois, by = "spray")
+m_unbal <- lm(len ~ supp * dose, data = tg_unbal)
+m_unbal2 <- lm(len ~ dose * supp, data = tg_unbal) # <1>
+anova(m_unbal)  # Type I
+anova(m_unbal2) # Type I, different order
 ```
 
-Rate ratios relative to spray A:
+1. Same model, terms in the opposite order. Type I results change with the order.
 
 ```{r}
-avg_comparisons(m_pois, variables = list(spray = "reference"), comparison = "ratio")
-```
-
-Check for overdispersion: residual deviance should be close to its degrees of freedom.
-
-```{r}
-deviance(m_pois) / df.residual(m_pois)
-```
-
-## Chi-square as a linear model
-
-A hand-built 2×2 table: germination (yes/no) with and without cold stratification.
-
-```{r}
-germ <- data.frame(
-  treatment = rep(c("Stratified", "Control"), each = 2),
-  germinated = rep(c("Yes", "No"), times = 2),
-  n = c(30, 10, 18, 22)
-)
-xtabs(n ~ treatment + germinated, germ)
+Anova(m_unbal, type = 2)
 ```
 
 ```{r}
-chisq.test(xtabs(n ~ treatment + germinated, germ), correct = FALSE)
+Anova(m_unbal, type = 3, contrasts = list(supp = "contr.sum", dose = "contr.sum")) # <1>
 ```
 
-The same test as a Poisson regression. The **interaction** asks whether the germination split depends on treatment:
+1. Type III tests need sum-to-zero contrasts to be meaningful.
+
+### Effect sizes with interactions
+
+The interaction is significant, so "the effect of supplement" depends on dose. Estimate it at each dose:
 
 ```{r}
-m_chi <- glm(n ~ treatment * germinated, family = poisson, data = germ)
-anova(m_chi, test = "Rao")
+avg_comparisons(m_tg, variables = "supp", by = "dose")
 ```
 
-The `Rao` score statistic for the interaction matches the chi-square.
+```{r}
+#| label: fig-tg
+#| fig-cap: "Predicted tooth length by supplement and dose"
+plot_predictions(m_tg, condition = c("dose", "supp")) +
+  theme_minimal()
+```
+
+A **standardized** version divides by the residual SD:
+
+```{r}
+est <- avg_comparisons(m_tg, variables = "supp", by = "dose")
+est$estimate / sigma(m_tg)
+```
 
 ::: callout-note
 ## Exercise 2
+At which dose does supplement matter, and how large is the effect in mm and in SD units? Why is the single "main effect of supplement" a poor summary?
+:::
 
-Convert the same table to individual-level data (one row per seed) and fit `glm(germinated ~ treatment, family = binomial)`. Use `avg_comparisons()` to report the difference in germination probability. How does the answer relate to the chi-square result?
+## Multi-factorial designs
+
+::: callout-note
+## Exercise 3
+A lab wants to test the effects of temperature (3 levels), light (2 levels), and nutrient (3 levels) on algal growth. (a) How many treatment combinations are in a full factorial? (b) Why can a one-factor-at-a-time experiment never detect an interaction? (c) If only 8 tanks are available, what could you do?
 :::
 
 ## Wrap-up

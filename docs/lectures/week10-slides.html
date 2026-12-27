@@ -7,26 +7,20 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
 
-  <title>Experimental Design &amp; Analysis in Biology – Multiple Regression, ANCOVA, and Interactions</title>
+  <title>Experimental Design &amp; Analysis in Biology – Everything Is a Linear Model</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -35,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-a5b00a0f24cf53239187843a578bc541.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-05635c23087c22ea4d09ab8adfc106c8.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -135,7 +129,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Multiple Regression, ANCOVA, and Interactions</h1>
+  <h1 class="title">Everything Is a Linear Model</h1>
   <p class="subtitle">Week 10 · BIOL 4860/5860</p>
 
 <div class="quarto-title-authors">
@@ -145,9 +139,37 @@
 <section id="last-week" class="slide level2">
 <h2>Last week</h2>
 <ul>
-<li>t-tests, ANOVA, and correlation are all <code>lm()</code> with one predictor</li>
-<li>This week: <strong>more than one predictor</strong> — the models that biological experiments actually need</li>
+<li>Correlation: how tightly do two numeric variables follow a line?</li>
+<li>This week the menu of tests becomes <strong>one idea</strong>:</li>
 </ul>
+<blockquote>
+<p>Most common statistical tests are special cases of the <strong>linear model</strong>. — Jonas Lindeløv, <em>Common statistical tests are linear models</em></p>
+</blockquote>
+</section>
+<section id="concept-how-does-something-change-as-predictors-change" class="slide level2">
+<h2>Concept: how does something change as predictors change?</h2>
+<ul>
+<li>A linear model describes the <strong>average outcome</strong> as a function of one or more predictors</li>
+<li>Every other quantity (a difference, a slope, a p-value) is a question about that model</li>
+</ul>
+</section>
+<section id="the-one-equation" class="slide level2">
+<h2>The one equation</h2>
+<p><span class="math display">\[y = \beta_0 + \beta_1 x_1 + \dots + \varepsilon\]</span></p>
+<ul>
+<li>In R: <code>lm(y ~ 1 + x1 + ...)</code></li>
+<li>The test you want is almost always <strong>a question about one or more β’s</strong></li>
+</ul>
+</section>
+<section id="activity-match-the-test-to-the-model" class="slide level2">
+<h2>Activity: match the test to the model</h2>
+<ul>
+<li>Cards with classic tests on one side, <code>lm()</code> calls on the other</li>
+<li>In groups, match them, then check against the table on the next slides</li>
+</ul>
+</section>
+<section id="one-sample-and-paired-t-tests" class="slide level2">
+<h2>One sample and paired t-tests</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -157,90 +179,147 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>ANCOVA</td>
-<td><code>lm(y ~ group + x)</code></td>
+<td>One-sample t-test</td>
+<td><code>lm(y ~ 1)</code></td>
 </tr>
 <tr class="even">
-<td>Two-way ANOVA</td>
-<td><code>lm(y ~ A * B)</code></td>
+<td>Paired t-test</td>
+<td><code>lm(y2 - y1 ~ 1)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The intercept <strong>is</strong> the mean (or the mean difference)</li>
+</ul>
+</section>
+<section id="two-groups-and-many-groups" class="slide level2">
+<h2>Two groups and many groups</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Classic test</th>
+<th>Linear model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two-sample t-test</td>
+<td><code>lm(y ~ 1 + group)</code></td>
+</tr>
+<tr class="even">
+<td>One-way ANOVA</td>
+<td><code>lm(y ~ 1 + group)</code> + <code>anova()</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Categorical predictors become 0/1 <strong>dummy variables</strong></li>
+<li>Intercept = mean of the reference group; each slope = difference from it</li>
+</ul>
+</section>
+<section id="continuous-predictors-and-ranks" class="slide level2">
+<h2>Continuous predictors, and ranks</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Classic test</th>
+<th>Linear model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pearson correlation</td>
+<td><code>lm(y ~ 1 + x)</code> (standardized)</td>
+</tr>
+<tr class="even">
+<td>Simple regression</td>
+<td><code>lm(y ~ 1 + x)</code></td>
 </tr>
 <tr class="odd">
-<td>Multiple regression</td>
-<td><code>lm(y ~ x1 + x2)</code></td>
+<td>Spearman correlation</td>
+<td><code>lm(rank(y) ~ 1 + rank(x))</code></td>
+</tr>
+<tr class="even">
+<td>Kruskal-Wallis</td>
+<td><code>lm(rank(y) ~ group)</code></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="why-add-predictors" class="slide level2">
-<h2>Why add predictors?</h2>
+<section id="principles-of-a-linear-model" class="slide level2">
+<h2>Principles of a linear model</h2>
 <ul>
-<li><strong>Control for a nuisance variable</strong> (e.g., initial size) → less noise, more power</li>
-<li><strong>Ask about two factors at once</strong> (e.g., supplement <em>and</em> dose)</li>
-<li><strong>Ask whether an effect depends on context</strong> → <em>interactions</em></li>
+<li><strong>Linear:</strong> the <em>parameters</em> are added together; the <em>curve</em> can still bend</li>
+<li><strong>Residuals:</strong> observed − predicted; the part the model doesn’t explain</li>
+<li>Assumptions are about the <strong>residuals</strong>: independent, roughly normal, equal variance</li>
+<li>Check them with a residuals-vs-fitted plot and a Q-Q plot</li>
 </ul>
 </section>
-<section id="ancova" class="slide level2">
-<h2>ANCOVA</h2>
+<section id="experimental-designs-and-interpretation" class="slide level2">
+<h2>Experimental designs and interpretation</h2>
 <ul>
-<li><code>lm(y ~ group + x)</code>: group differences <strong>adjusted</strong> for a continuous covariate</li>
-<li>Fits parallel lines, one per group</li>
-<li>The group coefficient = vertical distance between the lines</li>
+<li>The model describes <strong>association</strong>; the <strong>design</strong> justifies a causal reading</li>
+<li>Randomized treatment → the group coefficient is a causal effect</li>
+<li>Measured predictor → the slope is an association, and confounders may matter</li>
+<li>The same <code>lm()</code> call, two very different claims</li>
 </ul>
 </section>
-<section id="interactions" class="slide level2">
-<h2>Interactions</h2>
+<section id="how-do-we-read-a-linear-model" class="slide level2">
+<h2>How do we “read” a linear model?</h2>
 <ul>
-<li><code>y ~ group * x</code> means <code>y ~ group + x + group:x</code></li>
-<li>The lines can now have <strong>different slopes</strong></li>
-<li>“Does the effect of x depend on group?” is a question about the <code>group:x</code> term</li>
+<li>Coefficients depend on the coding: reference levels, units, interactions</li>
+<li>Better: ask for quantities in the <strong>units of the data</strong></li>
+<li><code>marginaleffects</code> turns a fitted model into <strong>predictions</strong>, <strong>comparisons</strong>, and <strong>slopes</strong></li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What does the model predict?</td>
+<td><code>avg_predictions()</code></td>
+</tr>
+<tr class="even">
+<td>How do groups differ?</td>
+<td><code>avg_comparisons()</code></td>
+</tr>
+<tr class="odd">
+<td>What’s the slope?</td>
+<td><code>avg_slopes()</code></td>
+</tr>
+<tr class="even">
+<td>Custom questions</td>
+<td><code>hypotheses()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="introducing-effect-sizes" class="slide level2">
+<h2>Introducing effect sizes</h2>
+<ul>
+<li>A p-value says <em>whether</em> an effect is detectable; an <strong>effect size</strong> says <em>how big</em></li>
+<li><strong>Raw</strong> effect size: a difference or slope in the original units (grams, mm)</li>
+<li><strong>Standardized</strong> effect size: the difference in SD units (e.g., Cohen’s d)</li>
+<li>Report the estimate with its confidence interval, and what it means biologically</li>
 </ul>
 </section>
-<section id="the-interaction-problem" class="slide level2">
-<h2>The interaction problem</h2>
+<section id="there-is-still-only-one-test" class="slide level2">
+<h2>There is still only one test</h2>
 <ul>
-<li>With an interaction, “the effect of group” has no single value — it depends on x</li>
-<li>Raw coefficients become hard to read: reference levels, centered or not…</li>
-<li>This is where reading the table of coefficients stops working</li>
-</ul>
-</section>
-<section id="marginal-effects-to-the-rescue" class="slide level2">
-<h2>Marginal effects to the rescue</h2>
-<p><code>marginaleffects</code> answers questions in the units of the data:</p>
-<ul>
-<li><code>avg_slopes(m, variables = "x", by = "group")</code> — the slope of x <strong>within each group</strong></li>
-<li><code>avg_comparisons(m, variables = "group", by = "dose")</code> — the group effect <strong>at each dose</strong></li>
-<li><code>plot_predictions(m, condition = c("x", "group"))</code> — the picture</li>
-</ul>
-</section>
-<section id="marginal-means-vs.-marginal-effects" class="slide level2">
-<h2>Marginal means vs.&nbsp;marginal effects</h2>
-<ul>
-<li><strong>Predictions</strong> — the model’s expected outcome at chosen values (<code>predictions()</code>, <code>avg_predictions()</code>)</li>
-<li><strong>Comparisons</strong> — differences or ratios of predictions (<code>comparisons()</code>)</li>
-<li><strong>Slopes</strong> — the rate of change (<code>slopes()</code>)</li>
-<li>Averaged (“<code>avg_</code>”) over the sample, or evaluated at <code>datagrid()</code> values you choose</li>
-</ul>
-</section>
-<section id="effect-sizes" class="slide level2">
-<h2>Effect sizes</h2>
-<ul>
-<li>A p-value says <em>whether</em> an effect is detectable; an <strong>estimate with an interval</strong> says how big</li>
-<li>Marginal effects are effect sizes in the original units (grams, mm, seconds)</li>
-<li>Report: estimate, 95% CI, and what it means biologically</li>
-</ul>
-</section>
-<section id="collinearity-and-caution" class="slide level2">
-<h2>Collinearity and caution</h2>
-<ul>
-<li>Correlated predictors → unstable coefficients (check VIF, <code>performance::check_collinearity()</code>)</li>
-<li>Interpretation of a coefficient is always “holding the others constant”</li>
-<li>Adding predictors doesn’t fix a flawed design</li>
+<li>Every test asks: <em>how surprising is the observed pattern, if there were no effect?</em></li>
+<li>Parametric formulas are shortcuts for answering that</li>
+<li>In Week 14 we’ll answer it directly, by simulation</li>
+<li>Reading: Allen Downey, <a href="https://allendowney.blogspot.com/2016/06/there-is-still-only-one-test.html"><em>There is still only one test</em></a></li>
 </ul>
 </section>
 <section id="this-week" class="slide level2">
 <h2>This week</h2>
 <ul>
-<li><strong>Wednesday (tutorial):</strong> ANCOVA, interactions, and two-way ANOVA with <code>marginaleffects</code></li>
+<li><strong>Wednesday (tutorial):</strong> a linear model with categories (compare to the t-test and ANOVA), and fitting and interpreting a linear model with a numeric predictor</li>
 <li><strong>Assignment + Data Safari #3:</strong> due this week</li>
 </ul>
 
@@ -437,7 +516,7 @@
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -464,173 +543,190 @@
       });
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
-      window.document.addEventListener("DOMContentLoaded", function (event) {
-        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-        tabsets.forEach(function(tabset) {
-          const tabby = new Tabby('#' + tabset.id);
-        });
-        const isCodeAnnotation = (el) => {
-          for (const clz of el.classList) {
-            if (clz.startsWith('code-annotation-')) {                     
-              return true;
-            }
-          }
-          return false;
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
         }
-        const onCopySuccess = function(e) {
-          // button target
-          const button = e.trigger;
-          // don't keep focus
-          button.blur();
-          // flash "checked"
-          button.classList.add('code-copy-button-checked');
-          var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
-          let tooltip;
-          if (window.bootstrap) {
-            button.setAttribute("data-bs-toggle", "tooltip");
-            button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
-            tooltip = new bootstrap.Tooltip(button, 
-              { trigger: "manual", 
-                customClass: "code-copy-button-tooltip",
-                offset: [0, -8]});
-            tooltip.show();    
-          }
-          setTimeout(function() {
-            if (tooltip) {
-              tooltip.hide();
-              button.removeAttribute("data-bs-title");
-              button.removeAttribute("data-bs-toggle");
-              button.removeAttribute("data-bs-placement");
-            }
-            button.setAttribute("title", currentTitle);
-            button.classList.remove('code-copy-button-checked');
-          }, 1000);
-          // clear code selection
-          e.clearSelection();
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
         }
-        const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-        }
-        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-          text: getTextToCopy
-        });
-        clipboard.on('success', onCopySuccess);
-        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-            text: getTextToCopy,
-            container: window.document.getElementById('quarto-embedded-source-code-modal')
-          });
-          clipboardModal.on('success', onCopySuccess);
-        }
-          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-          var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
-          var isInternal = (href) => {
-              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-          }
-          // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-          for (var i=0; i<links.length; i++) {
-            const link = links[i];
-            if (!isInternal(link.href)) {
-              // undo the damage that might have been done by quarto-nav.js in the case of
-              // links that we want to consider external
-              if (link.dataset.originalHref !== undefined) {
-                link.href = link.dataset.originalHref;
-              }
-            }
-          }
-        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-          const config = {
-            allowHTML: true,
-            maxWidth: 500,
-            delay: 100,
-            arrow: false,
-            appendTo: function(el) {
-                return el.closest('section.slide') || el.parentElement;
-            },
-            interactive: true,
-            interactiveBorder: 10,
-            theme: 'light-border',
-            placement: 'bottom-start',
-          };
-          if (contentFn) {
-            config.content = contentFn;
-          }
-          if (onTriggerFn) {
-            config.onTrigger = onTriggerFn;
-          }
-          if (onUntriggerFn) {
-            config.onUntrigger = onUntriggerFn;
-          }
-            config['offset'] = [0,0];
-            config['maxWidth'] = 700;
-          window.tippy(el, config); 
-        }
-        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-        for (var i=0; i<noterefs.length; i++) {
-          const ref = noterefs[i];
-          tippyHover(ref, function() {
-            // use id or data attribute instead here
-            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-            try { href = new URL(href).hash; } catch {}
-            const id = href.replace(/^#\/?/, "");
-            const note = window.document.getElementById(id);
-            if (note) {
-              return note.innerHTML;
-            } else {
-              return "";
-            }
-          });
-        }
-        const findCites = (el) => {
-          const parentEl = el.parentElement;
-          if (parentEl) {
-            const cites = parentEl.dataset.cites;
-            if (cites) {
-              return {
-                el,
-                cites: cites.split(' ')
-              };
-            } else {
-              return findCites(el.parentElement)
-            }
-          } else {
-            return undefined;
-          }
-        };
-        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-        for (var i=0; i<bibliorefs.length; i++) {
-          const ref = bibliorefs[i];
-          const citeInfo = findCites(ref);
-          if (citeInfo) {
-            tippyHover(citeInfo.el, function() {
-              var popup = window.document.createElement('div');
-              citeInfo.cites.forEach(function(cite) {
-                var citeDiv = window.document.createElement('div');
-                citeDiv.classList.add('hanging-indent');
-                citeDiv.classList.add('csl-entry');
-                var biblioDiv = window.document.getElementById('ref-' + cite);
-                if (biblioDiv) {
-                  citeDiv.innerHTML = biblioDiv.innerHTML;
-                }
-                popup.appendChild(citeDiv);
-              });
-              return popup.innerHTML;
-            });
-          }
-        }
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
       });
-      </script>
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
     
 
 </body></html>

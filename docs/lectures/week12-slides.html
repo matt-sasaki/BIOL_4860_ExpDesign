@@ -7,26 +7,20 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
 
-  <title>Experimental Design &amp; Analysis in Biology – Non-Independence: Mixed-Effects Models I</title>
+  <title>Experimental Design &amp; Analysis in Biology – Generalized Linear Models</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -35,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-a5b00a0f24cf53239187843a578bc541.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-05635c23087c22ea4d09ab8adfc106c8.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -135,104 +129,170 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Non-Independence: Mixed-Effects Models I</h1>
+  <h1 class="title">Generalized Linear Models</h1>
   <p class="subtitle">Week 12 · BIOL 4860/5860</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="a-problem-weve-flagged-since-week-5" class="slide level2">
-<h2>A problem we’ve flagged since Week 5</h2>
+<section id="last-week" class="slide level2">
+<h2>Last week</h2>
 <ul>
-<li>Pseudoreplication: measurements from the same site, subject, or plot aren’t independent</li>
-<li>Ignoring this inflates your effective sample size and false-positive rate</li>
-<li>Today: a proper tool for handling it, instead of just avoiding it</li>
+<li>Multiple predictors, interactions, and effect sizes, all with <code>lm()</code></li>
+<li>Today: what if the response isn’t a continuous, bell-shaped number?</li>
 </ul>
 </section>
-<section id="youve-already-seen-it" class="slide level2">
-<h2>You’ve already seen it</h2>
+<section id="concept-how-does-the-likelihood-of-something-change" class="slide level2">
+<h2>Concept: how does the likelihood of something change?</h2>
 <ul>
-<li>The <strong>paired t-test</strong> handles non-independence: each patient measured twice</li>
-<li>In Week 9: <code>lm(y2 - y1 ~ 1)</code></li>
-<li>Another way: keep both measurements, and give each subject its own intercept</li>
+<li>Survived or died. Germinated or didn’t. The number of insects on a plant</li>
+<li>A straight-line model can predict <em>impossible</em> values: negative counts, probabilities above 1</li>
+<li>Fix: keep the linear model, but model a <strong>transformation of the mean</strong></li>
 </ul>
 </section>
-<section id="random-intercepts" class="slide level2">
-<h2>Random intercepts</h2>
-<p><span class="math display">\[y_{ij} = \beta_0 + \beta_1 x_{ij} + u_j + \varepsilon_{ij}, \quad u_j \sim N(0, \sigma_u^2)\]</span></p>
-<ul>
-<li>Each group <em>j</em> (subject, site, chick) has its own baseline <span class="math inline">\(u_j\)</span></li>
-<li>One shared effect <span class="math inline">\(\beta_1\)</span> is estimated for everyone</li>
-<li><code>lmer(y ~ x + (1 | subject))</code></li>
-</ul>
-</section>
-<section id="fixed-vs.-random-effects" class="slide level2">
-<h2>Fixed vs.&nbsp;random effects</h2>
-<ul>
-<li><strong>Fixed</strong>: levels you care about (treatment, diet)</li>
-<li><strong>Random</strong>: groups sampled from a larger population (site, subject, tank)</li>
-<li>Random effects estimate a <strong>variance</strong>, not one coefficient per level</li>
-</ul>
-</section>
-<section id="paired-t-test-random-intercept-model" class="slide level2">
-<h2>Paired t-test = random-intercept model</h2>
+<section id="distributions-refresher" class="slide level2">
+<h2>Distributions refresher</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Classic test</th>
-<th>Linear model</th>
+<th>Response</th>
+<th>Distribution</th>
+<th>Typical parameter</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Paired t-test</td>
-<td><code>lm(y2 - y1 ~ 1)</code></td>
+<td>Binary (0/1)</td>
+<td>Bernoulli / binomial</td>
+<td>probability</td>
 </tr>
 <tr class="even">
-<td>Paired t-test (long data)</td>
-<td><code>lmer(y ~ condition + (1 \| subject))</code></td>
+<td>Counts</td>
+<td>Poisson</td>
+<td>rate</td>
+</tr>
+<tr class="odd">
+<td>Continuous</td>
+<td>Normal</td>
+<td>mean</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Same estimate, same t, same p</li>
-<li>But the mixed model <strong>generalizes</strong>: unbalanced data, more than two time points, covariates</li>
+<li>Each distribution describes the <em>noise</em> around the average</li>
 </ul>
 </section>
-<section id="population-vs.-subject-specific-predictions" class="slide level2">
-<h2>Population vs.&nbsp;subject-specific predictions</h2>
+<section id="activity-generate-the-distributions" class="slide level2">
+<h2>Activity: generate the distributions</h2>
 <ul>
-<li>With random effects, “the prediction” is ambiguous:
+<li>Each person flips a coin 10 times (binomial) and counts the heads</li>
+<li>Each person counts the vehicles passing a window in one minute (Poisson), or we simulate it</li>
+<li>Pool the class’s numbers into a histogram: what shape appears, and how does variance relate to the mean?</li>
+</ul>
+</section>
+<section id="the-generalized-linear-model" class="slide level2">
+<h2>The generalized linear model</h2>
+<p><span class="math display">\[g(\text{mean of } y) = \beta_0 + \beta_1 x_1 + \dots\]</span></p>
 <ul>
-<li>for a typical subject (random effects set to zero)?</li>
-<li>for a specific subject?</li>
+<li>The right-hand side is still the linear model you know</li>
+<li><code>g()</code> is the <strong>link function</strong>; the <strong>family</strong> describes the noise</li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Response</th>
+<th>Family</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Continuous</td>
+<td>gaussian</td>
+<td>identity (= <code>lm</code>)</td>
+</tr>
+<tr class="even">
+<td>Binary</td>
+<td>binomial</td>
+<td>logit</td>
+</tr>
+<tr class="odd">
+<td>Counts</td>
+<td>poisson</td>
+<td>log</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="logistic-regression" class="slide level2">
+<h2>Logistic regression</h2>
+<ul>
+<li><code>glm(survived ~ shade, family = binomial)</code></li>
+<li>Coefficients are <strong>log-odds</strong>: hard to think in!</li>
+<li><code>marginaleffects</code> returns <strong>probabilities</strong>:
+<ul>
+<li><code>avg_predictions(m)</code>: predicted probabilities</li>
+<li><code>avg_comparisons(m)</code>: the difference in probability</li>
+<li><code>comparison = "ratio"</code>: the risk ratio</li>
 </ul></li>
-<li>In <code>marginaleffects</code>: <code>re.form = NA</code> gives population-level predictions</li>
-<li>Marginal effects of the fixed effects are on the same scale as before</li>
 </ul>
 </section>
-<section id="reading-a-mixed-model" class="slide level2">
-<h2>Reading a mixed model</h2>
+<section id="poisson-regression-for-counts" class="slide level2">
+<h2>Poisson regression for counts</h2>
 <ul>
-<li><code>avg_comparisons()</code> for the treatment contrast</li>
-<li><code>avg_slopes(..., by = "diet")</code> for slopes within groups</li>
-<li><code>plot_predictions(m, condition = "Time", re.form = NA)</code> for the population trend</li>
-<li>The <strong>variance of the random effect</strong> tells you how much groups differ at baseline (<code>VarCorr()</code>)</li>
+<li><code>glm(count ~ treatment, family = poisson)</code></li>
+<li>Coefficients are log rate ratios</li>
+<li><code>avg_comparisons(..., comparison = "ratio")</code> gives rate ratios</li>
+<li><strong>Overdispersion:</strong> variance bigger than the mean → <code>quasipoisson</code> or a negative binomial</li>
 </ul>
 </section>
-<section id="design-reminder" class="slide level2">
-<h2>Design reminder</h2>
+<section id="assumptions" class="slide level2">
+<h2>Assumptions</h2>
 <ul>
-<li>A mixed model fixes the statistics, not the design</li>
-<li>You still need enough groups (≥5–6 for each random effect)</li>
-<li>Replication happens at the level where treatment is applied</li>
+<li>Independence of observations</li>
+<li>The right distribution for the response</li>
+<li>Linearity <strong>on the link scale</strong></li>
+<li>No complete separation (a predictor that perfectly predicts the outcome)</li>
+</ul>
+</section>
+<section id="experimental-designs-and-interpretation" class="slide level2">
+<h2>Experimental designs and interpretation</h2>
+<ul>
+<li>Binary outcomes need larger samples than continuous ones</li>
+<li>Replication unit still matters: 100 seeds in 1 dish is <em>n</em> = 1 for dish effects</li>
+<li>Randomized treatment: the probability difference is a causal effect; a measured predictor is an association</li>
+</ul>
+</section>
+<section id="chi-square-is-a-linear-model-too" class="slide level2">
+<h2>Chi-square is a linear model too</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Classic test</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Goodness of fit</td>
+<td><code>glm(n ~ 1, poisson)</code></td>
+</tr>
+<tr class="even">
+<td>Chi-square test of independence</td>
+<td><code>glm(n ~ row * col, poisson)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Cell counts are the response; the <strong>interaction</strong> is the test of association</li>
+<li>Same result as <code>chisq.test()</code>, but now you can add predictors</li>
 </ul>
 </section>
 <section id="this-week" class="slide level2">
 <h2>This week</h2>
 <ul>
-<li><strong>Wednesday (tutorial):</strong> paired t-test as a mixed model; chick growth under different diets</li>
+<li><strong>Wednesday (tutorial):</strong> case study 1, logistic regression; case study 2, Poisson regression compared against chi-square</li>
 <li><strong>Assignment:</strong> due this week</li>
 </ul>
 
@@ -429,7 +489,7 @@
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -456,173 +516,190 @@
       });
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
-      window.document.addEventListener("DOMContentLoaded", function (event) {
-        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-        tabsets.forEach(function(tabset) {
-          const tabby = new Tabby('#' + tabset.id);
-        });
-        const isCodeAnnotation = (el) => {
-          for (const clz of el.classList) {
-            if (clz.startsWith('code-annotation-')) {                     
-              return true;
-            }
-          }
-          return false;
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
         }
-        const onCopySuccess = function(e) {
-          // button target
-          const button = e.trigger;
-          // don't keep focus
-          button.blur();
-          // flash "checked"
-          button.classList.add('code-copy-button-checked');
-          var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
-          let tooltip;
-          if (window.bootstrap) {
-            button.setAttribute("data-bs-toggle", "tooltip");
-            button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
-            tooltip = new bootstrap.Tooltip(button, 
-              { trigger: "manual", 
-                customClass: "code-copy-button-tooltip",
-                offset: [0, -8]});
-            tooltip.show();    
-          }
-          setTimeout(function() {
-            if (tooltip) {
-              tooltip.hide();
-              button.removeAttribute("data-bs-title");
-              button.removeAttribute("data-bs-toggle");
-              button.removeAttribute("data-bs-placement");
-            }
-            button.setAttribute("title", currentTitle);
-            button.classList.remove('code-copy-button-checked');
-          }, 1000);
-          // clear code selection
-          e.clearSelection();
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
         }
-        const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-        }
-        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-          text: getTextToCopy
-        });
-        clipboard.on('success', onCopySuccess);
-        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-            text: getTextToCopy,
-            container: window.document.getElementById('quarto-embedded-source-code-modal')
-          });
-          clipboardModal.on('success', onCopySuccess);
-        }
-          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-          var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
-          var isInternal = (href) => {
-              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-          }
-          // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-          for (var i=0; i<links.length; i++) {
-            const link = links[i];
-            if (!isInternal(link.href)) {
-              // undo the damage that might have been done by quarto-nav.js in the case of
-              // links that we want to consider external
-              if (link.dataset.originalHref !== undefined) {
-                link.href = link.dataset.originalHref;
-              }
-            }
-          }
-        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-          const config = {
-            allowHTML: true,
-            maxWidth: 500,
-            delay: 100,
-            arrow: false,
-            appendTo: function(el) {
-                return el.closest('section.slide') || el.parentElement;
-            },
-            interactive: true,
-            interactiveBorder: 10,
-            theme: 'light-border',
-            placement: 'bottom-start',
-          };
-          if (contentFn) {
-            config.content = contentFn;
-          }
-          if (onTriggerFn) {
-            config.onTrigger = onTriggerFn;
-          }
-          if (onUntriggerFn) {
-            config.onUntrigger = onUntriggerFn;
-          }
-            config['offset'] = [0,0];
-            config['maxWidth'] = 700;
-          window.tippy(el, config); 
-        }
-        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-        for (var i=0; i<noterefs.length; i++) {
-          const ref = noterefs[i];
-          tippyHover(ref, function() {
-            // use id or data attribute instead here
-            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-            try { href = new URL(href).hash; } catch {}
-            const id = href.replace(/^#\/?/, "");
-            const note = window.document.getElementById(id);
-            if (note) {
-              return note.innerHTML;
-            } else {
-              return "";
-            }
-          });
-        }
-        const findCites = (el) => {
-          const parentEl = el.parentElement;
-          if (parentEl) {
-            const cites = parentEl.dataset.cites;
-            if (cites) {
-              return {
-                el,
-                cites: cites.split(' ')
-              };
-            } else {
-              return findCites(el.parentElement)
-            }
-          } else {
-            return undefined;
-          }
-        };
-        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-        for (var i=0; i<bibliorefs.length; i++) {
-          const ref = bibliorefs[i];
-          const citeInfo = findCites(ref);
-          if (citeInfo) {
-            tippyHover(citeInfo.el, function() {
-              var popup = window.document.createElement('div');
-              citeInfo.cites.forEach(function(cite) {
-                var citeDiv = window.document.createElement('div');
-                citeDiv.classList.add('hanging-indent');
-                citeDiv.classList.add('csl-entry');
-                var biblioDiv = window.document.getElementById('ref-' + cite);
-                if (biblioDiv) {
-                  citeDiv.innerHTML = biblioDiv.innerHTML;
-                }
-                popup.appendChild(citeDiv);
-              });
-              return popup.innerHTML;
-            });
-          }
-        }
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
       });
-      </script>
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
     
 
 </body></html>

@@ -29,9 +29,11 @@ Experiments are one of the main ways in which we expand our understanding of bio
 
 The course runs in three modules — see the full [Schedule](schedule.qmd) for week-by-week topics:
 
-1.  **R Crash Course** (Weeks 1–3) — introduction to R, data management best practices, and the typical analytic workflow for experimental work in the life sciences.
-2.  **Data Exploration** (Weeks 4–6) — working with data in R, focused on summarizing and visualizing key characteristics of biological data.
-3.  **Statistical Analysis and Interpretation** (Weeks 7–14) — commonly used experimental designs and the statistical techniques typically used to analyze biological data, pairing fundamental principles with applied practice each week. After Spring Break (Weeks 9–14) the module is organized around the idea that *common statistical tests are linear models*: t-tests, ANOVA, ANCOVA, correlation, chi-square tests, and (with extensions) mixed-effects models are all special cases of one framework. We interpret every model with the `marginaleffects` R package, which turns fitted models into predictions, comparisons, and slopes in the units of the data.
+1.  **Principles of Experimental Design and R Basics** (Weeks 1–3) — hypotheses, controls, randomization, replication, and common pitfalls in experimental design, alongside an introduction to R and data wrangling with the tidyverse.
+2.  **Exploratory Data Analysis** (Weeks 4–6) — visualizing, summarizing, and describing the distributions of biological data.
+3.  **Statistical Modeling and Interpretation** (Weeks 7–14) — comparing groups (t-tests, chi-square tests, ANOVA), then correlation and the idea that *common statistical tests are linear models*: multiple regression, generalized linear models, and mixed-effects models, with simulation and permutation as a general way to test any hypothesis. Models are interpreted with predictions, comparisons, and slopes in the units of the data (using the `marginaleffects` R package), not by p-values alone.
+
+This course builds a strong foundation and leaves more advanced topics, such as model selection, Bayesian approaches, and machine learning, for later courses.
 
 ## Learning objectives
 
@@ -44,6 +46,7 @@ At the end of this course, students will be able to:
 - Explain how common statistical tests (t-tests, ANOVA, correlation, chi-square) are special cases of the linear model, and fit them as such in R.
 - Extend linear models to multiple predictors, interactions, non-normal responses (GLMs), and non-independent data (mixed-effects models).
 - Interpret model results as estimates with uncertainty using marginal effects (predictions, comparisons, and slopes) rather than p-values alone.
+- Use simulation and permutation to test hypotheses when standard assumptions do not hold.
 - Interpret the results of key statistical analyses.
 
 ## Required course materials

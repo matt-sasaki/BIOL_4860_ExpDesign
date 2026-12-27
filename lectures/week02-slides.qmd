@@ -1,5 +1,5 @@
 ---
-title: "R Fundamentals and Data Wrangling"
+title: "Principles of Experimental Design I"
 subtitle: "Week 2 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,76 +13,54 @@ format:
       grid: false
 ---
 
-## Last week
+## Concept: how do we know things?
 
-- Got R, RStudio, and Quarto installed
-- Wrote a first few lines: vectors, `mean()`, `sd()`, a histogram
+- You observe that plants near a stream look healthier
+- Which of these would convince you that the stream *causes* it?
+  - A. More photos of healthy plants near the stream
+  - B. A statistical test on measurements from 50 plants
+  - C. Moving some plants to the stream, and others away, at random
+- Discuss with a neighbor for two minutes
 
-## Today: two halves
+## Find your unicorn
 
-1.  R fundamentals — functions, control flow, data frames
-2.  Data wrangling — importing, cleaning, and reshaping data
+- A **hypothesis** is a tentative explanation for something you observed
+- A good hypothesis has three features:
+  1. A **mechanism**: *why* would this be true?
+  2. It is **testable**: you could collect data that bears on it
+  3. It is **falsifiable**: some result would show it is wrong
+- "Unicorns exist" is easy to state, and impossible to falsify
 
-## Why functions?
+## Activity: hypotheses from spurious correlations
 
-- Anything you do more than twice should probably be a function
-- A function takes input, does something, returns output
+1. Open [tylervigen.com/spurious-correlations](https://www.tylervigen.com/spurious-correlations) and pick one chart
+2. Write a hypothesis that links the two variables. It must include a **mechanism**, and be **testable** and **falsifiable**
+3. Swap with a neighbor: can they think of a result that would falsify it?
+4. What would an *experiment* look like, as opposed to this observational pattern?
 
-``` r
-classify_size <- function(x, threshold = 24) {
-  if (x > threshold) "large" else "small"
-}
-```
+## Observational studies vs. experiments
 
-## Data frames (tibbles)
+|  | Observational | Experiment |
+|----|----|----|
+| Who decides the treatment? | Nature (or the subject) | The researcher |
+| Can we claim causation? | Rarely | Yes, if designed well |
+| Main threat | Confounding | Poor control, low replication |
 
-- The core data structure for this entire course
-- Each row = one observation; each column = one variable
-- `group_by()` + `summarise()` is the single most useful pattern you'll learn
+## The core principles
 
-``` r
-birds |>
-  group_by(species) |>
-  summarise(mean_wing = mean(wing_length))
-```
+- **Control:** compare against a baseline that differs only in the thing you manipulated
+- **Randomization:** assign treatments by chance, so nothing hidden lines up with treatment
+- **Replication:** measure enough independent units to separate signal from noise
+- **Blocking:** group similar units, so known nuisance variation doesn't swamp the effect
 
-## Importing real data
+## The experimental unit
 
-- `read_csv("data/your_file.csv")` — the workhorse
-- Always look before you touch:
-  - `glimpse()` — what columns, what types
-  - `summary()` — ranges, missing values, obvious problems
+- The thing that was **independently assigned** to a treatment
+- Not necessarily the thing you measured
+- 1 tank of 50 fish is *n = 1* for a tank-level treatment
 
-## The core dplyr verbs
+## Next time
 
-- `filter()` — keep some rows
-- `select()` — keep some columns
-- `mutate()` — add/change a column
-- `arrange()` — sort
-- `group_by()` + `summarise()` — collapse to group-level summaries
-
-## Tidy data: one row per observation
-
-- **Wide**: one row per subject, repeated-measure columns (`height_wk1`, `height_wk2`, ...)
-- **Long**: one row per subject-per-timepoint
-- Most models in R (and most of this course) expect **long** data
-
-## Wide → long → wide
-
-``` r
-growth_long <- growth_wide |>
-  pivot_longer(cols = starts_with("height_wk"),
-               names_to = "week", values_to = "height")
-```
-
-- `pivot_wider()` does the reverse when you need it
-
-## Why this distinction matters
-
-- The experimental/observational unit should usually be **one row**
-- Get this wrong, and your model's degrees of freedom (and your p-values) will be wrong too — a preview of Week 5
-
-## This week
-
-- **Wednesday (tutorial):** hands-on practice with all of the above
-- **Assignment:** apply these verbs to a new dataset
+- Sketching designs, sample size, and common mistakes (Week 3)
+- **Wednesday (tutorial):** basics of R: syntax, simple operations, and data types
+- **Assignment:** write a hypothesis, and practice with R basics

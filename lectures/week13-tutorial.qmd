@@ -1,14 +1,15 @@
 ---
-title: "Week 13 Tutorial: Mixed-Effects Models II"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture"
+title: "Week 13 Tutorial: Mixed-Effects Models"
+subtitle: "Wednesday tutorial · random intercepts, random slopes, nested and crossed designs"
 toc: true
 ---
 
 ## Goals
 
--   Fit and interpret random-slope models
+-   Recognize non-independence in a dataset
+-   Fit and interpret random-intercept and random-slope models with `lmer()`
 -   Distinguish nested and crossed random effects
--   Report population-level marginal effects from mixed models
+-   Report population-level effects with `marginaleffects`
 
 ## Setup
 
@@ -17,13 +18,84 @@ toc: true
 #| message: false
 library(tidyverse)
 library(lme4)
-library(lmerTest)
+library(lmerTest) # <1>
 library(marginaleffects)
 ```
 
-## Random slopes: sleep deprivation
+1. Adds p-values for the fixed effects of `lmer()` models.
 
-`sleepstudy` (from `lme4`): reaction time of 18 subjects restricted to 3 hours of sleep per night over 10 days.
+## The paired t-test, as a mixed model
+
+```{r}
+sleep2 <- sleep |> rename(drug = group)
+t.test(extra ~ drug, data = sleep2, paired = TRUE)
+```
+
+```{r}
+m_pair <- lmer(extra ~ drug + (1 | ID), data = sleep2) # <1>
+summary(m_pair)
+```
+
+1. Each patient (`ID`) gets their own baseline.
+
+Same t value, same p. The model also estimates how much patients differ at baseline:
+
+```{r}
+VarCorr(m_pair)
+avg_comparisons(m_pair, variables = "drug")
+```
+
+::: callout-note
+## Exercise 1
+What happens to the p-value if you ignore the pairing: `lm(extra ~ drug, data = sleep2)`? Why?
+:::
+
+## Case study: repeated measures over time
+
+`ChickWeight`: weights of chicks over 21 days on different diets. We'll compare diets 1 and 2.
+
+```{r}
+cw <- ChickWeight |>
+  filter(Diet %in% c("1", "2")) |>
+  mutate(Chick = factor(Chick, ordered = FALSE), Diet = droplevels(Diet))
+```
+
+```{r}
+#| label: fig-chicks
+#| fig-cap: "Individual chick growth trajectories"
+ggplot(cw, aes(Time, weight, group = Chick, color = Diet)) +
+  geom_line(alpha = 0.6) +
+  theme_minimal()
+```
+
+Ignoring the chick structure treats ~500 measurements as independent. Instead:
+
+```{r}
+m_cw <- lmer(weight ~ Time * Diet + (1 | Chick), data = cw)
+summary(m_cw)
+```
+
+Growth rates within each diet (grams per day):
+
+```{r}
+avg_slopes(m_cw, variables = "Time", by = "Diet")
+avg_slopes(m_cw, variables = "Time", by = "Diet", hypothesis = "pairwise")
+```
+
+Population-level predictions for a "typical" chick:
+
+```{r}
+#| label: fig-cw
+#| fig-cap: "Population-level predicted weight by diet"
+plot_predictions(m_cw, condition = c("Time", "Diet"), re.form = NA) + # <1>
+  theme_minimal()
+```
+
+1. `re.form = NA` ignores individual chicks' random effects.
+
+## Random slopes
+
+The random-intercept model assumes every chick grows at the same rate. `sleepstudy`: reaction time of 18 subjects restricted to 3 hours of sleep per night.
 
 ```{r}
 #| label: fig-sleep
@@ -37,63 +109,31 @@ ggplot(sleepstudy, aes(Days, Reaction, group = Subject)) +
 m_int <- lmer(Reaction ~ Days + (1 | Subject), data = sleepstudy)
 m_slope <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy)
 anova(m_int, m_slope)
-```
-
-```{r}
-summary(m_slope)
-```
-
-How much does each subject's slope vary around the average?
-
-```{r}
 VarCorr(m_slope)
 ```
 
-The population-average effect, with honest uncertainty:
-
 ```{r}
+avg_slopes(m_int, variables = "Days")
 avg_slopes(m_slope, variables = "Days")
 ```
 
-Compare with the random-intercept-only model:
-
-```{r}
-avg_slopes(m_int, variables = "Days")
-```
-
-The estimate is the same, but the standard error grows when the model allows slopes to vary.
-
-```{r}
-predictions(m_slope, newdata = datagrid(Days = c(0, 9)), re.form = NA)
-```
-
-```{r}
-#| label: fig-slope-pred
-#| fig-cap: "Population-level prediction from the random-slope model"
-plot_predictions(m_slope, condition = "Days", re.form = NA) +
-  theme_minimal()
-```
+The estimate is similar, but the standard error grows when the model lets slopes vary.
 
 ::: callout-note
-## Exercise 1
-
+## Exercise 2
 Why is the standard error of the `Days` slope bigger with random slopes? What does that say about the effective sample size?
 :::
 
-## Nested random effects
+## Nested vs. crossed
 
-`Pastes` (from `lme4`): strength of paste from 10 batches, each with 3 casks, each sampled twice.
+`Pastes`: strength of paste from 10 batches, each with 3 casks, each sampled twice (**nested**).
 
 ```{r}
 m_nest <- lmer(strength ~ 1 + (1 | batch/cask), data = Pastes)
 VarCorr(m_nest)
 ```
 
-Which level has the most variability?
-
-## Crossed random effects
-
-`Penicillin`: inhibition zone diameter for 24 samples, each tested on all 6 plates (fully crossed).
+`Penicillin`: inhibition zone for 24 samples, each tested on all 6 plates (**crossed**).
 
 ```{r}
 m_cross <- lmer(diameter ~ 1 + (1 | plate) + (1 | sample), data = Penicillin)
@@ -101,8 +141,7 @@ VarCorr(m_cross)
 ```
 
 ::: callout-note
-## Exercise 2
-
+## Exercise 3
 Sketch the design of each dataset. In one sentence each, describe the grouping structure and why nested or crossed is the right choice.
 :::
 

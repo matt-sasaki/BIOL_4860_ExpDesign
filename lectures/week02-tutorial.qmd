@@ -1,14 +1,14 @@
 ---
-title: "Week 2 Tutorial: R Fundamentals and Data Wrangling"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture on R syntax and importing/tidying data"
+title: "Week 2 Tutorial: Basics of R"
+subtitle: "Wednesday tutorial · syntax, simple operations, and data types"
 toc: true
 ---
 
 ## Goals
 
-- Practice core R syntax: functions, control flow, data frames
-- Import data from `.csv` and inspect it before doing anything else
-- Practice core `dplyr` verbs and reshape data with `pivot_longer()`/`pivot_wider()`
+- Use R as a calculator, and store results in objects
+- Recognize the main **data types** and the **data structures** that hold them
+- Call functions, and get help when something doesn't work
 
 ## Setup
 
@@ -17,145 +17,113 @@ toc: true
 library(tidyverse)
 ```
 
-## Part 1: R fundamentals
-
-### Functions and control flow
+## R as a calculator
 
 ```{r}
-wing_length <- c(23.1, 25.4, 22.8, 26.0, 24.3)
-species <- c("A", "A", "B", "B", "B")
-
-classify_size <- function(x, threshold = 24) {
-  if (x > threshold) {
-    "large"
-  } else {
-    "small"
-  }
-}
-
-sapply(wing_length, classify_size)
+2 + 3 * 4 # <1>
+(2 + 3) * 4
+10 / 3
+10 %/% 3 # <2>
+10 %% 3 # <3>
+sqrt(81)
+log(100)
 ```
+
+1. R follows the usual order of operations.
+2. Integer division.
+3. The remainder.
+
+## Objects
 
 ```{r}
-# A simple loop (you'll rarely need this once you know vectorized ops,
-# but it's worth understanding)
-for (i in seq_along(wing_length)) {
-  cat(species[i], "-", wing_length[i], "\n")
-}
+n_plants <- 24 # <1>
+mean_height <- 13.7
+n_plants * mean_height
 ```
 
-### Data frames
+1. `<-` assigns a value to a name. Names are case-sensitive.
+
+## Data types
+
+| Type | Example | Used for |
+|---|---|---|
+| numeric (`double`) | `3.14` | Measurements |
+| integer | `5L` | Counts |
+| character | `"control"` | Labels, text |
+| logical | `TRUE` | Yes/no tests |
+| factor | `factor("A")` | Categories with levels |
 
 ```{r}
-birds <- tibble(species, wing_length)
-birds
-
-birds |>
-  group_by(species) |>
-  summarise(mean_wing = mean(wing_length), n = n())
+class(3.14)
+class("control")
+class(TRUE)
+class(factor("A"))
 ```
 
-::: {.callout-note}
+## Vectors
+
+A **vector** holds many values of the same type.
+
+```{r}
+body_mass <- c(21.4, 19.8, 23.1, 22.0) # <1>
+species <- c("A", "A", "B", "B")
+body_mass > 21 # <2>
+body_mass[2] # <3>
+mean(body_mass)
+```
+
+1. `c()` combines values.
+2. Comparisons apply to every element.
+3. Brackets select by position.
+
+Mixing types forces R to pick one:
+
+```{r}
+c(1, "a", TRUE)
+```
+
+## Factors: categories with levels
+
+```{r}
+treatment <- factor(c("control", "low", "high", "low"),
+                    levels = c("control", "low", "high")) # <1>
+levels(treatment)
+table(treatment)
+```
+
+1. The first level is the **reference level** in statistical models. We'll rely on that later in the course.
+
+## Data frames
+
+A **data frame** (or tibble) is a set of vectors of equal length, one per column.
+
+```{r}
+d <- tibble(species, body_mass)
+d
+str(d)
+d$body_mass
+```
+
+## Functions and getting help
+
+```{r}
+round(3.14159, digits = 2) # <1>
+```
+
+1. Arguments can be named, which makes code easier to read.
+
+Type `?round` in the console to open a function's documentation. Read the "Usage" and "Examples" sections first.
+
+::: callout-note
 ## Exercise 1
-Write a function `classify_mass(x, threshold)` analogous to
-`classify_size()` above, returning `"heavy"` or `"light"`. Then create
-a `body_mass` vector with 5 values and apply your function to it with
-`sapply()`.
+Create a character vector `site` with 6 values (two sites, three plants each) and a numeric vector `height`. Combine them into a tibble, and compute the mean height of the plants at each site (hint: `d$height[d$site == "..."]`).
 :::
 
-## Part 2: Data wrangling
-
-### Import and preview
-
-We'll simulate writing out and reading back a small dataset, since
-you won't always start with your own `.csv`. In your own work,
-replace this with `read_csv("data/your_file.csv")`.
-
-```{r}
-set.seed(42)
-growth_wide <- tibble(
-  plant_id = 1:12,
-  treatment = rep(c("Control", "Fertilizer"), each = 6),
-  height_wk1 = round(rnorm(12, 10, 1), 1),
-  height_wk2 = round(rnorm(12, 14, 1.5), 1),
-  height_wk3 = round(rnorm(12, 18, 2), 1)
-)
-
-write_csv(growth_wide, "growth_wide_example.csv")
-growth_wide <- read_csv("growth_wide_example.csv")
-```
-
-```{r}
-glimpse(growth_wide)
-summary(growth_wide)
-```
-
-### Core dplyr verbs
-
-```{r}
-growth_wide |>
-  filter(treatment == "Fertilizer") |>
-  select(plant_id, height_wk3) |>
-  arrange(desc(height_wk3))
-```
-
-```{r}
-growth_wide |>
-  mutate(growth_wk1_to_wk3 = height_wk3 - height_wk1) |>
-  group_by(treatment) |>
-  summarise(mean_growth = mean(growth_wk1_to_wk3), .groups = "drop")
-```
-
-### Tidy data: wide → long
-
-Most statistical models in R expect **long/tidy** data — one row per
-observation, not one row per subject with repeated-measure columns.
-
-```{r}
-growth_long <- growth_wide |>
-  pivot_longer(
-    cols = starts_with("height_wk"),
-    names_to = "week",
-    names_prefix = "height_wk",
-    values_to = "height"
-  ) |>
-  mutate(week = as.integer(week))
-
-growth_long
-```
-
-```{r}
-#| label: fig-growth
-#| fig-cap: "Plant height over time by treatment"
-ggplot(growth_long, aes(week, height, group = plant_id, color = treatment)) +
-  geom_line(alpha = 0.5) +
-  geom_point() +
-  theme_minimal()
-```
-
-### Long → wide
-
-```{r}
-growth_long |>
-  pivot_wider(names_from = week, values_from = height, names_prefix = "wk_")
-```
-
-::: {.callout-note}
+::: callout-note
 ## Exercise 2
-Add a column `total_growth` to `growth_wide` (week 3 height minus
-week 1 height) and identify the plant with the largest total growth
-in each treatment group, using `slice_max()`.
-:::
-
-::: {.callout-note}
-## Exercise 3
-Why does it matter, for later statistical modeling, whether your data
-are in wide or long format? Answer in 2–3 sentences, referencing the
-concept of the experimental/observational unit.
+What does `class()` say about `c(1, 2, "3")`? Why? What would you expect `mean()` of that vector to do?
 :::
 
 ## Wrap-up
 
-Keep this file — the exercises here feed directly into this week's
-[assignment](../assignments/week02-assignment.qmd). Next week we
-start exploring and visualizing data in earnest.
+Keep this file — the exercises feed directly into this week's [assignment](../assignments/week02-assignment.qmd). Next week we use the tidyverse to wrangle data.

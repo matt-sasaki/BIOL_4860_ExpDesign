@@ -1,5 +1,5 @@
 ---
-title: "Design in Practice: Reading the Literature"
+title: "Exploratory Data Analysis III: Distributions"
 subtitle: "Week 6 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,50 +13,60 @@ format:
       grid: false
 ---
 
-## Last week vs. this week
+## Last week
 
-- Last week: replication, randomization, blocking — as concepts
-- This week: finding these same ideas inside a real methods section
+- Summaries: center and spread
+- Today: the **distribution** that generates the data, and the **parameters** that describe it
 
-## Why this matters
+## Concept: summaries point to a distribution
 
-- Textbook examples are clean by design
-- Real papers bury the design in a paragraph of prose — you have to extract it yourself
-- This is a skill you'll use for the rest of your career, not just this course
+- A distribution says which values are likely
+- The summaries we compute are estimates of the distribution's *parameters*
+- Different types of data come from different families of distributions
 
-## A framework: seven questions
+## Variance, SD, and standard error
 
-1.  What is the experimental unit?
-2.  What are the treatments, and how many levels?
-3.  How many experimental units per treatment?
-4.  Was assignment randomized?
-5.  Was there blocking or matching?
-6.  What was the response variable, and how was it measured?
-7.  Does the statistical analysis match the design?
+- **Variance / SD:** how spread out the *observations* are
+- **Standard error (SE):** how uncertain our *estimate of the mean* is
+- $SE = SD / \sqrt{n}$
+- SD describes the data; SE describes the estimate. More data shrinks SE, not SD
 
-## Question 1 is the hardest
+## Activity: sampling distributions
 
-- Not "how many measurements" — "how many independently assigned units"
-- If you're unsure, ask: *what would it mean to have one more replicate here?*
+- Each group draws 5 values from a jar of numbers and records the mean
+- Pool every group's mean on the board
+- How spread out are the *means*, compared to the individual numbers?
+- Now repeat with 20 values per draw. What changes?
 
-## A worked example
+## Types of distributions and their parameters
 
-- Hypothetical: soil amendment vs. seedling survival, 40 plots, 20 per treatment, randomly assigned
-- Experimental unit: the **plot** (not the individual seedling)
-- Randomization: yes. Blocking: none — and the hillside likely has an elevation gradient that could have been blocked on
+| Distribution | Data | Parameters |
+|----|----|----|
+| Normal | Continuous, symmetric | mean, SD |
+| Binomial | Successes out of *n* trials | *n*, probability |
+| Poisson | Counts | rate (mean = variance) |
+| Exponential | Waiting times | rate |
+| Uniform | Equal chance across a range | min, max |
 
-## What "no blocking" costs you
+## The normal distribution
 
-- Not necessarily wrong — just possibly less powerful than it could have been
-- Part of your job as a reader (and later, a designer) is spotting missed opportunities like this
+- Symmetric, bell-shaped, described by the mean and SD
+- About 68% of values within 1 SD, 95% within 2 SD
+- Many statistics are approximately normal when *n* is large (the central limit theorem)
 
-## Today's practice
+## Using distributions to summarize data
 
-- Find one primary research article with an actual experiment
-- Apply the seven-question framework
-- If an answer isn't in the methods section — that's a finding too
+``` r
+x <- rnorm(100, mean = 20, sd = 3) # <1>
+quantile(x, c(0.025, 0.5, 0.975)) # <2>
+```
+
+1. Draw 100 random values from a normal distribution.
+2. The middle 95% of the values.
+
+- A confidence interval describes the **mean**; a prediction or reference interval describes **individuals**
 
 ## This week
 
-- **Wednesday (tutorial):** apply the framework together to a worked example, then to a paper of your choosing
-- **Assignment:** a polished write-up of this same exercise
+- **Wednesday (tutorial):** exploratory data analysis and visualization III: simulating distributions, SD vs. SE
+- **Assignment:** simulate, summarize, and interpret

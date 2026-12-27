@@ -1,14 +1,14 @@
 ---
-title: "Week 12 Tutorial: Mixed-Effects Models I"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture"
+title: "Week 12 Tutorial: Generalized Linear Models"
+subtitle: "Wednesday tutorial · logistic regression, Poisson regression, and chi-square"
 toc: true
 ---
 
 ## Goals
 
--   Recognize non-independence in a dataset
--   Fit random-intercept models with `lmer()`
--   Use `marginaleffects` to report population-level effects
+-   Fit and interpret logistic and Poisson regression with `glm()`
+-   Use `marginaleffects` to report effects on the response scale
+-   Show that the chi-square test is a log-linear model
 
 ## Setup
 
@@ -16,91 +16,121 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
-library(lme4)
-library(lmerTest)
 library(marginaleffects)
 ```
 
-## The paired t-test, again
+## Case study 1: logistic regression
+
+**Hypothesis:** seedlings survive better in the sun than in the shade. **Design:** 60 seedlings per condition, simulated.
 
 ```{r}
-sleep2 <- sleep |> rename(drug = group)
-t.test(extra ~ drug, data = sleep2, paired = TRUE)
+set.seed(12)
+seedlings <- tibble(light = rep(c("Shade", "Sun"), each = 60)) |>
+  mutate(light = factor(light, levels = c("Shade", "Sun")),
+         survived = rbinom(n(), 1, ifelse(light == "Sun", 0.7, 0.4)))
 ```
 
 ```{r}
-m_pair <- lmer(extra ~ drug + (1 | ID), data = sleep2)
-summary(m_pair)
+m_log <- glm(survived ~ light, family = binomial, data = seedlings) # <1>
+summary(m_log)
 ```
 
-Same t value (−4.06), same p. Notice the model also estimates how much patients differ at baseline:
+1. `family = binomial` gives a logistic regression, with the logit link by default.
+
+The `lightSun` coefficient is a **log odds ratio**. Few people can interpret that. Ask in the units of the data:
 
 ```{r}
-VarCorr(m_pair)
+avg_predictions(m_log, by = "light") # <1>
+avg_comparisons(m_log, variables = "light") # <2>
+```
+
+1. Predicted probability of survival in each condition.
+2. The difference in survival probability.
+
+Ratios are available too:
+
+```{r}
+avg_comparisons(m_log, variables = "light", comparison = "ratio")
+```
+
+### A numeric predictor
+
+```{r}
+seedlings$height <- round(rnorm(nrow(seedlings), 10, 2), 1)
+m_log2 <- glm(survived ~ light + height, family = binomial, data = seedlings)
 ```
 
 ```{r}
-avg_comparisons(m_pair, variables = "drug")
+#| label: fig-logit
+#| fig-cap: "Predicted survival probability across height and light"
+plot_predictions(m_log2, condition = c("height", "light")) +
+  theme_minimal()
+```
+
+```{r}
+avg_slopes(m_log2, variables = "height")
 ```
 
 ::: callout-note
 ## Exercise 1
-
-What happens to the p-value if you ignore the pairing: `lm(extra ~ drug, data = sleep2)`? Why?
+Which is more informative to report: the risk difference, the risk ratio, or the odds ratio? When might they tell very different stories?
 :::
 
-## Repeated measures over time
+## Case study 2: Poisson regression, compared against chi-square
 
-`ChickWeight`: weights of chicks over 21 days on different diets. Each chick is measured repeatedly. We'll compare diets 1 and 2.
-
-```{r}
-cw <- ChickWeight |>
-  filter(Diet %in% c("1", "2")) |>
-  mutate(Chick = factor(Chick, ordered = FALSE), Diet = droplevels(Diet))
-```
+`InsectSprays`: insects surviving six insecticide sprays.
 
 ```{r}
-#| label: fig-chicks
-#| fig-cap: "Individual chick growth trajectories"
-ggplot(cw, aes(Time, weight, group = Chick, color = Diet)) +
-  geom_line(alpha = 0.6) +
+#| label: fig-sprays
+#| fig-cap: "Insect counts by spray"
+ggplot(InsectSprays, aes(spray, count)) +
+  geom_boxplot() +
   theme_minimal()
 ```
 
-Ignoring the chick structure treats ~500 measurements as independent. Instead:
-
 ```{r}
-m_cw <- lmer(weight ~ Time * Diet + (1 | Chick), data = cw)
-summary(m_cw)
+m_pois <- glm(count ~ spray, family = poisson, data = InsectSprays)
+avg_predictions(m_pois, by = "spray")
 ```
 
-Slopes within each diet (grams per day):
+Rate ratios relative to spray A:
 
 ```{r}
-avg_slopes(m_cw, variables = "Time", by = "Diet")
+avg_comparisons(m_pois, variables = list(spray = "reference"), comparison = "ratio")
 ```
+
+Check for overdispersion: the residual deviance should be close to its degrees of freedom.
 
 ```{r}
-avg_slopes(m_cw, variables = "Time", by = "Diet", hypothesis = "pairwise")
+deviance(m_pois) / df.residual(m_pois)
 ```
 
-Population-level predictions for a "typical" chick:
+### Chi-square as a linear model
 
-```{r}
-predictions(m_cw, newdata = datagrid(Time = c(0, 21), Diet = c("1", "2")), re.form = NA)
-```
+A 2×2 table: germination (yes/no) with and without cold stratification.
 
 ```{r}
-#| label: fig-cw
-#| fig-cap: "Population-level predicted weight by diet"
-plot_predictions(m_cw, condition = c("Time", "Diet"), re.form = NA) +
-  theme_minimal()
+germ <- data.frame(
+  treatment = rep(c("Stratified", "Control"), each = 2),
+  germinated = rep(c("Yes", "No"), times = 2),
+  n = c(30, 10, 18, 22)
+)
+xtabs(n ~ treatment + germinated, germ)
+chisq.test(xtabs(n ~ treatment + germinated, germ), correct = FALSE)
 ```
+
+The same test as a Poisson regression. The **interaction** asks whether the germination split depends on treatment:
+
+```{r}
+m_chi <- glm(n ~ treatment * germinated, family = poisson, data = germ)
+anova(m_chi, test = "Rao") # <1>
+```
+
+1. The Rao score statistic for the interaction matches the chi-square statistic.
 
 ::: callout-note
 ## Exercise 2
-
-The random-intercept model assumes every chick grows at the same rate within a diet. Look at the trajectory plot. Is that plausible? (Next week we relax it.)
+Convert the same table to individual-level data (one row per seed) and fit `glm(germinated ~ treatment, family = binomial)`. Use `avg_comparisons()` to report the difference in germination probability. How does the answer relate to the chi-square result?
 :::
 
 ## Wrap-up

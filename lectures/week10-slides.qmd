@@ -1,5 +1,5 @@
 ---
-title: "Multiple Regression, ANCOVA, and Interactions"
+title: "Everything Is a Linear Model"
 subtitle: "Week 10 · BIOL 4860/5860"
 format:
   revealjs:
@@ -15,67 +15,98 @@ format:
 
 ## Last week
 
-- t-tests, ANOVA, and correlation are all `lm()` with one predictor
-- This week: **more than one predictor** — the models that biological experiments actually need
+- Correlation: how tightly do two numeric variables follow a line?
+- This week the menu of tests becomes **one idea**:
 
-| Classic test        | Linear model        |
-|---------------------|---------------------|
-| ANCOVA              | `lm(y ~ group + x)` |
-| Two-way ANOVA       | `lm(y ~ A * B)`     |
-| Multiple regression | `lm(y ~ x1 + x2)`   |
+> Most common statistical tests are special cases of the **linear model**. — Jonas Lindeløv, *Common statistical tests are linear models*
 
-## Why add predictors?
+## Concept: how does something change as predictors change?
 
-- **Control for a nuisance variable** (e.g., initial size) → less noise, more power
-- **Ask about two factors at once** (e.g., supplement *and* dose)
-- **Ask whether an effect depends on context** → *interactions*
+- A linear model describes the **average outcome** as a function of one or more predictors
+- Every other quantity (a difference, a slope, a p-value) is a question about that model
 
-## ANCOVA
+## The one equation
 
-- `lm(y ~ group + x)`: group differences **adjusted** for a continuous covariate
-- Fits parallel lines, one per group
-- The group coefficient = vertical distance between the lines
+$$y = \beta_0 + \beta_1 x_1 + \dots + \varepsilon$$
 
-## Interactions
+- In R: `lm(y ~ 1 + x1 + ...)`
+- The test you want is almost always **a question about one or more β's**
 
-- `y ~ group * x` means `y ~ group + x + group:x`
-- The lines can now have **different slopes**
-- "Does the effect of x depend on group?" is a question about the `group:x` term
+## Activity: match the test to the model
 
-## The interaction problem
+- Cards with classic tests on one side, `lm()` calls on the other
+- In groups, match them, then check against the table on the next slides
 
-- With an interaction, "the effect of group" has no single value — it depends on x
-- Raw coefficients become hard to read: reference levels, centered or not...
-- This is where reading the table of coefficients stops working
+## One sample and paired t-tests
 
-## Marginal effects to the rescue
+| Classic test | Linear model |
+|----|----|
+| One-sample t-test | `lm(y ~ 1)` |
+| Paired t-test | `lm(y2 - y1 ~ 1)` |
 
-`marginaleffects` answers questions in the units of the data:
+- The intercept **is** the mean (or the mean difference)
 
-- `avg_slopes(m, variables = "x", by = "group")` — the slope of x **within each group**
-- `avg_comparisons(m, variables = "group", by = "dose")` — the group effect **at each dose**
-- `plot_predictions(m, condition = c("x", "group"))` — the picture
+## Two groups and many groups
 
-## Marginal means vs. marginal effects
+| Classic test | Linear model |
+|----|----|
+| Two-sample t-test | `lm(y ~ 1 + group)` |
+| One-way ANOVA | `lm(y ~ 1 + group)` + `anova()` |
 
-- **Predictions** — the model's expected outcome at chosen values (`predictions()`, `avg_predictions()`)
-- **Comparisons** — differences or ratios of predictions (`comparisons()`)
-- **Slopes** — the rate of change (`slopes()`)
-- Averaged ("`avg_`") over the sample, or evaluated at `datagrid()` values you choose
+- Categorical predictors become 0/1 **dummy variables**
+- Intercept = mean of the reference group; each slope = difference from it
 
-## Effect sizes
+## Continuous predictors, and ranks
 
-- A p-value says *whether* an effect is detectable; an **estimate with an interval** says how big
-- Marginal effects are effect sizes in the original units (grams, mm, seconds)
-- Report: estimate, 95% CI, and what it means biologically
+| Classic test | Linear model |
+|----|----|
+| Pearson correlation | `lm(y ~ 1 + x)` (standardized) |
+| Simple regression | `lm(y ~ 1 + x)` |
+| Spearman correlation | `lm(rank(y) ~ 1 + rank(x))` |
+| Kruskal-Wallis | `lm(rank(y) ~ group)` |
 
-## Collinearity and caution
+## Principles of a linear model
 
-- Correlated predictors → unstable coefficients (check VIF, `performance::check_collinearity()`)
-- Interpretation of a coefficient is always "holding the others constant"
-- Adding predictors doesn't fix a flawed design
+- **Linear:** the *parameters* are added together; the *curve* can still bend
+- **Residuals:** observed − predicted; the part the model doesn't explain
+- Assumptions are about the **residuals**: independent, roughly normal, equal variance
+- Check them with a residuals-vs-fitted plot and a Q-Q plot
+
+## Experimental designs and interpretation
+
+- The model describes **association**; the **design** justifies a causal reading
+- Randomized treatment → the group coefficient is a causal effect
+- Measured predictor → the slope is an association, and confounders may matter
+- The same `lm()` call, two very different claims
+
+## How do we "read" a linear model?
+
+- Coefficients depend on the coding: reference levels, units, interactions
+- Better: ask for quantities in the **units of the data**
+- `marginaleffects` turns a fitted model into **predictions**, **comparisons**, and **slopes**
+
+| Question | Function |
+|----|----|
+| What does the model predict? | `avg_predictions()` |
+| How do groups differ? | `avg_comparisons()` |
+| What's the slope? | `avg_slopes()` |
+| Custom questions | `hypotheses()` |
+
+## Introducing effect sizes
+
+- A p-value says *whether* an effect is detectable; an **effect size** says *how big*
+- **Raw** effect size: a difference or slope in the original units (grams, mm)
+- **Standardized** effect size: the difference in SD units (e.g., Cohen's d)
+- Report the estimate with its confidence interval, and what it means biologically
+
+## There is still only one test
+
+- Every test asks: *how surprising is the observed pattern, if there were no effect?*
+- Parametric formulas are shortcuts for answering that
+- In Week 14 we'll answer it directly, by simulation
+- Reading: Allen Downey, [*There is still only one test*](https://allendowney.blogspot.com/2016/06/there-is-still-only-one-test.html)
 
 ## This week
 
-- **Wednesday (tutorial):** ANCOVA, interactions, and two-way ANOVA with `marginaleffects`
+- **Wednesday (tutorial):** a linear model with categories (compare to the t-test and ANOVA), and fitting and interpreting a linear model with a numeric predictor
 - **Assignment + Data Safari #3:** due this week

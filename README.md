@@ -119,11 +119,26 @@ For everything else (tutorials, syllabus, schedule, slides' HTML chrome — anyt
 - **Conditional content.** The schedule's wide six-column table (with slide/tutorial links and download anchors) is wrapped in `::: {.content-visible when-format="html"}`; a compact Week/Topic/Assignment/Data Safari table is wrapped in `when-format="typst"`. **If you change the schedule, edit both tables.**
 - The syllabus's Undergraduate/Graduate grading `panel-tabset` renders in the PDF as two consecutive sections.
 
-## Course structure after Spring Break: "all tests are linear models"
+## Course structure
 
-Weeks 9–14 are organized around the idea (Lindeløv, [*Common statistical tests are linear models*](https://lindeloev.github.io/tests-as-linear/)) that common tests are special cases of the linear model, and use the [`marginaleffects`](https://marginaleffects.com) package throughout: Week 9 (t-tests/ANOVA/correlation as `lm()`), Week 10 (multiple regression, ANCOVA, interactions, `avg_slopes()`/`avg_comparisons()`), Week 11 (GLMs; chi-square as Poisson regression), Weeks 12–13 (mixed models; `re.form = NA`), Week 14 (ranks, robust SEs via `vcov = "HC3"`, permutation tests, choosing a model).
+The weekly plan follows `notes.md` (three principles: a qualitative basis for quantitative processes; do less, and build a strong foundation; apply understanding to real-world data). Each lecture has a short conceptual intro, an activity or data-collection exercise, and a lecture component, and slides/tutorials use Quarto **code annotation** (`# <1>` markers with numbered notes after the chunk).
 
-R packages needed: `tidyverse`, `broom`, `marginaleffects`, `lme4`, `lmerTest`. Note that `marginaleffects` cannot use a column named `group` in `by`/`variables`, so the tutorials rename `group` columns from built-in datasets (`sleep`, `PlantGrowth`).
+| Weeks | Content |
+|----|----|
+| 1 | Course introduction (no Monday lecture); RStudio, project folders |
+| 2–3 | Principles of experimental design; R basics (2), tidyverse wrangling (3) |
+| 4–6 | Exploratory data analysis: visualization, summaries, distributions |
+| 7 | Group comparisons: t-test, chi-square, ANOVA, robust alternatives |
+| 9 | Correlation |
+| 10 | Everything is a linear model; effect sizes (first use of `marginaleffects`) |
+| 11 | Multiple linear regression, interactions, Type I/II/III ANOVA, factorial designs |
+| 12 | Generalized linear models; chi-square as a linear model |
+| 13 | Mixed-effects models (`lme4`/`lmerTest`) |
+| 14 | Simulation and permutation (`permute`, `infer`) |
+
+Models are fit with `lm()`, `glm()`, and `lme4`, and interpreted with [`marginaleffects`](https://marginaleffects.com) (`avg_predictions()`, `avg_comparisons()`, `avg_slopes()`, `hypotheses()`). Not covered, by design: model selection, Bayesian approaches, and machine learning.
+
+R packages needed: `tidyverse`, `broom`, `car`, `marginaleffects`, `lme4`, `lmerTest`, `permute`, and `infer`. Note that `marginaleffects` cannot use a column named `group` in `by`/`variables`, so tutorials rename `group` columns from built-in datasets (`sleep`, `PlantGrowth`). The `infer` chunk in the Week 14 tutorial is set to `eval: false` so the site renders without it installed.
 
 > **Avoid callout blocks (`::: {.callout-*}`) in any `format: typst` file.** Quarto's Typst template pulls in a `fontawesome` package from the internet the moment a document contains a callout, which fails without network access (or behind a restrictive firewall). Weekly assignments and project files use plain **bold-lead-in** text instead (e.g. `**Note:** ...`) for asides that would otherwise be callouts — follow that pattern for new Typst files. Callouts remain totally fine in the site's regular HTML pages (syllabus, schedule, tutorials) — but note that the syllabus and schedule are also rendered to PDF, where the Lua filter above converts them.
 

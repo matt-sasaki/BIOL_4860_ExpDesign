@@ -1,13 +1,14 @@
 ---
-title: "Week 7 Tutorial: T-Tests and ANOVA"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture on hypothesis testing"
+title: "Week 7 Tutorial: Group Comparisons"
+subtitle: "Wednesday tutorial · t-test, ANOVA, chi-square, and robust alternatives"
 toc: true
 ---
 
 ## Goals
 
--   Choose between a *t*-test and ANOVA based on the number of groups
--   Fit both in R and check their assumptions
+-   Choose between a *t*-test, ANOVA, and chi-square test based on the question and the data
+-   Fit each in R and check the assumptions
+-   Use robust alternatives when assumptions fail
 -   Connect the test back to the design question: how many groups, how many replicates, what's the experimental unit?
 
 ## Setup
@@ -15,31 +16,35 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
-library(car)      # Levene's test
-library(emmeans)  # post-hoc comparisons
+library(car) # <1>
 ```
 
-## Two groups: the t-test
+1. Provides `leveneTest()` for comparing variances.
+
+## Case study 1: two groups (t-test)
+
+**Hypothesis:** the two soporific drugs differ in the extra sleep they provide. **Design:** each of 10 patients received both drugs (in the `sleep` data).
 
 ```{r}
-data(sleep)  # built-in: extra sleep hours under two drugs
 sleep
 ```
 
 ```{r}
-t.test(extra ~ group, data = sleep)
+t.test(extra ~ group, data = sleep) # <1>
 ```
+
+1. By default R runs **Welch's** t-test, which does not assume equal variances.
 
 ::: callout-note
 ## Exercise 1
-
-Is this a paired or unpaired design? (Hint: look at the `ID` column — hours from the same patient appear under both drugs.) Re-run the test with `paired = TRUE` and compare the p-value to the unpaired version. Which is more appropriate here, and why?
+Is this a paired or unpaired design? (Hint: look at the `ID` column.) Re-run the test with `paired = TRUE` and compare the p-value to the unpaired version. Which is more appropriate here, and why?
 :::
 
-## Three or more groups: one-way ANOVA
+## Case study 2: three groups (ANOVA)
+
+**Hypothesis:** the mean dry weight of plants differs among a control and two treatments. **Design:** 10 plants per group (`PlantGrowth`).
 
 ```{r}
-data(PlantGrowth)
 m1 <- aov(weight ~ group, data = PlantGrowth)
 summary(m1)
 ```
@@ -56,33 +61,69 @@ leveneTest(weight ~ group, data = PlantGrowth)
 ```
 
 ```{r}
-emm <- emmeans(m1, ~ group)
-pairs(emm, adjust = "tukey")
+TukeyHSD(m1) # <1>
 ```
+
+1. Tukey's test compares every pair of groups, and corrects for doing so.
 
 ::: callout-note
 ## Exercise 2
-
 Report the ANOVA result (F, df, p) in one sentence suitable for a results section, and state which pairwise comparisons (if any) are significant after Tukey correction.
+:::
+
+## Chi-square: counts in categories
+
+**Hypothesis:** cold stratification changes the proportion of seeds that germinate.
+
+```{r}
+germ <- matrix(c(30, 10, 18, 22), nrow = 2, byrow = TRUE,
+               dimnames = list(treatment = c("Stratified", "Control"),
+                               germinated = c("Yes", "No")))
+germ
+```
+
+```{r}
+chisq.test(germ, correct = FALSE)
+chisq.test(germ, correct = FALSE)$expected # <1>
+```
+
+1. Check that every expected count is at least 5.
+
+## Robust alternatives
+
+```{r}
+# Unequal variances: Welch's ANOVA
+oneway.test(weight ~ group, data = PlantGrowth, var.equal = FALSE)
+```
+
+```{r}
+# Skewed data or outliers: rank-based tests
+kruskal.test(weight ~ group, data = PlantGrowth)
+wilcox.test(extra ~ group, data = sleep, exact = FALSE)
+```
+
+```{r}
+# Small counts: Fisher's exact test
+fisher.test(germ)
+```
+
+::: callout-note
+## Exercise 3
+Do the robust tests lead to the same conclusion as the classic ones for `PlantGrowth`? What does it mean when they agree?
 :::
 
 ## From test to design
 
-A test only tells you what to do with data you already have. The *design* determines whether that data can answer your question at all.
-
 ::: callout-note
-## Exercise 3
-
+## Exercise 4
 You want to know whether three fertilizer doses affect tomato yield. You have access to one greenhouse with 18 pots on a single bench.
 
 a.  What is the experimental unit?
 b.  Propose a randomization scheme for assigning doses to pots.
-c.  If you suspect a light gradient across the bench, how would you change the design (see Week 5's design-principles tutorial, or preview: think about `block` as a second factor)?
-d.  Which R function/test from this lab would you use to analyze the resulting data, assuming no blocking?
+c.  If you suspect a light gradient across the bench, how would you change the design? (Hint: think about blocks.)
+d.  Which test from this tutorial would you use to analyze the resulting data, assuming no blocking?
 :::
 
 ## Wrap-up
 
-Keep this file — the exercises here feed directly into this week's
-[assignment](../assignments/week07-assignment.qmd), which also
-includes a [Data Safari exercise](../assignments/week07-data-safari.qmd).
+Keep this file — the exercises feed directly into this week's [assignment](../assignments/week07-assignment.qmd), which also includes a [Data Safari exercise](../assignments/week07-data-safari.qmd).

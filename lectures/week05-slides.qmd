@@ -1,5 +1,5 @@
 ---
-title: "Principles of Experimental Design"
+title: "Exploratory Data Analysis II: Data Summaries"
 subtitle: "Week 5 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,58 +13,60 @@ format:
       grid: false
 ---
 
-## From exploring to designing
+## Last week
 
-- Weeks 1–4: get comfortable with R and with looking at data
-- Starting today: how do you make sure the data you collect can actually answer your question?
+- Look at the structure, each variable, then relationships
+- Today: how to *summarize* what you see, in numbers
 
-## Three pillars
+## Concept: a summary is a choice
 
-1.  **Replication** — measuring enough independent experimental units
-2.  **Randomization** — assigning treatments in a way that avoids bias
-3.  **Blocking** — controlling for a known source of variation you're not interested in
+- A summary compresses many values into one or two numbers
+- Every summary throws something away
+- The skill is knowing what each summary keeps, and what it hides
 
-## Replication: how many is enough?
+## Activity: guess the center
 
-- More replicates → smaller standard errors → easier to detect a real effect
-- But replication means independent **experimental units**, not repeated measurements of the same unit
-- We'll formalize "how many" with power analysis later in the course
+- Each person writes down their shoe size (or hand span, in cm) on the board
+- Compute the mean and median together
+- Now add one extreme value (a basketball player; a toddler). What moves, and what doesn't?
 
-## The experimental unit, again
+## Measures of center
 
-- The thing that was *independently assigned* to a treatment
-- Not necessarily the thing you measured
-- Classic trap: 1 tank of 50 fish, "n = 50" — really **n = 1 tank**
+- **Mean:** the balance point; sensitive to extreme values
+- **Median:** the middle value; resistant to extremes
+- **Mode:** the most common value
+- When they disagree, the distribution is probably skewed
 
-## Pseudoreplication
+## Measures of spread
 
-- Treating non-independent measurements as if they were independent replicates
-- Inflates your effective sample size
-- Inflates your false-positive rate — you'll find "significant" effects that aren't real
+- **Range:** max − min; depends on two values only
+- **Interquartile range (IQR):** the middle 50% of the data
+- **Variance and standard deviation:** typical distance from the mean
+- A boxplot shows the median, IQR, and outliers at a glance
 
-## Randomization
+## Interpreting summary statistics
 
-- Protects against confounding: without it, treatment can get tangled up with some other variable (time of day, position, batch)
-- "I gave the healthiest-looking plants the new fertilizer" is not randomization — it's a confound waiting to happen
+``` r
+iris |>
+  group_by(Species) |> # <1>
+  summarise(mean = mean(Sepal.Length), # <2>
+            sd = sd(Sepal.Length),
+            n = n())
+```
 
-## Blocking
+1. Split the rows by species.
+2. Compute one row of summary numbers per species.
 
-- Groups experimental units into blocks that share some nuisance variable (bench position, day, litter, site)
-- Assign every treatment once within each block
-- Lets you statistically remove block-to-block variation from your error term
+- Always report **n** with any mean and SD
+- A mean without a spread is half a result
 
-## Blocking in action
+## Heavy on the visuals
 
-- Naive model: `growth ~ treatment`
-- Blocked model: `growth ~ treatment + block`
-- Blocking usually **shrinks the residual variance**, making it easier to detect the treatment effect — we'll simulate this today
-
-## When blocking doesn't help much
-
-- If the nuisance variable barely matters, blocking costs you degrees of freedom for little benefit
-- Worth checking, not assuming
+- Mean ± SD on a bar chart hides the data
+- Show the points, the boxplot, or both
+- If a summary and a plot disagree, trust the plot and investigate
 
 ## This week
 
-- **Wednesday (tutorial):** simulate a randomized block design in R, compare naive vs. blocked models
-- **Next week:** find these same principles in real published studies
+- **Wednesday (tutorial):** exploratory data analysis and visualization II: summarizing by group, and building intuition with simulated data
+- **Assignment:** summaries and plots for a new dataset

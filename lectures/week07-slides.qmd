@@ -1,5 +1,5 @@
 ---
-title: "Hypothesis Testing I: T-Tests and ANOVA"
+title: "Group Comparisons: T-Tests, Chi-Square, and ANOVA"
 subtitle: "Week 7 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,47 +13,72 @@ format:
       grid: false
 ---
 
-## From design to your first test
+## Reminder: principles of experimental design
 
-- Weeks 5–6: design principles, and finding them in the literature
-- Today: your first formal hypothesis test — connecting a design to the right analysis
+- Weeks 2–3: control, randomization, replication, blocking; the experimental unit
+- A test only tells you what to do with data you already have
+- The **design** determines whether the data can answer your question at all
 
-## The simplest case: two groups
+## Concept: are these groups different?
 
-- Comparing a numeric outcome between exactly two groups
-- The tool: `t.test()`
-- Paired or unpaired? Depends on your design — measurements from the same subject under two conditions are **paired**
+- Most experiments boil down to a comparison between groups
+- The question changes with the **type of data**:
+  - Numeric outcome, two groups → **t-test**
+  - Numeric outcome, three or more groups → **ANOVA**
+  - Counts in categories → **chi-square test**
+
+## Design decisions to consider
+
+- How many groups? How many independent replicates in each?
+- Paired (same subject measured twice) or independent groups?
+- What is the experimental unit?
+- Was assignment randomized? Was there blocking?
+
+## Activity: the paper helicopter
+
+- Each group builds a paper helicopter, and drops it from a fixed height with two wing lengths
+- Time the fall (at least five drops per design)
+- Before analysis: what is the experimental unit? What would count as a replicate?
+
+## Two groups: the t-test
+
+- Compares two means: `t.test(y ~ group)`
+- Paired or unpaired? Measurements from the same subject under two conditions are **paired**
+- The test statistic is the difference in means, divided by its standard error
 
 ## Three or more groups: ANOVA
 
-- Comparing means across 3+ groups
-- The tool: `aov()`
+- Compares means across 3+ groups: `aov(y ~ group)`
 - Null hypothesis: all group means are equal
-- A significant ANOVA tells you *some* group differs — not *which*
+- A significant ANOVA tells you *some* group differs, not *which*
+- Follow with post-hoc comparisons, corrected for multiple testing (Tukey)
 
-## Checking assumptions
+## Categorical outcomes: chi-square
 
-- Residuals roughly normal (Q-Q plot)
-- Similar variance across groups (Levene's test, residuals-vs-fitted plot)
-- These are exactly the checks Weeks 3–4 trained you to make
+- Compares counts in categories: `chisq.test(table)`
+- Null hypothesis: the categories are independent
+- Compares observed counts to those expected under independence
 
-## After a significant ANOVA: post-hoc tests
+## Assumptions
 
-- `emmeans()` + `pairs()` for pairwise comparisons
-- Correct for multiple comparisons (Tukey) — testing many pairs inflates your false-positive rate
+- **Independence** of observations (this is a *design* issue)
+- Residuals roughly **normal** (Q-Q plot)
+- Similar **variance** across groups (residuals-vs-fitted plot, Levene's test)
+- Chi-square: expected counts large enough (usually ≥ 5)
 
-## From test back to design
+## Robust hypothesis testing
 
-- A test only tells you what to do with data you already have
-- The **design** determines whether the data can answer your question at all
-- Example: 3 fertilizer doses, 1 greenhouse, 18 pots — what's the experimental unit? How would you randomize?
+- When variances are unequal: **Welch's** t-test and ANOVA (no equal-variance assumption)
+- When data are very skewed or have outliers: rank-based tests (`wilcox.test()`, `kruskal.test()`)
+- When counts are small: Fisher's exact test
+- Robust choices cost a little power, and protect against a wrong answer
 
 ## A peek ahead
 
-- The t-test and ANOVA are special cases of the **linear model**: `lm(y ~ group)`
-- After Spring Break we'll build everything else on that idea, and read models with the `marginaleffects` package
+- The t-test and ANOVA are special cases of the **linear model**
+- After Spring Break we'll build everything else on that idea
 
 ## This week
 
-- **Wednesday (tutorial):** fit both tests in R, check assumptions, run post-hoc comparisons
+- **Wednesday (tutorial):** case study 1 (t-test), case study 2 (ANOVA), plus chi-square and robust alternatives
 - **Assignment + Data Safari #2:** due this week

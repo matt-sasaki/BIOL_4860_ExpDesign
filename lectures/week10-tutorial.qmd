@@ -1,14 +1,14 @@
 ---
-title: "Week 10 Tutorial: Multiple Regression, ANCOVA, and Interactions"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture"
+title: "Week 10 Tutorial: Everything Is a Linear Model"
+subtitle: "Wednesday tutorial · tests as models, and reading them with marginaleffects"
 toc: true
 ---
 
 ## Goals
 
--   Fit models with more than one predictor (ANCOVA, interactions, two-way ANOVA)
--   Use `slopes`, `comparisons`, and `predictions` to interpret interactions
--   Report effects as estimates with confidence intervals
+-   Reproduce familiar tests (t-tests, ANOVA, correlation) with `lm()`
+-   Fit and interpret a linear model, and check its residuals
+-   Use `marginaleffects` to read models in the units of the data, and report effect sizes
 
 ## Setup
 
@@ -16,127 +16,159 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(broom)
 library(marginaleffects)
 ```
 
-## ANCOVA: groups and a covariate
+::: callout-note
+`marginaleffects` can't use a column named `group` (it conflicts with its own output columns), so we rename that column in the built-in datasets below.
+:::
 
-Using `iris`: does sepal length differ among species after accounting for petal length?
+## Case study 1: a linear model with categories
+
+### One-sample and paired t-tests
+
+`sleep`: extra hours of sleep for 10 patients under two drugs (a **paired** design).
 
 ```{r}
-#| label: fig-iris
-#| fig-cap: "Sepal vs. petal length by species"
-ggplot(iris, aes(Petal.Length, Sepal.Length, color = Species)) +
-  geom_point() +
-  theme_minimal()
+sleep2 <- sleep |> rename(drug = group)
+wide <- sleep2 |>
+  pivot_wider(names_from = drug, values_from = extra, names_prefix = "drug")
+wide$diff <- wide$drug2 - wide$drug1
 ```
 
 ```{r}
-m_anc <- lm(Sepal.Length ~ Species + Petal.Length, data = iris)
-summary(m_anc)
-```
-
-The model assumes the same slope in every species. `avg_comparisons()` reports species differences *adjusted* for petal length:
-
-```{r}
-avg_comparisons(m_anc, variables = list(Species = "pairwise"))
-```
-
-## Interactions: does the slope depend on species?
-
-```{r}
-m_int <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
-summary(m_int)
-anova(m_anc, m_int)
-```
-
-The coefficient table is hard to read: `Petal.Length` is the slope in the *reference* species only. Ask for the slope in each species instead:
-
-```{r}
-avg_slopes(m_int, variables = "Petal.Length", by = "Species")
-```
-
-Is the slope for virginica different from versicolor?
-
-```{r}
-avg_slopes(m_int, variables = "Petal.Length", by = "Species", hypothesis = "pairwise")
+t.test(wide$drug2, wide$drug1, paired = TRUE)
 ```
 
 ```{r}
-#| label: fig-int
-#| fig-cap: "Model predictions with an interaction"
-plot_predictions(m_int, condition = c("Petal.Length", "Species")) +
-  theme_minimal()
+m_paired <- lm(diff ~ 1, data = wide) # <1>
+tidy(m_paired, conf.int = TRUE)
+```
+
+1. An intercept-only model on the *differences*. The intercept is the mean difference.
+
+Same t, same p, same confidence interval.
+
+### Two groups: the two-sample t-test
+
+```{r}
+pg <- PlantGrowth |> rename(treatment = group)
+two <- pg |> filter(treatment %in% c("ctrl", "trt1")) |> droplevels()
+```
+
+```{r}
+t.test(weight ~ treatment, data = two, var.equal = TRUE)
+```
+
+```{r}
+m_two <- lm(weight ~ treatment, data = two)
+tidy(m_two, conf.int = TRUE)
+```
+
+- `(Intercept)` = mean of the reference group (`ctrl`)
+- `treatmenttrt1` = difference in means (`trt1 − ctrl`). This row **is** the t-test
+
+### Reading the model with marginaleffects
+
+```{r}
+avg_predictions(m_two, by = "treatment") # <1>
+avg_comparisons(m_two, variables = "treatment") # <2>
+```
+
+1. The model's predicted mean for each group.
+2. The difference between groups, with a confidence interval.
+
+### Three groups: one-way ANOVA
+
+```{r}
+m_aov <- lm(weight ~ treatment, data = pg)
+anova(m_aov)
+```
+
+The F-test is the same as `aov()`. Now ask the pairwise questions directly:
+
+```{r}
+avg_comparisons(m_aov, variables = list(treatment = "pairwise"))
+```
+
+A custom question with `hypotheses()`. Is the average of the two treatments different from the control?
+
+```{r}
+coef(m_aov)
+hypotheses(m_aov, "(b2 + b3) / 2 = b1")
 ```
 
 ::: callout-note
 ## Exercise 1
-
-Why does the `setosa` slope have such a wide confidence interval? (Hint: look at the figure.)
+What would `lm(drug1 ~ 1, data = wide)` test? Compare its output to `t.test(wide$drug1, mu = 0)`.
 :::
 
-## Two-way ANOVA: two factors
-
-`ToothGrowth`: tooth length in guinea pigs by vitamin C supplement (`supp`) and dose.
+## Case study 2: fitting and interpreting a linear model
 
 ```{r}
-tg <- ToothGrowth |> mutate(dose = factor(dose))
-m_tg <- lm(len ~ supp * dose, data = tg)
-anova(m_tg)
+m_trees <- lm(Volume ~ Girth, data = trees)
+tidy(m_trees, conf.int = TRUE)
+glance(m_trees)
 ```
 
-The interaction is significant, so "the effect of supplement" depends on dose. Estimate it at **each** dose:
+### Effect sizes
+
+The slope is a **raw effect size**: the change in volume per unit of girth.
 
 ```{r}
-avg_comparisons(m_tg, variables = "supp", by = "dose")
+avg_slopes(m_trees, variables = "Girth")
+```
+
+A **standardized** effect is in SD units:
+
+```{r}
+coef(lm(scale(Volume) ~ scale(Girth), data = trees)) # <1>
+cor(trees$Girth, trees$Volume)
+```
+
+1. With both variables standardized, the slope equals the correlation.
+
+### Predictions
+
+```{r}
+predictions(m_trees, newdata = datagrid(Girth = c(10, 14, 18)))
 ```
 
 ```{r}
-avg_predictions(m_tg, by = c("supp", "dose"))
-```
-
-```{r}
-#| label: fig-tg
-#| fig-cap: "Predicted tooth length by supplement and dose"
-plot_predictions(m_tg, condition = c("dose", "supp")) +
+#| label: fig-pred
+#| fig-cap: "Model-predicted volume across girth, with 95% confidence band"
+plot_predictions(m_trees, condition = "Girth") +
+  geom_point(data = trees, aes(Girth, Volume)) +
   theme_minimal()
 ```
 
-Is the supplement effect at dose 0.5 different from the effect at dose 2? That's a difference of differences:
+### Checking residuals
 
 ```{r}
-avg_comparisons(m_tg, variables = "supp", by = "dose", hypothesis = "b1 = b3")
+#| label: fig-diagnostics
+#| fig-cap: "Regression diagnostics"
+par(mfrow = c(2, 2))
+plot(m_trees)
 ```
 
-## Multiple regression with continuous predictors
+### Ranks: the Spearman correlation as a model
 
 ```{r}
-m_trees <- lm(Volume ~ Girth + Height, data = trees)
-summary(m_trees)
-```
-
-```{r}
-avg_slopes(m_trees)
-```
-
-Compare the `Height` slope here with last week's `Volume ~ Height` model. What changed, and why?
-
-```{r}
-cor(trees$Girth, trees$Height)
+coef(lm(rank(Volume) ~ rank(Girth), data = trees))[2]
+cor(trees$Girth, trees$Volume, method = "spearman")
 ```
 
 ::: callout-note
 ## Exercise 2
-
-Use `plot_slopes(m_trees, variables = "Height", condition = "Girth")` to see how the Height slope changes with Girth. Is it constant? Why should it be, in this model?
+Look at the residual plots. A tree's volume is roughly proportional to girth² × height. What does that suggest about the straight-line fit? (We'll improve it next week with multiple regression.)
 :::
 
-## Design reminder
+## Design and interpretation
 
 ::: callout-important
-## Randomization and covariates
-
-ANCOVA's strength in experiments is **precision**: if treatment was randomly assigned, adjusting for a baseline covariate leaves the treatment estimate unbiased and shrinks its standard error. In observational data, adjustment cannot rescue a confounded design.
+## Observational vs. experimental
+`trees` is **observational**. The model describes an association. In `PlantGrowth`, treatment was assigned, so the same kind of model supports a **causal** statement about treatment effects. The statistics are identical; the *design* differs.
 :::
 
 ## Wrap-up

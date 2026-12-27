@@ -1,5 +1,5 @@
 ---
-title: "Generalized Linear Models"
+title: "Multiple Linear Regression"
 subtitle: "Week 11 · BIOL 4860/5860"
 format:
   revealjs:
@@ -13,61 +13,67 @@ format:
       grid: false
 ---
 
-## When the response isn't a nice bell curve
+## Last week
 
-- Survived / died. Germinated / didn't. Number of insects.
-- A straight-line model can predict *impossible* values (negative counts, probabilities over 1)
-- Fix: keep the linear model, but model a **transformation of the mean**
+- A t-test, ANOVA, and a regression are all `lm()` with one predictor
+- Today: **more than one predictor**: the models real experiments need
 
-## The generalized linear model
+## Concept: regression with multiple factors
 
-$$g(\text{mean of } y) = \beta_0 + \beta_1 x_1 + \dots$$
+- Biological outcomes rarely depend on one thing
+- We want the effect of each predictor, **holding the others constant**
+- `lm(y ~ x1 + x2)` or `lm(y ~ A + B)`
 
-- The right-hand side is still the linear model you know
-- `g()` is the **link function**; the **family** says what the noise looks like
+## Activity: predict the outcome
 
-| Response     | Family   | Link              |
-|--------------|----------|-------------------|
-| Continuous   | gaussian | identity (= `lm`) |
-| Binary (0/1) | binomial | logit             |
-| Counts       | poisson  | log               |
+- Each group gets a table with two predictors and an outcome (grams of growth by dose and light)
+- Predict by hand: what is the effect of dose? Of light? Does one depend on the other?
+- Then fit the model and compare
 
-## Logistic regression
+## Problems with using many t-tests
 
-- `glm(survived ~ shade, family = binomial)`
-- Coefficients are **log-odds** — hard to think in!
-- `exp(coef)` gives odds ratios — still hard
+- Six groups means 15 pairwise t-tests, each with a 5% false-positive rate
+- Separate tests ignore what the other predictors explain
+- A single model uses all the data to estimate the noise, with one coherent set of assumptions
 
-## Marginal effects make GLMs readable
+## Reading a multiple regression
 
-- `avg_predictions(m)` — predicted **probabilities**
-- `avg_comparisons(m)` — the difference in probability between conditions (risk difference)
-- `comparison = "ratio"` — risk ratio; `"lnor"` — log odds ratio
-- Same function calls as Weeks 9–10, now on the **response scale**
+- Each coefficient is the effect of one predictor, **with the others held fixed**
+- Adding a predictor can change another's coefficient (confounding, correlated predictors)
+- `marginaleffects` still answers the questions in the units of the data:
+  - `avg_slopes(m)`: the slope of each predictor
+  - `avg_comparisons(m)`: the difference between groups
 
-## Count data
+## Type I, II, and III ANOVA
 
-- `glm(count ~ treatment, family = poisson)`
-- Coefficients are log rate ratios
-- Watch for **overdispersion**: variance bigger than the mean → `quasipoisson` or negative binomial
+- With **balanced** data, the order of terms doesn't matter
+- With **unbalanced** data, how we partition the variation does:
+  - **Type I:** sequential; each term after the ones before it
+  - **Type II:** each term after all others, ignoring interactions
+  - **Type III:** each term after all others, including interactions
+- In R: `anova(m)` is Type I; `car::Anova(m, type = 2)` or `type = 3`
 
-## Chi-square tests are linear models too
+## Interactions
 
-| Classic test                    | Model                         |
-|---------------------------------|-------------------------------|
-| Goodness of fit                 | `glm(n ~ 1, poisson)`         |
-| Chi-square test of independence | `glm(n ~ row * col, poisson)` |
+- `y ~ A * B` means `y ~ A + B + A:B`
+- "Does the effect of A depend on B?" is a question about `A:B`
+- With an interaction, "the effect of A" has no single value
 
-- Cell counts are the response; the **interaction** is the test of association
-- Same result as `chisq.test()`, but now you can add predictors
+## Effect sizes, part II
 
-## Design reminder
+- With interactions, report effects **conditional** on the other predictor
+- `avg_comparisons(m, variables = "A", by = "B")`: the effect of A at each level of B
+- `avg_slopes(m, variables = "x", by = "group")`: the slope within each group
+- Standardized: divide by the residual SD
 
-- Binary outcomes need larger samples than continuous ones
-- Beware complete separation: a predictor that perfectly predicts the outcome
-- Replication unit still matters: 100 seeds in 1 dish is n = 1 for dish effects
+## Multi-factorial experiments
+
+- **One-factor-at-a-time** designs can never reveal an interaction
+- **Full factorial:** every combination of levels; efficient and tells you about interactions
+- **Space-filling** and fractional designs: when there are too many combinations to run them all
+- The design decides which model you can fit
 
 ## This week
 
-- **Wednesday (tutorial):** logistic regression, Poisson regression, and chi-square as a log-linear model
+- **Wednesday (tutorial):** fit multiple regressions with and without interactions, and calculate and interpret effect sizes
 - **Assignment:** due this week

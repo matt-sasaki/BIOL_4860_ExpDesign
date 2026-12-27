@@ -1,33 +1,43 @@
 ---
 title: "Week 3 Assignment"
-subtitle: "Exploring distributions"
+subtitle: "Principles of experimental design II; data wrangling"
 format: typst
 ---
 
-Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 4's lecture (Monday). See the [syllabus](../syllabus.qmd#assignments) for the late policy.
+Complete this after Wednesday's tutorial. Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 4's lecture (Monday). See the [syllabus](../syllabus.qmd#assignments) for the late policy.
 
-Using the built-in `chickwts` dataset (`data(chickwts)`) — note this is a different dataset from `ChickWeight`.
+## Part 1: Sketch a design
 
-1.  Make a histogram of `weight`, choosing a bin width you think shows the shape well.
+Pick a published experiment (or a design from your own research).
+
+1.  State the citation, or a one-sentence description of your design. <!--# Include your answer below -->
+
+2.  Identify the **experimental unit**, the **treatments**, how treatments were **assigned**, and what was **measured**. <!--# Include your answer below -->
+
+3.  Sketch the design as a diagram. Draw it by hand and include a photo (`![](my-sketch.png)` with the image saved next to this file), or write it as an indented text outline (experimental units → treatments → measurements). <!--# Include your sketch or outline below -->
+
+4.  Name one possible confound, or one source of bias, in the design. How could it have been reduced? <!--# Include your answer below -->
+
+## Part 2: Data wrangling
+
+Using the `ChickWeight` built-in dataset (`data(ChickWeight)`):
+
+1.  `glimpse()` and `summary()` the data. What are the columns, and what type is each? <!--# Include your answer below -->
 
 ```{r}
 
 ```
 
-Explain your bin-width choice in one sentence. <!--# Include your answer below -->
-
-2.  Make a boxplot of `weight` by `feed`.
+2.  Filter to just `Diet == 1` and compute the mean `weight` at each `Time` point.
 
 ```{r}
 
 ```
 
-3.  For each `feed` group, compute the mean, standard deviation, and the mean–median gap (as in this week's tutorial).
+3.  The data are already in long format. Use `pivot_wider()` to reshape it so each chick is one row, with one column per time point. What does a row represent now? <!--# Include your answer below -->
 
 ```{r}
 
 ```
 
-Which group(s) look most skewed? <!--# Include your answer below -->
-
-4.  Based on what you see, would you be comfortable assuming roughly equal variance across all `feed` groups? Why or why not? (There's no need to run a formal test yet — just describe what the plots and numbers suggest.) <!--# Include your answer below -->
+4.  In 2–3 sentences: why would you want the long format for fitting a model, but the wide format might be more useful for a table in a report? <!--# Include your answer below -->

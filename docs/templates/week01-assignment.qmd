@@ -8,7 +8,9 @@ Complete this after Wednesday's tutorial. As with all assignments, this is grade
 
 ## Part 1: Reflection
 
-In 3–4 sentences, answer: why might a biologist care about *designing* an experiment carefully, rather than just collecting data and running a statistical test afterward? Give a concrete example if you can, from your own subfield or otherwise. <!--# Include your answer below -->
+1.  In 3–4 sentences, answer: why might a biologist care about *designing* an experiment carefully, rather than just collecting data and running a statistical test afterward? Give a concrete example if you can, from your own subfield or otherwise. <!--# Include your answer below -->
+
+2.  In 2–3 sentences: what is one reason published results sometimes fail to replicate, and one thing a researcher can do about it? <!--# Include your answer below -->
 
 ## Part 2: R warm-up
 
@@ -31,3 +33,7 @@ In 3–4 sentences, answer: why might a biologist care about *designing* an expe
 ```
 
 4.  In one sentence, describe the shape of the distribution you see (symmetric? skewed? any obvious outliers?). <!--# Include your answer below -->
+
+## Part 3: Project folder
+
+5.  In one or two sentences, describe where your `biol4860` project folder lives on your computer, and how you will organize each week's files. <!--# Include your answer below -->

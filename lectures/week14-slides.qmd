@@ -1,5 +1,5 @@
 ---
-title: "When Assumptions Fail, and Choosing a Model"
+title: "Simulation, Permutation, and Breaking Out of the Mold"
 subtitle: "Week 14 · BIOL 4860/5860"
 format:
   revealjs:
@@ -15,64 +15,81 @@ format:
 
 ## Where we are
 
-- Weeks 9–13: one framework, many extensions
-- Today: what to do when the assumptions don't hold, and how to pick a model for a new problem
+- Weeks 7–13: a toolkit of models, each with assumptions
+- What if your data don't fit any of them neatly?
+- Today: build the test *yourself*, by simulation
 
-## "Nonparametric" tests are linear models on ranks
+## Concept: there is still only one test
 
-| Classic test         | Linear model                     |
-|----------------------|----------------------------------|
-| Spearman correlation | `lm(rank(y) ~ 1 + rank(x))`      |
-| Mann-Whitney U       | `lm(signed_rank(y) ~ 1 + group)` |
-| Kruskal-Wallis       | `lm(rank(y) ~ group)`            |
-| Wilcoxon signed-rank | `lm(signed_rank(y) ~ 1)`         |
+- Every test asks: **if there were no effect, how often would we see something this extreme?**
+- Formulas (t, F, chi-square) approximate the answer under assumptions
+- A computer can answer it directly
 
-- Replace values by ranks, then run the same model
-- Close approximations (not exact) for larger samples
+## Simulation: building null worlds
 
-## The cost of ranks
+- Make up data from a world where the null hypothesis is **true**
+- Compute your statistic in each simulated world
+- Compare the **observed** statistic to that distribution
+- Reading: Andrew Heiss, [*Null worlds*](https://nullworlds.andrewheiss.com/)
 
-- You lose the original units: "the rank difference is 7.2" isn't an effect size
-- Hard to extend to covariates and random effects
-- Prefer transforms, GLMs, or robust standard errors when you can
+## Activity: shuffle the labels
 
-## Better options for violated assumptions
-
-| Problem                      | Fix                                     |
-|------------------------------|-----------------------------------------|
-| Unequal variances            | Robust standard errors (`vcov = "HC3"`) |
-| Skewed response              | Transform, or use a GLM                 |
-| Counts or proportions        | `glm()` with the right family           |
-| Non-independence             | Mixed model                             |
-| Tiny samples, odd statistics | Permutation / bootstrap                 |
-
-## Robust standard errors with marginaleffects
-
-- Welch's t-test and friends are about **unequal variance**
-- `avg_comparisons(m, variables = "group", vcov = "HC3")`
-- Same estimate, honest uncertainty
+- Each group gets 12 index cards: values for two groups, labelled A or B
+- Compute the difference in group means
+- Shuffle the labels, deal them again, recompute. Repeat 10 times
+- Pool the class's shuffled differences: where does the real one fall?
 
 ## Permutation tests
 
-- Idea: if treatment did nothing, labels are exchangeable
-- Shuffle labels, refit, repeat; compare observed statistic to the shuffled distribution
-- Works for any statistic you can compute from a model
+- If treatment has no effect, the group labels are **exchangeable**
+- Shuffle the labels, refit, repeat thousands of times
+- The p-value is the fraction of shuffled statistics at least as extreme as the real one
+- Works for **any** statistic you can compute
 
-## Choosing a model
+## Testing any hypothesis with `infer`
 
-1.  **What is the response?** continuous → `lm`; binary → binomial; count → poisson
-2.  **What are the predictors?** groups, covariates, interactions
-3.  **Is the data independent?** if not → random effects
-4.  **What question am I asking?** → `avg_comparisons`, `avg_slopes`, `hypotheses`
+``` r
+library(infer)
 
-## The course in one slide
+observed <- PlantGrowth |>
+  specify(weight ~ group) |> # <1>
+  calculate(stat = "F")
 
-- A statistical test is a **model** + a **question about its parameters**
-- The model comes from the **design**: responses, predictors, structure
-- The question is answered with **marginal effects** in the units of the data
-- Check assumptions, report estimates with intervals
+null <- PlantGrowth |>
+  specify(weight ~ group) |>
+  hypothesize(null = "independence") |> # <2>
+  generate(reps = 1000, type = "permute") |> # <3>
+  calculate(stat = "F")
+
+get_p_value(null, obs_stat = observed, direction = "greater") # <4>
+```
+
+1. Which variables, and which relationship?
+2. The null hypothesis: no relationship.
+3. Shuffle the labels 1,000 times.
+4. How often is a shuffled F at least as large as the observed one?
+
+## Respecting the design: the `permute` package
+
+- Shuffling labels freely is wrong if the design has **structure**
+- Blocks, repeated measures, and plots can only be shuffled **within** their groups
+- `permute::how()` and `shuffle()` describe and carry out restricted permutations
+- Matching the shuffle to the design is the same lesson as matching the model
+
+## Breaking out of the mold
+
+- You can invent a statistic that answers your question, then test it by simulation
+- Simulation is also how you plan: **power analysis** by simulating data from the effect you hope to find
+- The goal of this course is not to memorize tests; it is to reason from the design to the model
+
+## Looking back
+
+- Weeks 2–3: design principles
+- Weeks 4–6: look at the data
+- Weeks 7–13: a model for the question, and its assumptions
+- Week 14: answer the question directly, when the model doesn't fit
 
 ## This week
 
-- **Wednesday (tutorial):** rank-based tests as models, robust SEs, a permutation test, and a model-selection exercise
+- **Wednesday (tutorial):** simulate null worlds, run permutation tests by hand and with `infer` and `permute`
 - **Assignment:** due this week

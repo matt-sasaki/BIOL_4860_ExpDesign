@@ -1,13 +1,13 @@
 ---
-title: "Week 4 Tutorial: Visualizing Relationships"
-subtitle: "Wednesday tutorial · reinforces Monday's lecture on relationships and group comparisons"
+title: "Week 4 Tutorial: Exploratory Data Analysis and Visualization I"
+subtitle: "Wednesday tutorial · structure, one variable, and relationships"
 toc: true
 ---
 
 ## Goals
 
-- Visualize relationships between two or more variables
-- Use faceting to compare patterns across groups
+- Run the first steps of an EDA on a new dataset
+- Practice the core `ggplot2` grammar: geoms, aesthetics, facets
 - Choose plot types deliberately, not by habit
 
 ## Setup
@@ -15,11 +15,66 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
-data(iris)
 iris <- as_tibble(iris)
 ```
 
-## Two numeric variables: relationships
+## Step 1: structure
+
+```{r}
+glimpse(iris)
+summary(iris)
+```
+
+## Same numbers, different pictures
+
+`anscombe` has four datasets with nearly identical summaries:
+
+```{r}
+anscombe_long <- anscombe |>
+  pivot_longer(everything(),
+               names_to = c(".value", "set"),
+               names_pattern = "(.)(.)")
+
+anscombe_long |>
+  group_by(set) |>
+  summarise(mean_x = mean(x), mean_y = mean(y), sd_y = sd(y), r = cor(x, y))
+```
+
+```{r}
+#| label: fig-anscombe
+#| fig-cap: "Anscombe's quartet: the summaries are the same, the data are not"
+ggplot(anscombe_long, aes(x, y)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~set) +
+  theme_minimal()
+```
+
+## One numeric variable
+
+```{r}
+#| label: fig-hist
+#| fig-cap: "Distribution of sepal length"
+ggplot(iris, aes(Sepal.Length)) + # <1>
+  geom_histogram(binwidth = 0.2, fill = "steelblue", color = "white") + # <2>
+  theme_minimal()
+```
+
+1. Map one variable to the x axis.
+2. Bin width changes how the shape looks. Try several.
+
+## One numeric + one categorical
+
+```{r}
+#| label: fig-box
+#| fig-cap: "Sepal length by species"
+ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
+  geom_boxplot(alpha = 0.6, show.legend = FALSE) +
+  geom_jitter(width = 0.15, alpha = 0.5) +
+  theme_minimal()
+```
+
+## Two numeric variables
 
 ```{r}
 #| label: fig-scatter
@@ -30,7 +85,7 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
   theme_minimal()
 ```
 
-## Many variables: faceting
+## Faceting: many small multiples
 
 ```{r}
 #| label: fig-facet
@@ -41,39 +96,18 @@ ggplot(iris, aes(Sepal.Length, Sepal.Width)) +
   theme_minimal()
 ```
 
-## Choosing a plot deliberately
-
-A quick decision guide, roughly in order of how often you'll reach
-for it in this course:
-
-| You have... | Reach for... |
-|---|---|
-| One numeric variable | Histogram or density plot |
-| One numeric + one categorical | Boxplot or jittered points |
-| Two numeric variables | Scatterplot (+ trend line) |
-| A relationship that differs by group | Scatterplot colored by group, or `facet_wrap()` |
-| A variable over time, per individual | Line plot grouped by individual ID |
-
 ## Exercises
 
-::: {.callout-note}
+::: callout-note
 ## Exercise 1
-Using `ChickWeight`, plot `weight` vs. `Time` with one line per chick
-(`geom_line()`, grouped by `Chick`), colored by `Diet`. What pattern
-do you see?
+Using `ChickWeight`, plot `weight` vs. `Time` with one line per chick (`geom_line()`, grouped by `Chick`), colored by `Diet`. What pattern do you see?
 :::
 
-::: {.callout-note}
+::: callout-note
 ## Exercise 2
-Pick one plot from this week or last week's tutorial and rewrite it
-with better axis labels, a descriptive title, and a
-colorblind-friendly palette (`scale_color_viridis_d()` /
-`scale_fill_viridis_d()`).
+Pick one plot above and rewrite it with better axis labels, a descriptive title, and a colorblind-friendly palette (`scale_color_viridis_d()` / `scale_fill_viridis_d()`).
 :::
 
 ## Wrap-up
 
-Keep this file — the exercises here feed directly into this week's
-[assignment](../assignments/week04-assignment.qmd), which also
-includes this course's first
-[Data Safari exercise](../assignments/week04-data-safari.qmd).
+Keep this file — the exercises feed directly into this week's [assignment](../assignments/week04-assignment.qmd), which also includes the first [Data Safari exercise](../assignments/week04-data-safari.qmd).
