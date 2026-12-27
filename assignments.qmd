@@ -33,7 +33,7 @@ Graduate students (or undergraduates enrolled in BIOL.5860) are required to comp
 The project is broken into the main analytic steps covered in the course — experimental design and planned hypothesis testing, data carpentry and exploration, statistical modeling, and visualization. Ideally you'll use your own research data, though data from the published literature is also acceptable. Quarto files detailing each of these major steps will be due throughout the semester, with the expectation that the final presentation will cover the entirety of the process.
 
 | Checkpoint | Due by end of |
-|------------------------------------|------------------------------------|
+|----|----|
 | [Part 1: Experimental design and planned hypothesis testing](assignments/project-01-design-and-hypotheses.qmd) | Week 7 |
 | [Part 2: Data carpentry and exploration](assignments/project-02-data-carpentry.qmd) | Week 10 |
 | [Part 3: Statistical modeling](assignments/project-03-statistical-modeling.qmd) | Week 13 |
