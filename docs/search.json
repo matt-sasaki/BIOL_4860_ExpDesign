@@ -277,7 +277,7 @@
     "href": "schedule.html",
     "title": "Weekly Schedule",
     "section": "",
-    "text": "Note\n\n\n\nMondays: lecture. Wednesdays: hands-on tutorial. Weekly problem sets build on concepts from lecture and tutorial. Data Safari exercises appear in Weeks 4, 7, 10, and 13. Links to the sides, tutorials, and assignments will become active when they’re available.\nEach assignment/Data Safari link (e.g. “PS1”) downloads the blank Quarto template (.qmd) — fill it in and render it yourself to produce your submission PDF.\nDownload a PDF version of the schedule here."
+    "text": "Note\n\n\n\nMondays: lecture. Wednesdays: hands-on tutorial. Weekly problem sets build on concepts from lecture and tutorial. Data Safari exercises appear in Weeks 4, 7, 10, and 13. Links to the slides, tutorials, and assignments will become active when they’re available.\nEach assignment/Data Safari link (e.g. “PS1”) downloads the blank Quarto template (.qmd) — fill it in and render it yourself to produce your submission PDF.\nDownload a PDF version of the schedule here."
   },
   {
     "objectID": "schedule.html#graduate-project-milestones-biol-5860-only",

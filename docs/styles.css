@@ -6,3 +6,10 @@
   font-weight: 600;
   color: #A2472D;
 }
+
+/* Schedule table: keep short link columns (Slides, Tutorial, ...) on one line */
+#quarto-content table td:nth-child(n+3):nth-child(-n+6),
+#quarto-content table th:nth-child(n+3):nth-child(-n+6) { white-space: nowrap; }
+
+/* Full-width pages (schedule): lift the 760px reading-width cap */
+.page-layout-full #quarto-document-content { max-width: none; }
