@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c79b9b43b4475c8f7a5502315412d8cf.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a5b27f544d5992f554f5f7b1fa45ef99.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-671f8e930550cd4ed20c02b6ddd98968.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-77fe44924f7c295ad1e25f1c4e2477b5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -246,7 +249,7 @@ Note
 </section>
 <section id="required-course-materials" class="level2">
 <h2 class="anchored" data-anchor-id="required-course-materials">Required course materials</h2>
-<p>The primary requirement is access to <strong>Canvas</strong> and a <strong>UML email account</strong>. This course will also require <em>R for Data Science</em>, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You’re welcome to purchase a hard copy, but the text is also <a href="https://r4ds.had.co.nz/index.html">freely available online</a>. We will also use free R packages including the <code>tidyverse</code>, <code>marginaleffects</code>, and <code>lme4</code> (installation instructions are in the first tutorials); the <code>marginaleffects</code> book is <a href="https://marginaleffects.com">freely available online</a> and Lindeløv’s <a href="https://lindeloev.github.io/tests-as-linear/">“Common statistical tests are linear models”</a> is a recommended supplement. Personal computers are welcome, and access to the computer lab will also be provided.</p>
+<p>The primary requirement is access to <strong>Canvas</strong> and a <strong>UML email account</strong>. This course will also require <em>R for Data Science</em>, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You’re welcome to purchase a hard copy, but the text is also <a href="https://r4ds.had.co.nz/index.html">freely available online</a>.</p>
 </section>
 <section id="communication" class="level2">
 <h2 class="anchored" data-anchor-id="communication">Communication</h2>
@@ -554,16 +557,16 @@ Note
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -968,7 +971,7 @@ Note
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Required course materials</span></span>
 <span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>The primary requirement is access to **Canvas** and a **UML email account**. This course will also require *R for Data Science*, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You're welcome to purchase a hard copy, but the text is also <span class="co">[</span><span class="ot">freely available online</span><span class="co">](https://r4ds.had.co.nz/index.html)</span>. We will also use free R packages including the <span class="in">`tidyverse`</span>, <span class="in">`marginaleffects`</span>, and <span class="in">`lme4`</span> (installation instructions are in the first tutorials); the <span class="in">`marginaleffects`</span> book is <span class="co">[</span><span class="ot">freely available online</span><span class="co">](https://marginaleffects.com)</span> and Lindeløv's <span class="co">[</span><span class="ot">"Common statistical tests are linear models"</span><span class="co">](https://lindeloev.github.io/tests-as-linear/)</span> is a recommended supplement. Personal computers are welcome, and access to the computer lab will also be provided.</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>The primary requirement is access to **Canvas** and a **UML email account**. This course will also require *R for Data Science*, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You're welcome to purchase a hard copy, but the text is also <span class="co">[</span><span class="ot">freely available online</span><span class="co">](https://r4ds.had.co.nz/index.html)</span>.</span>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="fu">## Communication</span></span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
@@ -1056,7 +1059,7 @@ Note
 <span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>Your personal health and well-being are important to all of us at the university.</span>
 <span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Service / Office <span class="pp">|</span> Description <span class="pp">|</span> Contact <span class="pp">|</span></span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a><span class="pp">|----|----|----|</span></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------|------------------------|------------------------|</span></span>
 <span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Counseling Services <span class="pp">|</span> Crisis intervention, assessment, referrals, short-term individual counseling and group therapy <span class="pp">|</span> <span class="sc">\(</span>978<span class="sc">\)</span> 934-6800 <span class="pp">|</span></span>
 <span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> UMatter2 <span class="pp">|</span> University-wide initiative supporting mental health, including the Togetherall peer-to-peer platform <span class="pp">|</span> <span class="sc">\(</span>978<span class="sc">\)</span> 934-6671 <span class="pp">|</span></span>
 <span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> CLASS Advising <span class="pp">|</span> Advising services: goal setting, course selection, SIS functions, major/minor changes, course deletions <span class="pp">|</span> <span class="sc">\(</span>978<span class="sc">\)</span> 934-2936 · Advisement\@uml.edu <span class="pp">|</span></span>

@@ -48,7 +48,7 @@ At the end of this course, students will be able to:
 
 ## Required course materials
 
-The primary requirement is access to **Canvas** and a **UML email account**. This course will also require *R for Data Science*, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You're welcome to purchase a hard copy, but the text is also [freely available online](https://r4ds.had.co.nz/index.html). We will also use free R packages including the `tidyverse`, `marginaleffects`, and `lme4` (installation instructions are in the first tutorials); the `marginaleffects` book is [freely available online](https://marginaleffects.com) and Lindeløv's ["Common statistical tests are linear models"](https://lindeloev.github.io/tests-as-linear/) is a recommended supplement. Personal computers are welcome, and access to the computer lab will also be provided.
+The primary requirement is access to **Canvas** and a **UML email account**. This course will also require *R for Data Science*, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You're welcome to purchase a hard copy, but the text is also [freely available online](https://r4ds.had.co.nz/index.html).
 
 ## Communication
 
@@ -136,7 +136,7 @@ Both regular attendance and active participation are essential given the nature 
 Your personal health and well-being are important to all of us at the university.
 
 | Service / Office | Description | Contact |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Counseling Services | Crisis intervention, assessment, referrals, short-term individual counseling and group therapy | \(978\) 934-6800 |
 | UMatter2 | University-wide initiative supporting mental health, including the Togetherall peer-to-peer platform | \(978\) 934-6671 |
 | CLASS Advising | Advising services: goal setting, course selection, SIS functions, major/minor changes, course deletions | \(978\) 934-2936 · Advisement\@uml.edu |

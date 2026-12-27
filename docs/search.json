@@ -25,7 +25,7 @@
     "href": "syllabus.html#required-course-materials",
     "title": "Syllabus",
     "section": "Required course materials",
-    "text": "Required course materials\nThe primary requirement is access to Canvas and a UML email account. This course will also require R for Data Science, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You’re welcome to purchase a hard copy, but the text is also freely available online. We will also use free R packages including the tidyverse, marginaleffects, and lme4 (installation instructions are in the first tutorials); the marginaleffects book is freely available online and Lindeløv’s “Common statistical tests are linear models” is a recommended supplement. Personal computers are welcome, and access to the computer lab will also be provided."
+    "text": "Required course materials\nThe primary requirement is access to Canvas and a UML email account. This course will also require R for Data Science, version 2, by Wickham, Çetinkaya-Rundel, and Grolemund. You’re welcome to purchase a hard copy, but the text is also freely available online."
   },
   {
     "objectID": "syllabus.html#communication",
