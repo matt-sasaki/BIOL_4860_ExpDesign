@@ -17,15 +17,15 @@ format:
 
 - Experiments are one of the main ways we expand our understanding of biology
 - This course has **two trajectories**, running side by side all semester:
-  1. **The philosophy and implementation of experiments** — how we know things, and how to design studies that can answer a question
-  2. **The technical skills to analyze the data** — R, Quarto, and the statistical models behind most of biology
+  1.  **The philosophy and implementation of experiments** — how we know things, and how to design studies that can answer a question
+  2.  **The technical skills to analyze the data** — R, Quarto, and the statistical models behind most of biology
 - There is **no Monday lecture this week**; we start together on Wednesday
 
 ## Three principles for this course
 
-1. **Qualitative basis for quantitative processes** — we reason about the biology before we reach for a formula
-2. **Do less, and do it well** — a strong foundation now; advanced topics belong in later courses
-3. **Apply it to real data** — every week ends in data you could have collected
+1.  **Qualitative basis for quantitative processes** — we reason about the biology before we reach for a formula
+2.  **Do less, and do it well** — a strong foundation now; advanced topics belong in later courses
+3.  **Apply it to real data** — every week ends in data you could have collected
 
 ## How each week works
 

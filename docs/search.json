@@ -98,6 +98,83 @@
     "text": "University privacy statement\nUMass Lowell recognizes the importance of mutual trust between students and faculty. Massachusetts is a two-party consent state, meaning it is illegal to record someone without their permission. Recordings of classroom lectures are the instructor’s intellectual property; instructors may prohibit audio/video recording of their lectures unless the requesting student is registered with Disability Services and recording is an approved accommodation. Sharing or selling recordings of classroom activities, discussions, or lectures without the instructor’s permission is prohibited and may result in sanctions for academic dishonesty or referral to the dean’s or provost’s office.\n\n\n\n\n\n\nNoteCourse Schedule\n\n\n\nCourse schedule subject to change — see the Schedule page for the current, up-to-date version."
   },
   {
+    "objectID": "lectures/week01-tutorial.html",
+    "href": "lectures/week01-tutorial.html",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "",
+    "text": "Understand the two trajectories of the course and how we’ll work\nConfirm R, RStudio, and Quarto are installed and working\nTour RStudio, and set up a course folder and project\nWrite and run your first few lines of R"
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#goals",
+    "href": "lectures/week01-tutorial.html#goals",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "",
+    "text": "Understand the two trajectories of the course and how we’ll work\nConfirm R, RStudio, and Quarto are installed and working\nTour RStudio, and set up a course folder and project\nWrite and run your first few lines of R"
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#course-intro",
+    "href": "lectures/week01-tutorial.html#course-intro",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Course intro",
+    "text": "Course intro\nThe course introduction slides are here. Three things to take away today:\n\nThe course runs along two trajectories: (I) the philosophy and implementation of experiments and (II) the technical skills to analyze the data.\nThe AI statement in the syllabus: please read it now.\nThe replication crisis is why design and transparent analysis matter."
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#installation-check",
+    "href": "lectures/week01-tutorial.html#installation-check",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Installation check",
+    "text": "Installation check\nRun this chunk. If it errors, come to office hours or post on Canvas for install help — don’t struggle with this alone before Week 2.\n\n1r_version &lt;- R.version.string\nr_version\n2library(tidyverse)\n\n\n1\n\nR.version.string stores a piece of text describing your R version.\n\n2\n\nLoads the tidyverse collection of packages we’ll use all semester.\n\n\n\n\n[1] \"R version 4.3.3 (2024-02-29)\""
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#a-tour-of-rstudio",
+    "href": "lectures/week01-tutorial.html#a-tour-of-rstudio",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "A tour of RStudio",
+    "text": "A tour of RStudio\nRStudio has four panes. Open one with File → New File → Quarto Document and find each:\n\n\n\n\n\n\n\nPane\nWhat it does\n\n\n\n\nSource (top left)\nWhere you write .qmd and .R files\n\n\nConsole (bottom left)\nWhere R actually runs code\n\n\nEnvironment (top right)\nObjects R is currently holding\n\n\nFiles / Plots / Help (bottom right)\nYour folder, your figures, documentation"
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#course-and-project-folders",
+    "href": "lectures/week01-tutorial.html#course-and-project-folders",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Course and project folders",
+    "text": "Course and project folders\nEvery analysis should live in its own project folder. For this course:\nbiol4860/\n├── week01/\n│   ├── week01-assignment.qmd\n│   └── data/\n├── week02/\n└── ...\n\nMake a folder called biol4860 somewhere you will remember.\nIn RStudio: File → New Project → Existing Directory, and choose that folder.\nKeep each week’s files in their own subfolder, with data in a data/ folder.\n\nOpening the .Rproj file sets R’s working directory to the project folder, so file paths like data/file.csv just work."
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#file-types-youll-see-in-this-course",
+    "href": "lectures/week01-tutorial.html#file-types-youll-see-in-this-course",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "File types you’ll see in this course",
+    "text": "File types you’ll see in this course\n\n\n\nExtension\nWhat it is\n\n\n\n\n.R\nPlain R script\n\n\n.qmd\nQuarto document (code + prose, like this file)\n\n\n.Rproj\nRStudio project file — keeps file paths relative\n\n\n.csv / .xlsx\nTabular data\n\n\n.html / .pdf\nRendered output from a .qmd"
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#your-first-r",
+    "href": "lectures/week01-tutorial.html#your-first-r",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Your first R",
+    "text": "Your first R\n\n1wing_length &lt;- c(23.1, 25.4, 22.8, 26.0, 24.3)\n\n2mean(wing_length)\nsd(wing_length)\nlength(wing_length)\n\n\n1\n\n&lt;- stores the values in an object named wing_length.\n\n2\n\nFunctions take an object and return a result.\n\n\n\n\n[1] 24.32\n[1] 1.395349\n[1] 5\n\n\n\n1wing_length[1]\n2wing_length[wing_length &gt; 24]\n\n\n1\n\nSquare brackets pick out elements by position.\n\n2\n\nA logical test inside brackets keeps only the values where it is TRUE.\n\n\n\n\n[1] 23.1\n[1] 25.4 26.0 24.3"
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#your-first-plot",
+    "href": "lectures/week01-tutorial.html#your-first-plot",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Your first plot",
+    "text": "Your first plot\nA small reward for getting everything installed:\n\ntibble(wing_length) |&gt;\n  ggplot(aes(wing_length)) +\n  geom_histogram(binwidth = 1, fill = \"steelblue\", color = \"white\") +\n  theme_minimal()\n\n\n\n\n\n\n\nFigure 1: A first look at some simulated wing lengths"
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#exercises",
+    "href": "lectures/week01-tutorial.html#exercises",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1\n\n\n\nCreate a vector body_mass with 5 values of your choosing (grams). Compute its mean, standard deviation, and range using built-in functions (don’t hardcode the answers).\n\n\n\n\n\n\n\n\nNoteExercise 2\n\n\n\nIn a sentence or two: why might a biologist care about designing an experiment carefully, rather than just collecting data and running a statistical test afterward? There’s no single right answer — this is meant to get you thinking ahead of Week 2."
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#wrap-up",
+    "href": "lectures/week01-tutorial.html#wrap-up",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Wrap-up",
+    "text": "Wrap-up\nKeep this file — the exercises here feed directly into this week’s assignment. Next week we start on the principles of experimental design, and the basics of R syntax."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Experimental Design & Analysis in Biology",
@@ -138,6 +215,62 @@
     "title": "Assignments",
     "section": "Project (graduate students only)",
     "text": "Project (graduate students only)\nGraduate students (or undergraduates enrolled in BIOL.5860) are required to complete a project over the course of the semester, presented in Week 15.\nThe project is broken into the main analytic steps covered in the course — experimental design and planned hypothesis testing, data carpentry and exploration, statistical modeling, and visualization. Ideally you’ll use your own research data, though data from the published literature is also acceptable. Quarto files detailing each of these major steps will be due throughout the semester, with the expectation that the final presentation will cover the entirety of the process.\n\n\n\n\n\n\n\nCheckpoint\nDue by end of\n\n\n\n\nPart 1: Experimental design and planned hypothesis testing\nWeek 7\n\n\nPart 2: Data carpentry and exploration\nWeek 10\n\n\nPart 3: Statistical modeling\nWeek 13\n\n\nPart 4: Visualization\nWeek 14\n\n\nFinal presentation (entire process)\nWeek 15\n\n\n\nSee the Schedule for downloadable templates of each checkpoint."
+  },
+  {
+    "objectID": "lectures/week01-slides.html#welcome",
+    "href": "lectures/week01-slides.html#welcome",
+    "title": "Course Introduction",
+    "section": "Welcome",
+    "text": "Welcome\n\nExperiments are one of the main ways we expand our understanding of biology\nThis course has two trajectories, running side by side all semester:\n\nThe philosophy and implementation of experiments — how we know things, and how to design studies that can answer a question\nThe technical skills to analyze the data — R, Quarto, and the statistical models behind most of biology\n\nThere is no Monday lecture this week; we start together on Wednesday"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#three-principles-for-this-course",
+    "href": "lectures/week01-slides.html#three-principles-for-this-course",
+    "title": "Course Introduction",
+    "section": "Three principles for this course",
+    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we reason about the biology before we reach for a formula\nDo less, and do it well — a strong foundation now; advanced topics belong in later courses\nApply it to real data — every week ends in data you could have collected"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#how-each-week-works",
+    "href": "lectures/week01-slides.html#how-each-week-works",
+    "title": "Course Introduction",
+    "section": "How each week works",
+    "text": "How each week works\n\nMonday lecture: a short conceptual intro, an activity or data-collection exercise, then the lecture component\nWednesday tutorial: hands-on R, building directly on Monday\nAssignment: a problem set that finishes the tutorial’s work\nData Safari (four times): replicate a published figure from real data"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#where-were-headed",
+    "href": "lectures/week01-slides.html#where-were-headed",
+    "title": "Course Introduction",
+    "section": "Where we’re headed",
+    "text": "Where we’re headed\n\n\n\n\n\n\n\nWeeks\nFocus\n\n\n\n\n1–3\nPrinciples of experimental design and the basics of R\n\n\n4–6\nExploring data: visualization, summaries, distributions\n\n\n7\nComparing groups\n\n\n9–14\nEverything is a model: correlation, linear models, GLMs, mixed models, simulation\n\n\n15\nFinal project presentations"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#an-ai-statement",
+    "href": "lectures/week01-slides.html#an-ai-statement",
+    "title": "Course Introduction",
+    "section": "An AI statement",
+    "text": "An AI statement\n\nYou are strongly discouraged from using AI and LLM agents in this course\nUsing AI when learning to code often blocks the skill you are trying to build\nAny use must be documented, and you must be able to explain your own work\nThe full policy is in the syllabus"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#experimental-design-a-first-overview",
+    "href": "lectures/week01-slides.html#experimental-design-a-first-overview",
+    "title": "Course Introduction",
+    "section": "Experimental design: a first overview",
+    "text": "Experimental design: a first overview\n\nAn experiment intervenes on something to learn what it causes\nGood designs make competing explanations unlikely: replication, randomization, controls, blocking\nWeeks 2–3 are devoted to these ideas"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#the-replication-crisis",
+    "href": "lectures/week01-slides.html#the-replication-crisis",
+    "title": "Course Introduction",
+    "section": "The replication crisis",
+    "text": "The replication crisis\n\nMany published results fail to replicate when other labs repeat them\nCommon contributors: small samples, flexible analyses, selective reporting, pseudoreplication\nBetter design and transparent analysis are the main defenses\nThis is why we write our analysis in code, in a document, that others can rerun"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#this-week",
+    "href": "lectures/week01-slides.html#this-week",
+    "title": "Course Introduction",
+    "section": "This week",
+    "text": "This week\n\nWednesday (tutorial): tour of RStudio, basics of R, and how we organize course and project folders\nAssignment: a short reflection and a tiny R warm-up"
   },
   {
     "objectID": "schedule.html",

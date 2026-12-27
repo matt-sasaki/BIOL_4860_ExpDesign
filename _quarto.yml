@@ -12,8 +12,6 @@ project:
     # these lines: files are not rendered or published, no template is copied,
     # and schedule/assignments links to them turn into plain text
     # (see scripts/build-templates.R and filters/hide-unreleased.lua).
-    - "!lectures/week01-*.qmd"
-    - "!assignments/week01-*.qmd"
     - "!lectures/week02-*.qmd"
     - "!assignments/week02-*.qmd"
     - "!lectures/week03-*.qmd"
@@ -61,10 +59,6 @@ website:
         text: Schedule
       - href: assignments.qmd
         text: Assignments
-    right:
-      - icon: github
-        href: https://github.com/
-        aria-label: Course GitHub repository
 
   page-footer:
     left: "© 2026 Matthew Sasaki. Course materials licensed CC BY-NC 4.0 unless noted."
