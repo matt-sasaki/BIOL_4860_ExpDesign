@@ -24,11 +24,12 @@ format:
 - Every summary throws something away
 - The skill is knowing what each summary keeps, and what it hides
 
-## Activity: guess the center
+## Activity: guess the mass
 
-- Each person writes down their shoe size (or hand span, in cm) on the board
-- Compute the mean and median together
-- Now add one extreme value (a basketball player; a toddler). What moves, and what doesn't?
+- Look at the mystery object at the front of the room (no touching!)
+- Write down your private guess of its mass in grams, then add it to the board
+- Before we reveal the true mass: compute the mean and median of the guesses. Which is closer to the truth?
+- Now suppose one person guessed 10 times too high. What moves, and what doesn't?
 
 ## Measures of center
 
@@ -54,8 +55,8 @@ iris |>
             n = n())
 ```
 
-1.  Split the rows by species.
-2.  Compute one row of summary numbers per species.
+1. Split the rows by species.
+2. Compute one row of summary numbers per species.
 
 - Always report **n** with any mean and SD
 - A mean without a spread is half a result

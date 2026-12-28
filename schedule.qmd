@@ -33,7 +33,7 @@ Download a PDF version of the schedule [here](schedule.pdf).
 
 ::: {.content-visible when-format="html"}
 | Week | Topic | Slides | Tutorial | Assignment | Data Safari | Note |
-|:---------:|-----------|:---------:|:---------:|:---------:|:---------:|-----------|
+|:----:|------------------------------|:-------:|:--------:|:---------:|:---------:|-----------------------|
 | 1 | Course introduction | [Slides](lectures/week01-slides.qmd) | [Tutorial](lectures/week01-tutorial.qmd) | <a href="templates/week01-assignment.qmd" download="week01-assignment.qmd">PS1</a> |  | No lecture on Monday |
 | 2 | Principles of experimental design I | [Slides](lectures/week02-slides.qmd) | [Tutorial](lectures/week02-tutorial.qmd) | <a href="templates/week02-assignment.qmd" download="week02-assignment.qmd">PS2</a> |  |  |
 | 3 | Principles of experimental design II | [Slides](lectures/week03-slides.qmd) | [Tutorial](lectures/week03-tutorial.qmd) | <a href="templates/week03-assignment.qmd" download="week03-assignment.qmd">PS3</a> |  |  |
@@ -49,11 +49,13 @@ Download a PDF version of the schedule [here](schedule.pdf).
 | 13 | Mixed-effects models | [Slides](lectures/week13-slides.qmd) | [Tutorial](lectures/week13-tutorial.qmd) | <a href="templates/week13-assignment.qmd" download="week13-assignment.qmd">PS13</a> | <a href="templates/week13-data-safari.qmd" download="week13-data-safari.qmd">Safari 4</a> |  |
 | 14 | Simulation, permutation, and breaking out of the mold | [Slides](lectures/week14-slides.qmd) | [Tutorial](lectures/week14-tutorial.qmd) | <a href="templates/week14-assignment.qmd" download="week14-assignment.qmd">PS14</a> |  | Monday Holiday - Monday Schedule on Wednesday the 21st |
 | 15 | **Final Project Presentations** |  |  |  |  |  |
+
+: {tbl-colwidths="[6,30,9,10,11,11,23]"}
 :::
 
 ::: {.content-visible when-format="typst"}
 | Week | Topic | Assignment | Data Safari | Note |
-|:-------------:|---------------|:-------------:|:-------------:|---------------|
+|:----------:|---------------------------|:----------:|:----------:|------------|
 | 1 | Course introduction: the two trajectories of the course; RStudio and project folders | PS1 |  | No lecture on Monday |
 | 2 | Principles of experimental design I: hypotheses and how we know things; basics of R | PS2 |  |  |
 | 3 | Principles of experimental design II: sketching designs, sample size, and bias; data wrangling with the tidyverse | PS3 |  |  |
@@ -69,6 +71,8 @@ Download a PDF version of the schedule [here](schedule.pdf).
 | 13 | Mixed-effects models: random intercepts, random slopes, nested vs. crossed designs | PS13 | Safari 4 |  |
 | 14 | Simulation, permutation, and breaking out of the mold | PS14 |  | Monday Holiday - Monday Schedule on Wednesday the 21st |
 | 15 | **Final Project Presentations** |  |  |  |
+
+: {tbl-colwidths="[8,46,12,12,22]"}
 :::
 
 ## Graduate project milestones (BIOL 5860 only)

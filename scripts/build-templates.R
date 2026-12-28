@@ -48,5 +48,19 @@ file.remove(old_templates)
 
 file.copy(source_files, file.path("templates", basename(source_files)), overwrite = TRUE)
 
+# Class datasets: data/weekNN-*.csv are copied next to the templates (as
+# templates/weekNN-*.csv) only for RELEASED weeks, so tutorials can link to them.
+# Edit/replace the originals in data/ (see scripts/make-class-data.R).
+hidden_prefixes <- unique(sub("^.*/(week[0-9]+-).*$", "\\1", hidden_patterns[grepl("/week[0-9]+-", hidden_patterns)]))
+data_files <- list.files("data", pattern = "\\.csv$", full.names = TRUE)
+keep <- !vapply(basename(data_files), function(b) any(startsWith(b, hidden_prefixes)), logical(1))
+old_csv <- list.files("templates", pattern = "\\.csv$", full.names = TRUE)
+if (length(old_csv)) file.remove(old_csv)
+if (any(keep)) file.copy(data_files[keep], file.path("templates", basename(data_files[keep])), overwrite = TRUE)
+for (b in basename(data_files)[!keep]) {
+  stale <- file.path(out_dir, "templates", b)
+  if (file.exists(stale)) unlink(stale)
+}
+
 cat(sprintf("build-templates.R: copied %d assignment file(s) into templates/ (%d unreleased, hidden)\n",
             length(source_files), length(setdiff(all_files, source_files))))

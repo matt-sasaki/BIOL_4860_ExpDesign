@@ -18,6 +18,7 @@ toc: true
 library(tidyverse)
 library(broom)
 library(marginaleffects)
+seeds <- read_csv("../data/week04-seeds.csv") # <1>
 ```
 
 ::: callout-note
@@ -106,25 +107,31 @@ What would `lm(drug1 ~ 1, data = wide)` test? Compare its output to `t.test(wide
 
 ## Case study 2: fitting and interpreting a linear model
 
+We use the class seed data from Week 4, for one variety (`seeds`; download [here](../templates/week04-seeds.csv) and adjust the path). Within a single variety, is a longer seed a heavier seed?
+
 ```{r}
-m_trees <- lm(Volume ~ Girth, data = trees)
+bb <- seeds |> filter(variety == "Black bean")
+```
+
+```{r}
+m_trees <- lm(mass_g ~ length_mm, data = bb)
 tidy(m_trees, conf.int = TRUE)
 glance(m_trees)
 ```
 
 ### Effect sizes
 
-The slope is a **raw effect size**: the change in volume per unit of girth.
+The slope is a **raw effect size**: the change in mass (g) per extra millimetre of length.
 
 ```{r}
-avg_slopes(m_trees, variables = "Girth")
+avg_slopes(m_trees, variables = "length_mm")
 ```
 
 A **standardized** effect is in SD units:
 
 ```{r}
-coef(lm(scale(Volume) ~ scale(Girth), data = trees)) # <1>
-cor(trees$Girth, trees$Volume)
+coef(lm(scale(mass_g) ~ scale(length_mm), data = bb)) # <1>
+cor(bb$length_mm, bb$mass_g)
 ```
 
 1. With both variables standardized, the slope equals the correlation.
@@ -132,14 +139,14 @@ cor(trees$Girth, trees$Volume)
 ### Predictions
 
 ```{r}
-predictions(m_trees, newdata = datagrid(Girth = c(10, 14, 18)))
+predictions(m_trees, newdata = datagrid(length_mm = c(9, 11, 13)))
 ```
 
 ```{r}
 #| label: fig-pred
-#| fig-cap: "Model-predicted volume across girth, with 95% confidence band"
-plot_predictions(m_trees, condition = "Girth") +
-  geom_point(data = trees, aes(Girth, Volume)) +
+#| fig-cap: "Model-predicted seed mass across length, with 95% confidence band"
+plot_predictions(m_trees, condition = "length_mm") +
+  geom_point(data = bb, aes(length_mm, mass_g)) +
   theme_minimal()
 ```
 
@@ -155,20 +162,20 @@ plot(m_trees)
 ### Ranks: the Spearman correlation as a model
 
 ```{r}
-coef(lm(rank(Volume) ~ rank(Girth), data = trees))[2]
-cor(trees$Girth, trees$Volume, method = "spearman")
+coef(lm(rank(mass_g) ~ rank(length_mm), data = bb))[2]
+cor(bb$length_mm, bb$mass_g, method = "spearman")
 ```
 
 ::: callout-note
 ## Exercise 2
-Look at the residual plots. A tree's volume is roughly proportional to girth² × height. What does that suggest about the straight-line fit? (We'll improve it next week with multiple regression.)
+Look at the residual plots. A seed's mass is roughly proportional to its length × width × thickness. What does that suggest about the straight-line fit? (We'll improve it next week with multiple regression.)
 :::
 
 ## Design and interpretation
 
 ::: callout-important
 ## Observational vs. experimental
-`trees` is **observational**. The model describes an association. In `PlantGrowth`, treatment was assigned, so the same kind of model supports a **causal** statement about treatment effects. The statistics are identical; the *design* differs.
+The seed data are **observational**. The model describes an association. In `PlantGrowth`, treatment was assigned, so the same kind of model supports a **causal** statement about treatment effects. The statistics are identical; the *design* differs.
 :::
 
 ## Wrap-up

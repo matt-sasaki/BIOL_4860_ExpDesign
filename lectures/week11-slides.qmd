@@ -24,11 +24,13 @@ format:
 - We want the effect of each predictor, **holding the others constant**
 - `lm(y ~ x1 + x2)` or `lm(y ~ A + B)`
 
-## Activity: predict the outcome
+## Activity: set up the radish experiment
 
-- Each group gets a table with two predictors and an outcome (grams of growth by dose and light)
-- Predict by hand: what is the effect of dose? Of light? Does one depend on the other?
-- Then fit the model and compare
+- **Question:** do salt and light affect radish seed germination and early root growth, and does the effect of one depend on the other?
+- Each group draws 4 of the 8 treatment cards (4 salt levels × light/dark). Each card is one **dish**
+- Per dish: filter paper in a petri dish, 10 radish seeds, 5 mL of the salt solution (0, 0.5, 1, or 2%), a label with group + treatment
+- Light dishes go on the windowsill, dark dishes in the box. We'll measure on Wednesday: how many seeds germinated, and the root length of each seedling (mm)
+- **Before we measure:** predict the effect of salt, the effect of light, and whether one depends on the other
 
 ## Problems with using many t-tests
 

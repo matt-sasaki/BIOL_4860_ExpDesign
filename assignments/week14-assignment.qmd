@@ -11,9 +11,9 @@ library(tidyverse)
 library(permute)
 ```
 
-**Part A: A permutation test by hand.** Using `chickwts`, compare `casein` and `sunflower` feeds.
+**Part A: A permutation test by hand.** Using the class radish seedling data (`week11-radish-seedlings.csv`), first compute the mean root length of each dish, then compare **light** and **dark** dishes.
 
-1.  Compute the observed difference in mean `weight`.
+1.  Compute the observed difference in mean dish root length (Light − Dark).
 
 ```{r}
 

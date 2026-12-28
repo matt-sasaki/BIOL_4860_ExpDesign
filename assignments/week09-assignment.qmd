@@ -6,15 +6,15 @@ format: typst
 
 Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 10's lecture (Monday). See the [syllabus](../syllabus.qmd#assignments) for the late policy.
 
-Using the built-in `trees` dataset:
+Using the class seed data (`week04-seeds.csv`, linked in the [Week 4 tutorial](../lectures/week04-tutorial.qmd)) and the class survey (`week04-class-survey.csv`):
 
-1.  Make a scatterplot of `Height` vs. `Volume`.
+1.  Make a scatterplot of `length_mm` vs. `mass_g` for the seeds.
 
 ```{r}
 
 ```
 
-2.  Compute the correlation between `Height` and `Volume`, with a significance test.
+2.  Compute the correlation between `length_mm` and `mass_g`, with a significance test. Then repeat within **one** variety. Why does the correlation differ?
 
 ```{r}
 
@@ -22,7 +22,7 @@ Using the built-in `trees` dataset:
 
 3.  Report *r*, its 95% confidence interval, and the p-value in one sentence, and interpret it in plain language. <!--# Include your answer below -->
 
-4.  Compute the Spearman correlation too. Does it differ much from Pearson's? What does that tell you about outliers and linearity? <!--# Include your answer below -->
+4.  Using the survey, compute the Pearson and Spearman correlations between `arm_span_cm` and `height_cm`. Do they differ much? What does that tell you about outliers and linearity? <!--# Include your answer below -->
 
 ```{r}
 
@@ -34,4 +34,4 @@ Using the built-in `trees` dataset:
 
 ```
 
-6.  In 2–3 sentences: `trees` is observational. What would need to be true about how the data were collected for you to make a causal claim ("increasing height causes increased volume") instead of just a correlational one? <!--# Include your answer below -->
+6.  In 2–3 sentences: the seed and survey data are observational. What would need to be true about how the data were collected for you to make a causal claim ("increasing seed length causes increased mass") instead of just a correlational one? <!--# Include your answer below -->

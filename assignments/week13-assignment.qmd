@@ -23,21 +23,21 @@ library(marginaleffects)
 
 ```
 
-**Part B: Repeated measures.** Using `ChickWeight` (diet 1 only):
+**Part B: Nested structure.** Using the class radish seedling data (`week11-radish-seedlings.csv`; convert nothing, use `salt_pct` as numeric):
 
-2.  Plot individual chick trajectories.
-
-```{r}
-
-```
-
-3.  Fit a random-intercept model and a random-slope model for `weight ~ Time`, with `Chick` as the grouping variable, and compare them with `anova()`. Which is better supported?
+2.  Plot individual seedling root lengths against `salt_pct`, colored by `light`, and facet by `team`.
 
 ```{r}
 
 ```
 
-4.  Use `avg_slopes()` on both. What changes between the two, and why? <!--# Include your answer below -->
+3.  Fit a naive linear model `radicle_mm ~ salt_pct * light`, and a mixed model with `(1 | team/dish)`. Use `avg_comparisons()` to estimate the light effect in each, and compare the standard errors.
+
+```{r}
+
+```
+
+4.  Use `VarCorr()` to compare the dish and team variance components. In 2–3 sentences: what do they tell you, and why is the naive model's standard error too small? <!--# Include your answer below -->
 
 ```{r}
 

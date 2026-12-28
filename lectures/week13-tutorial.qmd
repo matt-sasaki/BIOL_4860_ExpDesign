@@ -124,6 +124,41 @@ The estimate is similar, but the standard error grows when the model lets slopes
 Why is the standard error of the `Days` slope bigger with random slopes? What does that say about the effective sample size?
 :::
 
+## Our radish experiment: seedlings in dishes in teams
+
+Each seedling's root length is one row, but seedlings in the same dish share an environment, and dishes from the same team share a bench and a set of hands. The radish data are **nested**: seedlings within dishes within teams. Download the [seedling data](../templates/week11-radish-seedlings.csv) and adjust the path (the posted file is a placeholder until the class data are uploaded).
+
+```{r}
+radish <- read_csv("../data/week11-radish-seedlings.csv") |>
+  mutate(salt = factor(salt_pct))
+```
+
+The naive model treats every seedling as independent:
+
+```{r}
+m_naive <- lm(radicle_mm ~ salt_pct * light, data = radish)
+m_mixed <- lmer(radicle_mm ~ salt_pct * light + (1 | team/dish), data = radish) # <1>
+VarCorr(m_mixed)
+```
+
+1. `team/dish` means dish nested within team: a random intercept for each team, and for each dish within a team.
+
+```{r}
+bind_rows(
+  naive = avg_comparisons(m_naive, variables = "light"),
+  mixed = avg_comparisons(m_mixed, variables = "light"),
+  .id = "model"
+) |>
+  select(model, estimate, std.error, conf.low, conf.high)
+```
+
+The estimated light effect is similar, but the naive model's standard error is too small, because it counts every seedling as independent evidence. The mixed model recognizes that the real replicates are the dishes.
+
+::: callout-note
+## Exercise 2b
+Which variance component is larger, dish or team? What does that tell you about where the variability in this experiment comes from? If you could add more of only one thing (seeds per dish, dishes per treatment, or teams), which would give you the most information about the light effect?
+:::
+
 ## Nested vs. crossed
 
 `Pastes`: strength of paste from 10 batches, each with 3 casks, each sampled twice (**nested**).

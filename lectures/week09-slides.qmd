@@ -25,10 +25,11 @@ format:
 - We want a single number for the **strength and direction** of that pattern
 - That number is the **correlation coefficient**, *r*, from −1 to 1
 
-## Activity: guess the correlation
+## Activity: how does size scale?
 
-- Look at a set of scatterplots, and guess *r* for each
-- Then we compute it
+- **Warm-up:** look at a few scatterplots and guess *r* for each
+- **Seeds:** plot length vs. mass for the class seed data from Week 4. Is the relationship linear? What would you expect if mass scaled with volume?
+- **People:** plot arm span against height for the class (use the Week 4 survey). Guess *r* first, then compute it
 - Where were you most wrong? What fooled you?
 
 ## Correlation

@@ -39,12 +39,12 @@ flowchart LR
 
 ## Activity: sketch a design from the literature
 
-1.  Pick a paper (or a design from your own lab)
-2.  In pairs, sketch the design on the board:
-    - What is the **experimental unit**?
-    - What are the **treatments**, and how are they assigned?
-    - What is **measured**, and how often?
-3.  Compare with another pair: did you draw the same thing?
+1. Pick a paper (or a design from your own lab)
+2. In pairs, sketch the design on the board:
+   - What is the **experimental unit**?
+   - What are the **treatments**, and how are they assigned?
+   - What is **measured**, and how often?
+3. Compare with another pair: did you draw the same thing?
 
 ## Replication and sample size
 
@@ -61,21 +61,22 @@ flowchart LR
 - **Pseudoreplication:** treating non-independent measurements as independent
 - **Post hoc stories:** explaining the result after the fact
 
-## Activity: three matchboxes
+## Activity: sampling bias with seeds
 
-- Three identical matchboxes: one contains coins
-- Each person holds all three and says which is heaviest, and which is lightest
-- Then we repeat with a blinded helper
-- What changed? What does this say about bias and expectation in measurement?
+- Each pair gets a tray of ~100 mixed dried seeds, laid out in a 10 × 10 grid
+- **Round 1:** hand-pick 10 seeds that look *typical*, and measure each one's length (mm)
+- **Round 2:** pick 10 seeds by random grid coordinates (dice, or `sample()` in R), and measure those
+- Post your two means on the board. Which round is closer to the true mean (measured by the instructor)? Which is more variable?
+- Why does "looks typical" go wrong?
 
 ## Putting it together: a design checklist
 
-1.  What is the question? Is the hypothesis testable?
-2.  What is the experimental unit?
-3.  How are treatments assigned? (Randomize.)
-4.  How many units? (Justify it.)
-5.  What could confound the result? (Block, control, or blind.)
-6.  Does the planned analysis match the design?
+1. What is the question? Is the hypothesis testable?
+2. What is the experimental unit?
+3. How are treatments assigned? (Randomize.)
+4. How many units? (Justify it.)
+5. What could confound the result? (Block, control, or blind.)
+6. Does the planned analysis match the design?
 
 ## This week
 

@@ -15,14 +15,20 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
-iris <- as_tibble(iris)
+seeds <- read_csv("../data/week04-seeds.csv") |> # <1>
+  mutate(variety = factor(variety), color = factor(color))
+survey <- read_csv("../data/week04-class-survey.csv")
 ```
+
+1. This is the dataset the class built in Monday's activity. Download [seeds](../templates/week04-seeds.csv) and the [class survey](../templates/week04-class-survey.csv), and change the path to wherever you saved them. (The files posted with the course are placeholders until the class data are uploaded.)
 
 ## Step 1: structure
 
+One row is one seed. Check what each column is, and what's missing, before you plot anything.
+
 ```{r}
-glimpse(iris)
-summary(iris)
+glimpse(seeds)
+summary(seeds)
 ```
 
 ## Same numbers, different pictures
@@ -54,9 +60,9 @@ ggplot(anscombe_long, aes(x, y)) +
 
 ```{r}
 #| label: fig-hist
-#| fig-cap: "Distribution of sepal length"
-ggplot(iris, aes(Sepal.Length)) + # <1>
-  geom_histogram(binwidth = 0.2, fill = "steelblue", color = "white") + # <2>
+#| fig-cap: "Distribution of seed length"
+ggplot(seeds, aes(length_mm)) + # <1>
+  geom_histogram(binwidth = 1, fill = "steelblue", color = "white") + # <2>
   theme_minimal()
 ```
 
@@ -67,8 +73,8 @@ ggplot(iris, aes(Sepal.Length)) + # <1>
 
 ```{r}
 #| label: fig-box
-#| fig-cap: "Sepal length by species"
-ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
+#| fig-cap: "Seed length by variety"
+ggplot(seeds, aes(variety, length_mm, fill = variety)) +
   geom_boxplot(alpha = 0.6, show.legend = FALSE) +
   geom_jitter(width = 0.15, alpha = 0.5) +
   theme_minimal()
@@ -78,8 +84,8 @@ ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
 
 ```{r}
 #| label: fig-scatter
-#| fig-cap: "Sepal length vs. petal length"
-ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+#| fig-cap: "Seed length vs. width, by variety"
+ggplot(seeds, aes(length_mm, width_mm, color = variety)) +
   geom_point(alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE) +
   theme_minimal()
@@ -89,10 +95,10 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
 
 ```{r}
 #| label: fig-facet
-#| fig-cap: "Sepal length vs. width, faceted by species"
-ggplot(iris, aes(Sepal.Length, Sepal.Width)) +
+#| fig-cap: "Seed length vs. mass, faceted by variety"
+ggplot(seeds, aes(length_mm, mass_g)) +
   geom_point() +
-  facet_wrap(~Species) +
+  facet_wrap(~variety, scales = "free") +
   theme_minimal()
 ```
 
@@ -100,6 +106,11 @@ ggplot(iris, aes(Sepal.Length, Sepal.Width)) +
 
 ::: callout-note
 ## Exercise 1
+Using the class survey, make a scatterplot of `arm_span_cm` against `height_cm`, and a histogram of `commute_min`. Describe what each plot shows. Is there anything unusual you'd want to check in the data?
+:::
+
+::: callout-note
+## Exercise 1b
 Using `ChickWeight`, plot `weight` vs. `Time` with one line per chick (`geom_line()`, grouped by `Chick`), colored by `Diet`. What pattern do you see?
 :::
 

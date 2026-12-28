@@ -27,17 +27,24 @@ format:
 
 ## Steps of EDA
 
-1.  Check the **structure**: rows, columns, types, units
-2.  Check for **problems**: missing values, impossible values, duplicates
-3.  Look at **each variable** on its own
-4.  Look at **relationships** between variables
-5.  Write down what surprised you
+1. Check the **structure**: rows, columns, types, units
+2. Check for **problems**: missing values, impossible values, duplicates
+3. Look at **each variable** on its own
+4. Look at **relationships** between variables
+5. Write down what surprised you
 
 ## Activity: same numbers, different pictures
 
 - We'll look at four small datasets with identical means, SDs, and correlations
 - Before we plot them, predict: will they look alike?
 - Then plot them (`anscombe`) and discuss what the summaries missed
+
+## Activity: build our class dataset
+
+- **Seeds:** each pair measures length (mm), width (mm), mass (g), and color for 10 seeds of one variety. We'll pool these for Weeks 4–10
+- **Survey:** enter height, arm span, handspan, resting pulse, handedness, commute time, and sleep (optional; skip anything you'd rather not share) in the shared sheet
+- One row per observation, one column per variable, no merged cells: this is what makes the data *tidy*
+- Before we look at it: which variables do you expect to be related?
 
 ## The grammar of graphics
 
@@ -50,9 +57,9 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) + # <1>
   geom_smooth(method = "lm", se = FALSE) # <3>
 ```
 
-1.  Which data, and which variables map to which visual properties.
-2.  Draw a point for each row.
-3.  Add a fitted line for each group.
+1. Which data, and which variables map to which visual properties.
+2. Draw a point for each row.
+3. Add a fitted line for each group.
 
 ## Choosing a plot: a question-based decision tree
 

@@ -35,15 +35,15 @@ library(marginaleffects)
 
 ```
 
-**Part B: Continuous predictor.** Using the built-in `trees` dataset:
+**Part B: Continuous predictor.** Using the class seed data (`week04-seeds.csv`; filter to the **Pinto bean** variety):
 
-4.  Fit `lm(Volume ~ Height)`, and use `avg_slopes()` to report the slope. Interpret it in one sentence, with units. <!--# Include your answer below -->
+4.  Fit `lm(mass_g ~ length_mm)`, and use `avg_slopes()` to report the slope. Interpret it in one sentence, with units. <!--# Include your answer below -->
 
 ```{r}
 
 ```
 
-5.  Show that the standardized slope (use `scale()` on both variables) equals `cor(trees$Height, trees$Volume)`.
+5.  Show that the standardized slope (use `scale()` on both variables) equals the correlation between `length_mm` and `mass_g`.
 
 ```{r}
 

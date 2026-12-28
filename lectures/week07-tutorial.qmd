@@ -17,47 +17,56 @@ toc: true
 #| label: setup
 library(tidyverse)
 library(car) # <1>
+library(palmerpenguins) # <2>
 ```
 
 1. Provides `leveneTest()` for comparing variances.
+2. Measurements of three penguin species near Palmer Station, Antarctica (`penguins`). Install it once with `install.packages("palmerpenguins")`.
 
 ## Case study 1: two groups (t-test)
 
-**Hypothesis:** the two soporific drugs differ in the extra sleep they provide. **Design:** each of 10 patients received both drugs (in the `sleep` data).
+**Hypothesis:** Adelie and Gentoo penguins differ in mean flipper length. **Design:** an *observational* comparison of two independent groups (`penguins`). Nobody assigned penguins to species, so this is a comparison, not an experiment.
 
 ```{r}
-sleep
+two_sp <- penguins |>
+  filter(species %in% c("Adelie", "Gentoo")) |>
+  drop_na(flipper_length_mm) |>
+  mutate(species = droplevels(species))
+two_sp |>
+  group_by(species) |>
+  summarize(n = n(), mean = mean(flipper_length_mm), sd = sd(flipper_length_mm))
 ```
 
 ```{r}
-t.test(extra ~ group, data = sleep) # <1>
+t.test(flipper_length_mm ~ species, data = two_sp) # <1>
 ```
 
 1. By default R runs **Welch's** t-test, which does not assume equal variances.
 
 ::: callout-note
 ## Exercise 1
-Is this a paired or unpaired design? (Hint: look at the `ID` column.) Re-run the test with `paired = TRUE` and compare the p-value to the unpaired version. Which is more appropriate here, and why?
+The built-in `sleep` data record extra sleep for 10 patients, each given both drugs (look at the `ID` column). Run `t.test(extra ~ group, data = sleep)` and then repeat with `paired = TRUE`. Which is the appropriate analysis, and why? How does the p-value change?
 :::
 
 ## Case study 2: three groups (ANOVA)
 
-**Hypothesis:** the mean dry weight of plants differs among a control and two treatments. **Design:** 10 plants per group (`PlantGrowth`).
+**Hypothesis:** mean body mass differs among the three penguin species. **Design:** three independent groups of unequal size (`penguins`).
 
 ```{r}
-m1 <- aov(weight ~ group, data = PlantGrowth)
+pen <- penguins |> drop_na(body_mass_g)
+m1 <- aov(body_mass_g ~ species, data = pen)
 summary(m1)
 ```
 
 ```{r}
 #| label: fig-diagnostics
-#| fig-cap: "Residual diagnostics for the PlantGrowth ANOVA"
+#| fig-cap: "Residual diagnostics for the penguin body-mass ANOVA"
 par(mfrow = c(1, 2))
 plot(m1, which = c(1, 2))
 ```
 
 ```{r}
-leveneTest(weight ~ group, data = PlantGrowth)
+leveneTest(body_mass_g ~ species, data = pen)
 ```
 
 ```{r}
@@ -73,7 +82,18 @@ Report the ANOVA result (F, df, p) in one sentence suitable for a results sectio
 
 ## Chi-square: counts in categories
 
-**Hypothesis:** cold stratification changes the proportion of seeds that germinate.
+**Hypothesis:** the three penguin species are distributed differently across the three islands.
+
+```{r}
+island_tab <- table(penguins$species, penguins$island)
+island_tab
+chisq.test(island_tab)
+chisq.test(island_tab)$expected # <1>
+```
+
+1. Check that every expected count is at least 5 (some are below 5 here, so treat the p-value with caution, and compare with `fisher.test(island_tab, simulate.p.value = TRUE)`).
+
+For a small 2×2 table, where the chi-square approximation is weaker, we can also use Fisher's exact test. **Hypothesis:** cold stratification changes the proportion of seeds that germinate.
 
 ```{r}
 germ <- matrix(c(30, 10, 18, 22), nrow = 2, byrow = TRUE,
@@ -84,21 +104,19 @@ germ
 
 ```{r}
 chisq.test(germ, correct = FALSE)
-chisq.test(germ, correct = FALSE)$expected # <1>
+chisq.test(germ, correct = FALSE)$expected
 ```
-
-1. Check that every expected count is at least 5.
 
 ## Robust alternatives
 
 ```{r}
 # Unequal variances: Welch's ANOVA
-oneway.test(weight ~ group, data = PlantGrowth, var.equal = FALSE)
+oneway.test(body_mass_g ~ species, data = pen, var.equal = FALSE)
 ```
 
 ```{r}
 # Skewed data or outliers: rank-based tests
-kruskal.test(weight ~ group, data = PlantGrowth)
+kruskal.test(body_mass_g ~ species, data = pen)
 wilcox.test(extra ~ group, data = sleep, exact = FALSE)
 ```
 
@@ -109,7 +127,7 @@ fisher.test(germ)
 
 ::: callout-note
 ## Exercise 3
-Do the robust tests lead to the same conclusion as the classic ones for `PlantGrowth`? What does it mean when they agree?
+Do the robust tests lead to the same conclusion as the classic ones for the penguin body masses? What does it mean when they agree?
 :::
 
 ## From test to design

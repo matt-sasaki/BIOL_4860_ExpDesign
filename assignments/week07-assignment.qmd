@@ -18,9 +18,9 @@ Render this file to PDF and submit both the `.qmd` and the rendered `.pdf`, alon
 
 ## Part 2: Applied
 
-Using the built-in `PlantGrowth` dataset:
+Using the `penguins` dataset from the `palmerpenguins` package (`library(palmerpenguins)`; run `install.packages("palmerpenguins")` once if needed), compare the **flipper length** of the three species (drop rows with missing values):
 
-1.  Fit a one-way ANOVA of `weight` by `group`.
+1.  Fit a one-way ANOVA of `flipper_length_mm` by `species`.
 
 ```{r}
 
@@ -50,7 +50,7 @@ In a survey, 24 of 40 plants in sun had flowers, and 12 of 40 plants in shade ha
 
 ```
 
-6.  Run the Kruskal-Wallis test on the `PlantGrowth` data. Does it agree with your ANOVA? <!--# Include your answer below -->
+6.  Run the Kruskal-Wallis test on the same penguin flipper-length data. Does it agree with your ANOVA? <!--# Include your answer below -->
 
 ```{r}
 

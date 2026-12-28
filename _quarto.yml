@@ -6,6 +6,8 @@ project:
     - "*.qmd"
     - "!README.md"
     - "!templates/*.qmd"
+    - "!prep_notes/*"
+    - "!outside_material/*"
     # ---- UNRELEASED CONTENT -------------------------------------------------
     # Each line below keeps one week (or project checkpoint) OFF the website.
     # To release it, delete its line(s) and re-render. Everything is driven by
@@ -43,6 +45,7 @@ project:
     # ---- end of unreleased content ------------------------------------------
   resources:
     - "templates/*.qmd"
+    - "templates/*.csv"
 
 filters:
   - filters/hide-unreleased.lua

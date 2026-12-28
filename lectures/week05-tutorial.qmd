@@ -15,34 +15,57 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
+seeds <- read_csv("../data/week04-seeds.csv") # <1>
+guesses <- read_csv("../data/week05-mass-guesses.csv")
 ```
+
+1. Class data from Weeks 4–5 (download [seeds](../templates/week04-seeds.csv) and [guesses](../templates/week05-mass-guesses.csv); adjust the paths). Posted files are placeholders until the class data are uploaded.
+
+## The class's guesses
+
+```{r}
+guesses |>
+  summarise(true = first(true_mass_g), mean = mean(guess_g), median = median(guess_g), sd = sd(guess_g))
+```
+
+```{r}
+#| label: fig-guesses
+#| fig-cap: "Each person's guess of the object's mass. The dashed line is the true mass."
+ggplot(guesses, aes(guess_g)) +
+  geom_dotplot(binwidth = 150, fill = "steelblue") +
+  geom_vline(aes(xintercept = true_mass_g), linetype = "dashed") +
+  labs(x = "Guess (g)", y = NULL) +
+  theme_minimal()
+```
+
+Which is closer to the truth: the mean or the median? What does the shape of the guesses tell you?
 
 ## Summaries by group
 
 ```{r}
-chickwts |>
-  group_by(feed) |> # <1>
+seeds |>
+  group_by(variety) |> # <1>
   summarise(n = n(),
-            mean = mean(weight),
-            median = median(weight),
-            sd = sd(weight),
-            iqr = IQR(weight),
+            mean = mean(mass_g),
+            median = median(mass_g),
+            sd = sd(mass_g),
+            iqr = IQR(mass_g),
             .groups = "drop") |>
   arrange(desc(mean))
 ```
 
-1. Everything after `group_by()` is computed within each feed.
+1. Everything after `group_by()` is computed within each variety.
 
 ## Summaries and data together
 
 ```{r}
 #| label: fig-summary
-#| fig-cap: "Chick weights by feed, with group means"
-ggplot(chickwts, aes(reorder(feed, weight), weight)) +
+#| fig-cap: "Seed mass by variety, with group means"
+ggplot(seeds, aes(reorder(variety, mass_g), mass_g)) +
   geom_jitter(width = 0.15, alpha = 0.6) +
   stat_summary(fun = mean, geom = "point", color = "red", size = 3) +
   coord_flip() +
-  labs(x = "Feed", y = "Weight (g)") +
+  labs(x = "Variety", y = "Mass (g)") +
   theme_minimal()
 ```
 
@@ -77,7 +100,7 @@ ggplot(spread_demo, aes(value, fill = group)) +
 
 ::: callout-note
 ## Exercise 1
-For `PlantGrowth`, compute `n`, mean, median, and SD of `weight` for each `group`. Make a plot that shows both the individual points and the group means.
+Find the damaged seed in the class seed data (hint: look for an unusually low `mass_g` within its variety). Compute the mean and SD of `mass_g` for each variety with and without it. Which summary changed most, and which barely moved?
 :::
 
 ::: callout-note

@@ -31,22 +31,22 @@ format:
 - $SE = SD / \sqrt{n}$
 - SD describes the data; SE describes the estimate. More data shrinks SE, not SD
 
-## Activity: sampling distributions
+## Activity: seeds in batches
 
-- Each group draws 5 values from a jar of numbers and records the mean
-- Pool every group's mean on the board
-- How spread out are the *means*, compared to the individual numbers?
-- Now repeat with 20 values per draw. What changes?
+- Each group weighs 5 seeds at a time (grams, two decimals), and repeats for 10 batches. Record each seed's mass
+- Compute the **SD of the individual seed masses**, and the **SD of the 10 batch means**
+- Pool every group's batch means on the board
+- How spread out are the *means*, compared to the individual seeds? Predict the ratio before you compute it
 
 ## Types of distributions and their parameters
 
-| Distribution | Data                        | Parameters             |
-|--------------|-----------------------------|------------------------|
-| Normal       | Continuous, symmetric       | mean, SD               |
-| Binomial     | Successes out of *n* trials | *n*, probability       |
-| Poisson      | Counts                      | rate (mean = variance) |
-| Exponential  | Waiting times               | rate                   |
-| Uniform      | Equal chance across a range | min, max               |
+| Distribution | Data | Parameters |
+|----|----|----|
+| Normal | Continuous, symmetric | mean, SD |
+| Binomial | Successes out of *n* trials | *n*, probability |
+| Poisson | Counts | rate (mean = variance) |
+| Exponential | Waiting times | rate |
+| Uniform | Equal chance across a range | min, max |
 
 ## The normal distribution
 
@@ -61,8 +61,8 @@ x <- rnorm(100, mean = 20, sd = 3) # <1>
 quantile(x, c(0.025, 0.5, 0.975)) # <2>
 ```
 
-1.  Draw 100 random values from a normal distribution.
-2.  The middle 95% of the values.
+1. Draw 100 random values from a normal distribution.
+2. The middle 95% of the values.
 
 - A confidence interval describes the **mean**; a prediction or reference interval describes **individuals**
 

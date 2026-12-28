@@ -15,27 +15,60 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
+seeds <- read_csv("../data/week04-seeds.csv") # <1>
+survey <- read_csv("../data/week04-class-survey.csv")
 ```
 
-## Case study: tree girth and volume
+1. The class data from Week 4 (download [seeds](../templates/week04-seeds.csv) and [survey](../templates/week04-class-survey.csv); adjust the paths). Posted files are placeholders until the class data are uploaded.
 
-**Hypothesis:** thicker trees contain more wood. **Design:** observational. Measurements on 31 felled black cherry trees (`trees`).
+## Case study: how does seed size scale?
+
+**Hypothesis:** longer seeds are heavier. **Design:** observational. Measurements on seeds from four varieties, taken by the class (`seeds`).
 
 ```{r}
 #| label: fig-scatter
-#| fig-cap: "Tree volume vs. girth"
-ggplot(trees, aes(Girth, Volume)) +
-  geom_point() +
+#| fig-cap: "Seed mass vs. length, all varieties"
+ggplot(seeds, aes(length_mm, mass_g)) +
+  geom_point(alpha = 0.6) +
   theme_minimal()
 ```
 
 ```{r}
-cor(trees$Girth, trees$Volume) # <1>
-cor.test(trees$Girth, trees$Volume) # <2>
+cor(seeds$length_mm, seeds$mass_g) # <1>
+cor.test(seeds$length_mm, seeds$mass_g) # <2>
 ```
 
 1. Just the coefficient.
 2. Adds a 95% confidence interval and a test of *r* = 0.
+
+The plot is curved, and is dominated by the differences *between* varieties. Does the correlation change **within** one variety?
+
+```{r}
+seeds |>
+  group_by(variety) |>
+  summarise(r = cor(length_mm, mass_g), n = n())
+```
+
+Mass is roughly proportional to volume, so it scales faster than length. What happens to the relationship if you plot `log(mass_g)` against `log(length_mm)`?
+
+```{r}
+#| label: fig-loglog
+#| fig-cap: "Log mass vs. log length"
+ggplot(seeds, aes(log(length_mm), log(mass_g), color = variety)) +
+  geom_point(alpha = 0.6) +
+  theme_minimal()
+```
+
+## Case study: arm span and height
+
+```{r}
+#| label: fig-people
+#| fig-cap: "Arm span vs. height in the class"
+ggplot(survey, aes(height_cm, arm_span_cm)) +
+  geom_point() +
+  theme_minimal()
+cor.test(survey$height_cm, survey$arm_span_cm)
+```
 
 ## What contributes to r?
 
@@ -85,17 +118,17 @@ cor(sims$x[sims$set == "D: one outlier"], sims$y[sims$set == "D: one outlier"],
 
 ::: callout-important
 ## Observational vs. experimental
-`trees` is **observational**: nobody assigned girth to trees. A strong correlation tells you the variables are associated, not why. In an experiment where a researcher *assigned* values of X at random, a correlation between X and Y would support a causal claim.
+The seed and survey data are **observational**: nobody assigned length to seeds, or height to students. A strong correlation tells you the variables are associated, not why. In an experiment where a researcher *assigned* values of X at random, a correlation between X and Y would support a causal claim.
 :::
 
 ::: callout-note
 ## Exercise 2
-Compute the correlation between `Height` and `Volume` in `trees`. Is it stronger or weaker than for `Girth`? Give a biological reason for the difference.
+Compute the correlation between `width_mm` and `mass_g` in `seeds`. Is it stronger or weaker than for `length_mm`? Give a biological reason for the difference. Then compute the correlation between `handspan_cm` and `height_cm` in the survey.
 :::
 
 ::: callout-note
 ## Exercise 3
-Describe an *experiment* (not an observational study) that could test whether a fertilizer causes an increase in tree girth. What would you randomize, and what would you measure?
+Describe an *experiment* (not an observational study) that could test whether a fertilizer causes an increase in seed size. What would you randomize, and what would you measure?
 :::
 
 ## Wrap-up

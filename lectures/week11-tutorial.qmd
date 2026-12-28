@@ -18,71 +18,77 @@ toc: true
 library(tidyverse)
 library(car) # <1>
 library(marginaleffects)
+seeds <- read_csv("../data/week04-seeds.csv") # <2>
+radish <- read_csv("../data/week11-radish-seedlings.csv")
 ```
 
 1. For `Anova()`, which gives Type II and III tests.
+2. Class data: download [seeds](../templates/week04-seeds.csv) and [radish seedlings](../templates/week11-radish-seedlings.csv) and adjust the paths. Posted files are placeholders until the class data are uploaded.
 
 ## Case study 1: two numeric predictors
 
+Seed mass depends on how long *and* how wide a seed is. Using pinto beans from the class seed data:
+
 ```{r}
-m_trees <- lm(Volume ~ Girth + Height, data = trees)
-summary(m_trees)
+pinto <- seeds |> filter(variety == "Pinto bean")
+m_seed <- lm(mass_g ~ length_mm + width_mm, data = pinto)
+summary(m_seed)
 ```
 
 ```{r}
-avg_slopes(m_trees) # <1>
+avg_slopes(m_seed) # <1>
 ```
 
 1. The slope of each predictor, holding the other fixed, with confidence intervals.
 
-Compare the `Height` slope here with the simple `Volume ~ Height` model:
+Compare the `width_mm` slope here with the simple `mass_g ~ width_mm` model:
 
 ```{r}
-coef(lm(Volume ~ Height, data = trees))
-cor(trees$Girth, trees$Height) # <1>
+coef(lm(mass_g ~ width_mm, data = pinto))
+cor(pinto$length_mm, pinto$width_mm) # <1>
 ```
 
-1. Girth and height are correlated, so each one partly stands in for the other when alone in the model.
+1. Length and width are correlated, so each one partly stands in for the other when alone in the model.
 
 ::: callout-note
 ## Exercise 1
-Use `plot_slopes(m_trees, variables = "Height", condition = "Girth")`. Is the slope constant across girth? Why should it be, in this model?
+Use `plot_slopes(m_seed, variables = "width_mm", condition = "length_mm")`. Is the slope constant across length? Why should it be, in this model?
 :::
 
 ## Case study 2: groups and a covariate, with and without an interaction
 
-Using `iris`: does sepal length differ among species after accounting for petal length?
+Using all four seed varieties: does the relationship between seed length and mass differ among varieties?
 
 ```{r}
-#| label: fig-iris
-#| fig-cap: "Sepal vs. petal length by species"
-ggplot(iris, aes(Petal.Length, Sepal.Length, color = Species)) +
+#| label: fig-seed-int
+#| fig-cap: "Seed mass vs. length by variety"
+ggplot(seeds, aes(length_mm, mass_g, color = variety)) +
   geom_point() +
   theme_minimal()
 ```
 
 ```{r}
-m_add <- lm(Sepal.Length ~ Species + Petal.Length, data = iris)
-m_int <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+m_add <- lm(mass_g ~ variety + length_mm, data = seeds)
+m_int <- lm(mass_g ~ length_mm * variety, data = seeds)
 anova(m_add, m_int) # <1>
 ```
 
-1. Does letting the slope differ by species improve the fit?
+1. Does letting the slope differ by variety improve the fit?
 
-The raw interaction coefficients are hard to read. Ask for the slope in each species instead:
+The raw interaction coefficients are hard to read. Ask for the slope in each variety instead:
 
 ```{r}
-avg_slopes(m_int, variables = "Petal.Length", by = "Species")
+avg_slopes(m_int, variables = "length_mm", by = "variety")
 ```
 
 ```{r}
-avg_slopes(m_int, variables = "Petal.Length", by = "Species", hypothesis = "pairwise")
+avg_slopes(m_int, variables = "length_mm", by = "variety", hypothesis = "pairwise")
 ```
 
 ```{r}
 #| label: fig-int
 #| fig-cap: "Model predictions with an interaction"
-plot_predictions(m_int, condition = c("Petal.Length", "Species")) +
+plot_predictions(m_int, condition = c("length_mm", "variety")) +
   theme_minimal()
 ```
 
@@ -148,6 +154,38 @@ est$estimate / sigma(m_tg)
 ::: callout-note
 ## Exercise 2
 At which dose does supplement matter, and how large is the effect in mm and in SD units? Why is the single "main effect of supplement" a poor summary?
+:::
+
+## Case study 4: our radish experiment
+
+**Design:** 8 teams each set up 4 petri dishes of 10 radish seeds, in one of 8 salt × light combinations. The **dish** is the experimental unit, not the seedling, so we first summarize each dish with the mean root length of its germinated seedlings.
+
+```{r}
+dish_means <- radish |>
+  group_by(dish, team, salt_pct, light) |>
+  summarise(radicle = mean(radicle_mm), n = n(), .groups = "drop") |>
+  mutate(salt = factor(salt_pct))
+count(dish_means, salt, light)
+```
+
+```{r}
+#| label: fig-radish
+#| fig-cap: "Mean root length per dish, by salt and light"
+ggplot(dish_means, aes(salt, radicle, color = light)) +
+  geom_point(position = position_dodge(width = 0.4)) +
+  labs(x = "Salt (%)", y = "Root length (mm)") +
+  theme_minimal()
+```
+
+```{r}
+m_rad <- lm(radicle ~ salt * light, data = dish_means)
+Anova(m_rad, type = 2)
+avg_comparisons(m_rad, variables = "light", by = "salt")
+```
+
+::: callout-note
+## Exercise 4
+Describe the effect of light at each salt level in mm, with a 95% confidence interval. Does the effect of salt depend on light? Why can't we use the seedling-level data in this simple model without worrying about pseudoreplication? (We'll fix this in Week 13.)
 :::
 
 ## Multi-factorial designs

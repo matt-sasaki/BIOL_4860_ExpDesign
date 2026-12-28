@@ -17,58 +17,70 @@ toc: true
 #| message: false
 library(tidyverse)
 library(marginaleffects)
+dishes <- read_csv("../data/week11-radish-dishes.csv") # <1>
 ```
+
+1. One row per petri dish from the class radish experiment (download [here](../templates/week11-radish-dishes.csv) and adjust the path). The posted file is a placeholder until the class data are uploaded.
 
 ## Case study 1: logistic regression
 
-**Hypothesis:** seedlings survive better in the sun than in the shade. **Design:** 60 seedlings per condition, simulated.
+**Hypothesis:** salt reduces the probability that a radish seed germinates, and light changes that effect. **Design:** each dish (the experimental unit) had 10 seeds; we counted how many germinated.
 
 ```{r}
-set.seed(12)
-seedlings <- tibble(light = rep(c("Shade", "Sun"), each = 60)) |>
-  mutate(light = factor(light, levels = c("Shade", "Sun")),
-         survived = rbinom(n(), 1, ifelse(light == "Sun", 0.7, 0.4)))
+dishes <- dishes |> mutate(n_failed = n_seeds - n_germinated)
+head(dishes)
 ```
 
 ```{r}
-m_log <- glm(survived ~ light, family = binomial, data = seedlings) # <1>
-summary(m_log)
-```
-
-1. `family = binomial` gives a logistic regression, with the logit link by default.
-
-The `lightSun` coefficient is a **log odds ratio**. Few people can interpret that. Ask in the units of the data:
-
-```{r}
-avg_predictions(m_log, by = "light") # <1>
-avg_comparisons(m_log, variables = "light") # <2>
-```
-
-1. Predicted probability of survival in each condition.
-2. The difference in survival probability.
-
-Ratios are available too:
-
-```{r}
-avg_comparisons(m_log, variables = "light", comparison = "ratio")
-```
-
-### A numeric predictor
-
-```{r}
-seedlings$height <- round(rnorm(nrow(seedlings), 10, 2), 1)
-m_log2 <- glm(survived ~ light + height, family = binomial, data = seedlings)
-```
-
-```{r}
-#| label: fig-logit
-#| fig-cap: "Predicted survival probability across height and light"
-plot_predictions(m_log2, condition = c("height", "light")) +
+#| label: fig-germ
+#| fig-cap: "Proportion germinated per dish"
+ggplot(dishes, aes(salt_pct, n_germinated / n_seeds, color = light)) +
+  geom_jitter(width = 0.03, height = 0.01) +
+  labs(x = "Salt (%)", y = "Proportion germinated") +
   theme_minimal()
 ```
 
 ```{r}
-avg_slopes(m_log2, variables = "height")
+m_log <- glm(cbind(n_germinated, n_failed) ~ salt_pct * light, # <1>
+             family = binomial, data = dishes)
+summary(m_log)
+```
+
+1. The response is the count of successes and failures per dish. `family = binomial` gives a logistic regression, with the logit link by default.
+
+The coefficients are **log odds ratios**. Few people can interpret that. Ask in the units of the data:
+
+```{r}
+avg_predictions(m_log, by = c("salt_pct", "light")) # <1>
+avg_comparisons(m_log, variables = "light", by = "salt_pct") # <2>
+```
+
+1. Predicted probability of germination in each condition.
+2. The difference in germination probability between light and dark, at each salt level.
+
+Ratios are available too, and a numeric predictor can be shown as a curve:
+
+```{r}
+avg_comparisons(m_log, variables = "light", by = "salt_pct", comparison = "ratio")
+```
+
+```{r}
+#| label: fig-logit
+#| fig-cap: "Predicted germination probability across salt, by light"
+plot_predictions(m_log, condition = c("salt_pct", "light")) +
+  theme_minimal()
+```
+
+```{r}
+avg_slopes(m_log, variables = "salt_pct") # <1>
+```
+
+1. The average change in germination probability per additional 1% salt.
+
+Check for overdispersion (dishes may vary more than a binomial allows):
+
+```{r}
+deviance(m_log) / df.residual(m_log)
 ```
 
 ::: callout-note

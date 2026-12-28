@@ -14,15 +14,15 @@ library(marginaleffects)
 
 ## Part 1: Two numeric predictors
 
-Using the built-in `trees` dataset:
+Using the **Pinto bean** seeds from the class seed data (`week04-seeds.csv`):
 
-1.  Fit `lm(Volume ~ Girth + Height)` and `lm(Volume ~ Girth)`, and compare them with `anova()`.
+1.  Fit `lm(mass_g ~ length_mm + width_mm)` and `lm(mass_g ~ length_mm)`, and compare them with `anova()`.
 
 ```{r}
 
 ```
 
-2.  Use `avg_slopes()` on the two-predictor model. Interpret the `Girth` slope in one sentence, including its 95% confidence interval and units. <!--# Include your answer below -->
+2.  Use `avg_slopes()` on the two-predictor model. Interpret the `length_mm` slope in one sentence, including its 95% confidence interval and units. <!--# Include your answer below -->
 
 ```{r}
 
@@ -30,7 +30,7 @@ Using the built-in `trees` dataset:
 
 ## Part 2: Interactions
 
-Using the built-in `iris` dataset, model `Petal.Width` as a function of `Petal.Length` and `Species`.
+Using all four seed varieties, model `mass_g` as a function of `length_mm` and `variety`.
 
 3.  Fit the model without and with an interaction, and compare them with `anova()`.
 
@@ -38,28 +38,28 @@ Using the built-in `iris` dataset, model `Petal.Width` as a function of `Petal.L
 
 ```
 
-4.  Use `avg_slopes()` with `by = "Species"` to report the slope of `Petal.Length` within each species, and make a plot of the predictions with `plot_predictions()`.
+4.  Use `avg_slopes()` with `by = "variety"` to report the slope of `length_mm` within each variety, and make a plot of the predictions with `plot_predictions()`.
 
 ```{r}
 
 ```
 
-5.  In 2–3 sentences: does the slope depend on species? Support your answer with numbers from your outputs. <!--# Include your answer below -->
+5.  In 2–3 sentences: does the slope depend on variety? Support your answer with numbers from your outputs. <!--# Include your answer below -->
 
 ## Part 3: Two factors
 
-Using `ToothGrowth` (convert `dose` to a factor first):
+Using the class radish data (`week11-radish-seedlings.csv`). First compute the mean root length per dish (the dish is the experimental unit) and convert `salt_pct` to a factor:
 
-6.  Fit `len ~ supp * dose`, and use `avg_comparisons()` with `by = "dose"` to estimate the supplement effect at each dose.
-
-```{r}
-
-```
-
-7.  Run `Anova()` with `type = 2` on the model. How does it compare to `anova()`, for this balanced design? <!--# Include your answer below -->
+6.  Fit `radicle ~ salt * light`, and use `avg_comparisons()` with `by = "salt"` to estimate the effect of light at each salt level.
 
 ```{r}
 
 ```
 
-8.  At which dose(s) does the supplement matter, and how large is the effect? Why can't the main effect of `supp` alone summarize this? <!--# Include your answer below -->
+7.  Run `Anova()` with `type = 2` on the model. How does it compare to `anova()`? Are the dish means perfectly balanced across treatments? (Check the counts.) <!--# Include your answer below -->
+
+```{r}
+
+```
+
+8.  At which salt level(s) does light matter, and how large is the effect? Why can't the main effect of `light` alone summarize this? <!--# Include your answer below -->

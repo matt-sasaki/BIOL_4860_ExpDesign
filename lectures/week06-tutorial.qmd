@@ -16,7 +16,10 @@ toc: true
 #| label: setup
 library(tidyverse)
 set.seed(6)
+batches <- read_csv("../data/week06-seed-batches.csv") # <1>
 ```
+
+1. Monday's seed-batch data (download [here](../templates/week06-seed-batches.csv); adjust the path). One row is one seed; `team` and `batch` identify which 5-seed batch it was weighed in. The posted file is a placeholder until the class data are uploaded.
 
 ## Common distributions
 
@@ -63,6 +66,34 @@ map_dfr(sizes, \(n) {
   theme_minimal()
 ```
 
+## Our seed batches
+
+Each row is one seed's mass. We weighed seeds five at a time, so we can compare the spread of **single seeds** with the spread of **batch means**.
+
+```{r}
+single <- batches |> summarise(sd_single = sd(mass_g))
+batch_means <- batches |>
+  group_by(team, batch) |>
+  summarise(mean_mass = mean(mass_g), .groups = "drop")
+c(single, sd_of_batch_means = sd(batch_means$mean_mass),
+  predicted_se = single$sd_single / sqrt(5)) # <1>
+```
+
+1. If batch means vary only by sampling, their SD should be close to the single-seed SD divided by $\sqrt{5}$.
+
+```{r}
+#| label: fig-batches
+#| fig-cap: "Single seeds (top) vs. means of 5 seeds (bottom), same scale"
+bind_rows(
+  batches |> transmute(kind = "Single seeds", mass_g),
+  batch_means |> transmute(kind = "Batch means (n = 5)", mass_g = mean_mass)
+) |>
+  ggplot(aes(mass_g)) +
+  geom_histogram(bins = 25, fill = "steelblue", color = "white") +
+  facet_wrap(~kind, ncol = 1) +
+  theme_minimal()
+```
+
 ## The sampling distribution of the mean
 
 ```{r}
@@ -84,7 +115,7 @@ c(sd_of_means = sd(means), predicted_se = 1 / sqrt(30))
 
 ::: callout-note
 ## Exercise 1
-Repeat the sampling-distribution simulation with samples of size 5 and size 100. How does the spread of the means change?
+Repeat the sampling-distribution simulation with samples of size 5 and size 100. How does the spread of the means change? Compare your answer to what happened in the seed-batch data.
 :::
 
 ::: callout-note

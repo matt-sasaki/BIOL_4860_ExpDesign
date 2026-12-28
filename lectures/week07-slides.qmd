@@ -34,12 +34,6 @@ format:
 - What is the experimental unit?
 - Was assignment randomized? Was there blocking?
 
-## Activity: the paper helicopter
-
-- Each group builds a paper helicopter, and drops it from a fixed height with two wing lengths
-- Time the fall (at least five drops per design)
-- Before analysis: what is the experimental unit? What would count as a replicate?
-
 ## Two groups: the t-test
 
 - Compares two means: `t.test(y ~ group)`
