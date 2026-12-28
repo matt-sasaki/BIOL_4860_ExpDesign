@@ -26,11 +26,11 @@ format:
 
 ## Distributions refresher
 
-| Response | Distribution | Typical parameter |
-|----|----|----|
-| Binary (0/1) | Bernoulli / binomial | probability |
-| Counts | Poisson | rate |
-| Continuous | Normal | mean |
+| Response     | Distribution         | Typical parameter |
+|--------------|----------------------|-------------------|
+| Binary (0/1) | Bernoulli / binomial | probability       |
+| Counts       | Poisson              | rate              |
+| Continuous   | Normal               | mean              |
 
 - Each distribution describes the *noise* around the average
 
@@ -47,11 +47,11 @@ $$g(\text{mean of } y) = \beta_0 + \beta_1 x_1 + \dots$$
 - The right-hand side is still the linear model you know
 - `g()` is the **link function**; the **family** describes the noise
 
-| Response | Family | Link |
-|----|----|----|
+| Response   | Family   | Link              |
+|------------|----------|-------------------|
 | Continuous | gaussian | identity (= `lm`) |
-| Binary | binomial | logit |
-| Counts | poisson | log |
+| Binary     | binomial | logit             |
+| Counts     | poisson  | log               |
 
 ## Logistic regression
 
@@ -84,9 +84,9 @@ $$g(\text{mean of } y) = \beta_0 + \beta_1 x_1 + \dots$$
 
 ## Chi-square is a linear model too
 
-| Classic test | Model |
-|----|----|
-| Goodness of fit | `glm(n ~ 1, poisson)` |
+| Classic test                    | Model                         |
+|---------------------------------|-------------------------------|
+| Goodness of fit                 | `glm(n ~ 1, poisson)`         |
 | Chi-square test of independence | `glm(n ~ row * col, poisson)` |
 
 - Cell counts are the response; the **interaction** is the test of association

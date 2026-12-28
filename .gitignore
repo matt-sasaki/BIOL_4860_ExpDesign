@@ -7,3 +7,5 @@
 *_cache/
 .DS_Store
 **/*.quarto_ipynb
+outside_material/*
+prep_notes/*

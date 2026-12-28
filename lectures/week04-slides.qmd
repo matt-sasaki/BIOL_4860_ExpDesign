@@ -27,11 +27,11 @@ format:
 
 ## Steps of EDA
 
-1. Check the **structure**: rows, columns, types, units
-2. Check for **problems**: missing values, impossible values, duplicates
-3. Look at **each variable** on its own
-4. Look at **relationships** between variables
-5. Write down what surprised you
+1.  Check the **structure**: rows, columns, types, units
+2.  Check for **problems**: missing values, impossible values, duplicates
+3.  Look at **each variable** on its own
+4.  Look at **relationships** between variables
+5.  Write down what surprised you
 
 ## Activity: same numbers, different pictures
 
@@ -50,9 +50,9 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) + # <1>
   geom_smooth(method = "lm", se = FALSE) # <3>
 ```
 
-1. Which data, and which variables map to which visual properties.
-2. Draw a point for each row.
-3. Add a fitted line for each group.
+1.  Which data, and which variables map to which visual properties.
+2.  Draw a point for each row.
+3.  Add a fitted line for each group.
 
 ## Choosing a plot: a question-based decision tree
 

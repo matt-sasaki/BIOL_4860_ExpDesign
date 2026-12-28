@@ -64,10 +64,10 @@ null <- PlantGrowth |>
 get_p_value(null, obs_stat = observed, direction = "greater") # <4>
 ```
 
-1. Which variables, and which relationship?
-2. The null hypothesis: no relationship.
-3. Shuffle the labels 1,000 times.
-4. How often is a shuffled F at least as large as the observed one?
+1.  Which variables, and which relationship?
+2.  The null hypothesis: no relationship.
+3.  Shuffle the labels 1,000 times.
+4.  How often is a shuffled F at least as large as the observed one?
 
 ## Respecting the design: the `permute` package
 

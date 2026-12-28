@@ -8,7 +8,7 @@
 
 Each lecture should be organized around a short conceptual intro, an activity / data collection exercise, and a lecture component
 
-## Central Packages 
+## Central Packages
 
 - Tidyverse
 

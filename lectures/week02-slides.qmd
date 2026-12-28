@@ -26,22 +26,22 @@ format:
 
 - A **hypothesis** is a tentative explanation for something you observed
 - A good hypothesis has three features:
-  1. A **mechanism**: *why* would this be true?
-  2. It is **testable**: you could collect data that bears on it
-  3. It is **falsifiable**: some result would show it is wrong
-- "Unicorns exist" is easy to state, and impossible to falsify
+  1.  A **mechanism**: *why* would this be true?
+  2.  It is **testable**: you could collect data that bears on it
+  3.  It is **falsifiable**: some result would show it is wrong
+- "Unicorns exist" is easy to state, and impossible to falsify; the converse (Unicorns do not exist) can easily be falsified
 
 ## Activity: hypotheses from spurious correlations
 
-1. Open [tylervigen.com/spurious-correlations](https://www.tylervigen.com/spurious-correlations) and pick one chart
-2. Write a hypothesis that links the two variables. It must include a **mechanism**, and be **testable** and **falsifiable**
-3. Swap with a neighbor: can they think of a result that would falsify it?
-4. What would an *experiment* look like, as opposed to this observational pattern?
+1.  Open [tylervigen.com/spurious-correlations](https://www.tylervigen.com/spurious-correlations) and pick one chart
+2.  Write a hypothesis that links the two variables. It must include a **mechanism**, and be **testable** and **falsifiable**
+3.  Swap with a neighbor: can they think of a result that would falsify it?
+4.  What would an *experiment* look like, as opposed to this observational pattern?
 
 ## Observational studies vs. experiments
 
-|  | Observational | Experiment |
-|----|----|----|
+|   | Observational | Experiment |
+|------------------------|------------------------|------------------------|
 | Who decides the treatment? | Nature (or the subject) | The researcher |
 | Can we claim causation? | Rarely | Yes, if designed well |
 | Main threat | Confounding | Poor control, low replication |

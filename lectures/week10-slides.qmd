@@ -39,31 +39,31 @@ $$y = \beta_0 + \beta_1 x_1 + \dots + \varepsilon$$
 
 ## One sample and paired t-tests
 
-| Classic test | Linear model |
-|----|----|
-| One-sample t-test | `lm(y ~ 1)` |
-| Paired t-test | `lm(y2 - y1 ~ 1)` |
+| Classic test      | Linear model      |
+|-------------------|-------------------|
+| One-sample t-test | `lm(y ~ 1)`       |
+| Paired t-test     | `lm(y2 - y1 ~ 1)` |
 
 - The intercept **is** the mean (or the mean difference)
 
 ## Two groups and many groups
 
-| Classic test | Linear model |
-|----|----|
-| Two-sample t-test | `lm(y ~ 1 + group)` |
-| One-way ANOVA | `lm(y ~ 1 + group)` + `anova()` |
+| Classic test      | Linear model                    |
+|-------------------|---------------------------------|
+| Two-sample t-test | `lm(y ~ 1 + group)`             |
+| One-way ANOVA     | `lm(y ~ 1 + group)` + `anova()` |
 
 - Categorical predictors become 0/1 **dummy variables**
 - Intercept = mean of the reference group; each slope = difference from it
 
 ## Continuous predictors, and ranks
 
-| Classic test | Linear model |
-|----|----|
-| Pearson correlation | `lm(y ~ 1 + x)` (standardized) |
-| Simple regression | `lm(y ~ 1 + x)` |
-| Spearman correlation | `lm(rank(y) ~ 1 + rank(x))` |
-| Kruskal-Wallis | `lm(rank(y) ~ group)` |
+| Classic test         | Linear model                   |
+|----------------------|--------------------------------|
+| Pearson correlation  | `lm(y ~ 1 + x)` (standardized) |
+| Simple regression    | `lm(y ~ 1 + x)`                |
+| Spearman correlation | `lm(rank(y) ~ 1 + rank(x))`    |
+| Kruskal-Wallis       | `lm(rank(y) ~ group)`          |
 
 ## Principles of a linear model
 
@@ -85,12 +85,12 @@ $$y = \beta_0 + \beta_1 x_1 + \dots + \varepsilon$$
 - Better: ask for quantities in the **units of the data**
 - `marginaleffects` turns a fitted model into **predictions**, **comparisons**, and **slopes**
 
-| Question | Function |
-|----|----|
+| Question                     | Function            |
+|------------------------------|---------------------|
 | What does the model predict? | `avg_predictions()` |
-| How do groups differ? | `avg_comparisons()` |
-| What's the slope? | `avg_slopes()` |
-| Custom questions | `hypotheses()` |
+| How do groups differ?        | `avg_comparisons()` |
+| What's the slope?            | `avg_slopes()`      |
+| Custom questions             | `hypotheses()`      |
 
 ## Introducing effect sizes
 
