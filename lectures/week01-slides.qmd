@@ -17,32 +17,35 @@ format:
 
 - Experiments are one of the main ways we expand our understanding of biology
 - This course has **two trajectories**, running side by side all semester:
-  1.  **The philosophy and implementation of experiments** — how we know things, and how to design studies that can answer a question
+  1.  **The philosophy and critical reasoning behind experiments** — how we know things, and how to design studies that can answer a question
   2.  **The technical skills to analyze the data** — R, Quarto, and the statistical models behind most of biology
 - There is **no Monday lecture this week**; we start together on Wednesday
 
 ## Three principles for this course
 
-1.  **Qualitative basis for quantitative processes** — we reason about the biology before we reach for a formula
-2.  **Do less, and do it well** — a strong foundation now; advanced topics belong in later courses
-3.  **Apply it to real data** — every week ends in data you could have collected
+1.  **Qualitative basis for quantitative processes** — we focus on the reasoning and interpretation more so than on the underlying math
+2.  **Do less** — a strong foundation now; advanced topics belong in later courses
+3.  **Apply it to real data** — we'll aim to use data you collected (or could have collected)
 
 ## How each week works
 
-- **Monday lecture:** a short conceptual intro, an activity or data-collection exercise, then the lecture component
-- **Wednesday tutorial:** hands-on R, building directly on Monday
-- **Assignment:** a problem set that finishes the tutorial's work
-- **Data Safari** (four times): replicate a published figure from real data
+- **Monday lecture:** a short conceptual intro, an activity or data-collection exercise, then the main lecture component
+- **Wednesday tutorial:** hands-on work in R, building directly on the concepts from Monday
+- **Problem set:** focuses on the conceptual components from the week
+- **Data Safari** (four times): replicating a published figure from real data
+
+At the end of each week, you'll turn in the completed tutorial, problem set, and data safari (when due).
 
 ## Where we're headed
 
-| Weeks | Focus |
-|----|----|
-| 1–3 | Principles of experimental design and the basics of R |
-| 4–6 | Exploring data: visualization, summaries, distributions |
-| 7 | Comparing groups |
-| 9–14 | Everything is a model: correlation, linear models, GLMs, mixed models, simulation |
-| 15 | Final project presentations |
+| Weeks | Focus                                                    |
+|-------|----------------------------------------------------------|
+| 1–3   | Principles of experimental design and the basics of R    |
+| 4–6   | Exploring data: visualization, summaries, distributions  |
+| 7-9   | Comparing groups & correlation                           |
+| 10    | Everything is a model: linear models, GLMs, mixed models |
+| 14    | Permutation and simulation                               |
+| 15    | Final project presentations                              |
 
 ## An AI statement
 
@@ -50,6 +53,10 @@ format:
 - Using AI when learning to code often blocks the skill you are trying to build
 - Any use must be documented, and you must be able to explain your own work
 - The full policy is in the [syllabus](../syllabus.qmd#academic-integrity-policy)
+
+## What is an experiment?
+
+- The purpose of experiments is to **estimate the magnitude of causal effects**
 
 ## Experimental design: a first overview
 
@@ -66,5 +73,8 @@ format:
 
 ## This week
 
-- **Wednesday (tutorial):** tour of RStudio, basics of R, and how we organize course and project folders
+- **Wednesday (tutorial):**
+  - How we organize course and project folders
+  - Tour of Unity OnDemand and RStudio
+  - The basics of R
 - **Assignment:** a short reflection and a tiny R warm-up
