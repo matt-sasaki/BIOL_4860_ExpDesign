@@ -228,28 +228,28 @@
     "href": "lectures/week01-slides.html#welcome",
     "title": "Course Introduction",
     "section": "Welcome",
-    "text": "Welcome\n\nExperiments are one of the main ways we expand our understanding of biology\nThis course has two trajectories, running side by side all semester:\n\nThe philosophy and implementation of experiments — how we know things, and how to design studies that can answer a question\nThe technical skills to analyze the data — R, Quarto, and the statistical models behind most of biology\n\nThere is no Monday lecture this week; we start together on Wednesday"
+    "text": "Welcome\n\nExperiments are one of the main ways we expand our understanding of biology\nThis course has two trajectories, running side by side all semester:\n\nThe philosophy and critical reasoning behind experiments — how we know things, and how to design studies that can answer a question\nThe technical skills to analyze the data — R, Quarto, and the statistical models behind most of biology\n\nThere is no Monday lecture this week; we start together on Wednesday"
   },
   {
     "objectID": "lectures/week01-slides.html#three-principles-for-this-course",
     "href": "lectures/week01-slides.html#three-principles-for-this-course",
     "title": "Course Introduction",
     "section": "Three principles for this course",
-    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we reason about the biology before we reach for a formula\nDo less, and do it well — a strong foundation now; advanced topics belong in later courses\nApply it to real data — every week ends in data you could have collected"
+    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we focus on the reasoning and interpretation more so than on the underlying math\nDo less — a strong foundation now; advanced topics belong in later courses\nApply it to real data — we’ll aim to use data you collected (or could have collected)"
   },
   {
     "objectID": "lectures/week01-slides.html#how-each-week-works",
     "href": "lectures/week01-slides.html#how-each-week-works",
     "title": "Course Introduction",
     "section": "How each week works",
-    "text": "How each week works\n\nMonday lecture: a short conceptual intro, an activity or data-collection exercise, then the lecture component\nWednesday tutorial: hands-on R, building directly on Monday\nAssignment: a problem set that finishes the tutorial’s work\nData Safari (four times): replicate a published figure from real data"
+    "text": "How each week works\n\nMonday lecture: a short conceptual intro, an activity or data-collection exercise, then the main lecture component\nWednesday tutorial: hands-on work in R, building directly on the concepts from Monday\nProblem set: focuses on the conceptual components from the week\nData Safari (four times): replicating a published figure from real data\n\nAt the end of each week, you’ll turn in the completed tutorial, problem set, and data safari (when due)."
   },
   {
     "objectID": "lectures/week01-slides.html#where-were-headed",
     "href": "lectures/week01-slides.html#where-were-headed",
     "title": "Course Introduction",
     "section": "Where we’re headed",
-    "text": "Where we’re headed\n\n\n\n\n\n\n\nWeeks\nFocus\n\n\n\n\n1–3\nPrinciples of experimental design and the basics of R\n\n\n4–6\nExploring data: visualization, summaries, distributions\n\n\n7\nComparing groups\n\n\n9–14\nEverything is a model: correlation, linear models, GLMs, mixed models, simulation\n\n\n15\nFinal project presentations"
+    "text": "Where we’re headed\n\n\n\nWeeks\nFocus\n\n\n\n\n1–3\nPrinciples of experimental design and the basics of R\n\n\n4–6\nExploring data: visualization, summaries, distributions\n\n\n7-9\nComparing groups & correlation\n\n\n10\nEverything is a model: linear models, GLMs, mixed models\n\n\n14\nPermutation and simulation\n\n\n15\nFinal project presentations"
   },
   {
     "objectID": "lectures/week01-slides.html#an-ai-statement",
@@ -277,7 +277,7 @@
     "href": "lectures/week01-slides.html#this-week",
     "title": "Course Introduction",
     "section": "This week",
-    "text": "This week\n\nWednesday (tutorial): tour of RStudio, basics of R, and how we organize course and project folders\nAssignment: a short reflection and a tiny R warm-up"
+    "text": "This week\n\nWednesday (tutorial):\n\nHow we organize course and project folders\nTour of Unity OnDemand and RStudio\nThe basics of R\n\nAssignment: a short reflection and a tiny R warm-up"
   },
   {
     "objectID": "schedule.html",
@@ -292,5 +292,12 @@
     "title": "Weekly Schedule",
     "section": "Graduate project milestones (BIOL 5860 only)",
     "text": "Graduate project milestones (BIOL 5860 only)\nFour checkpoint deliverables spread across the semester, each documenting one stage of your independent project. See the Assignments overview for the full description. As with weekly assignments, click the name to download the blank .qmd template.\n\n\n\n\n\n\n\n\nDue by end of\nMilestone\nTemplate\n\n\n\n\nWeek 7\nExperimental design and planned hypothesis testing\nPart 1\n\n\nWeek 10\nData carpentry and exploration\nPart 2\n\n\nWeek 13\nStatistical modeling\nPart 3\n\n\nWeek 14\nVisualization\nPart 4\n\n\nWeek 15\nFinal presentation covering the entire process\n—"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#what-is-an-experiment",
+    "href": "lectures/week01-slides.html#what-is-an-experiment",
+    "title": "Course Introduction",
+    "section": "What is an experiment?",
+    "text": "What is an experiment?\n\nThe purpose of experiments is to estimate the magnitude of causal effects"
   }
 ]
