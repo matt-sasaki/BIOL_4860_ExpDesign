@@ -237,7 +237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </dl>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "R version 4.3.3 (2024-02-29)"</code></pre>
+<pre><code>[1] "R version 4.1.3 (2022-03-10)"</code></pre>
 </div>
 </div>
 </section>
@@ -949,15 +949,15 @@ Figure&nbsp;1: A first look at some simulated wing lengths
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse) <span class="co"># &lt;2&gt;</span></span>
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`R.version.string`</span> stores a piece of text describing your R version.</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Loads the <span class="in">`tidyverse`</span> collection of packages we'll use all semester.</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span><span class="in">`R.version.string`</span> stores a piece of text describing your R version.</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Loads the <span class="in">`tidyverse`</span> collection of packages we'll use all semester.</span>
 <span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## A tour of RStudio</span></span>
 <span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>RStudio has four panes. Open one with **File → New File → Quarto Document** and find each:</span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Pane <span class="pp">|</span> What it does <span class="pp">|</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|----|----|</span></span>
 <span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Source (top left) <span class="pp">|</span> Where you write <span class="in">`.qmd`</span> and <span class="in">`.R`</span> files <span class="pp">|</span></span>
 <span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Console (bottom left) <span class="pp">|</span> Where R actually runs code <span class="pp">|</span></span>
 <span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Environment (top right) <span class="pp">|</span> Objects R is currently holding <span class="pp">|</span></span>
@@ -967,7 +967,7 @@ Figure&nbsp;1: A first look at some simulated wing lengths
 <span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>Every analysis should live in its own **project folder**. For this course, we'll use **one project for the whole semester**, with a folder for each week and one shared folder for data:</span>
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a><span class="in">```         </span></span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a><span class="in">biol4860/</span></span>
 <span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a><span class="in">├── biol4860.Rproj</span></span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a><span class="in">├── data/</span></span>
@@ -979,10 +979,10 @@ Figure&nbsp;1: A first look at some simulated wing lengths
 <span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a><span class="in">└── ...</span></span>
 <span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Make a folder called <span class="in">`biol4860`</span> somewhere you will remember (not inside OneDrive or another synced folder; avoid spaces in the name).</span>
-<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>In RStudio: **File → New Project → Existing Directory**, and choose that folder. This creates <span class="in">`biol4860.Rproj`</span>.</span>
-<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Inside it, make a <span class="in">`data/`</span> folder and a <span class="in">`week01/`</span> folder. Save this week's files in <span class="in">`week01/`</span>.</span>
-<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Always open the project (`biol4860.Rproj`) before you start working**, not an individual file.</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Make a folder called <span class="in">`biol4860`</span> somewhere you will remember (not inside OneDrive or another synced folder; avoid spaces in the name).</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>In RStudio: **File → New Project → Existing Directory**, and choose that folder. This creates <span class="in">`biol4860.Rproj`</span>.</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Inside it, make a <span class="in">`data/`</span> folder and a <span class="in">`week01/`</span> folder. Save this week's files in <span class="in">`week01/`</span>.</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Always open the project (`biol4860.Rproj`) before you start working**, not an individual file.</span>
 <span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## Finding your files with `here()`</span></span>
 <span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a></span>
@@ -995,15 +995,15 @@ Figure&nbsp;1: A first look at some simulated wing lengths
 <span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"week04-seeds.csv"</span>)) <span class="co"># &lt;2&gt;</span></span>
 <span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Builds the full path to <span class="in">`data/week04-seeds.csv`</span>, starting from the project folder. It works no matter which week's folder your file is in.</span>
-<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Use it anywhere a file path goes. We'll use <span class="in">`here()`</span> for every dataset this semester.</span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Builds the full path to <span class="in">`data/week04-seeds.csv`</span>, starting from the project folder. It works no matter which week's folder your file is in.</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Use it anywhere a file path goes. We'll use <span class="in">`here()`</span> for every dataset this semester.</span>
 <span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a>If <span class="in">`here()`</span> can't find your files, the most common cause is that you opened the <span class="in">`.qmd`</span> file on its own instead of opening the project.</span>
 <span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## File types you'll see in this course</span></span>
 <span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Extension <span class="pp">|</span> What it is <span class="pp">|</span></span>
-<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|----|----|</span></span>
 <span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`.R`</span> <span class="pp">|</span> Plain R script <span class="pp">|</span></span>
 <span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`.qmd`</span> <span class="pp">|</span> Quarto document (code + prose, like this file) <span class="pp">|</span></span>
 <span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`.Rproj`</span> <span class="pp">|</span> RStudio project file — marks the project folder (<span class="in">`here()`</span> looks for it) <span class="pp">|</span></span>
@@ -1020,16 +1020,16 @@ Figure&nbsp;1: A first look at some simulated wing lengths
 <span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(wing_length)</span>
 <span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`&lt;-`</span> stores the values in an object named <span class="in">`wing_length`</span>.</span>
-<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Functions take an object and return a result.</span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span><span class="in">`&lt;-`</span> stores the values in an object named <span class="in">`wing_length`</span>.</span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Functions take an object and return a result.</span>
 <span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a>wing_length[<span class="dv">1</span>] <span class="co"># &lt;1&gt;</span></span>
 <span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a>wing_length[wing_length <span class="sc">&gt;</span> <span class="dv">24</span>] <span class="co"># &lt;2&gt;</span></span>
 <span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Square brackets pick out elements by position.</span>
-<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>A logical test inside brackets keeps only the values where it is <span class="in">`TRUE`</span>.</span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Square brackets pick out elements by position.</span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>A logical test inside brackets keeps only the values where it is <span class="in">`TRUE`</span>.</span>
 <span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## Your first plot</span></span>
 <span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a></span>
@@ -1046,19 +1046,21 @@ Figure&nbsp;1: A first look at some simulated wing lengths
 <span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
 <span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
 <span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercise 1</span></span>
-<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a>Create a vector <span class="in">`body_mass`</span> with 5 values of your choosing (grams). Compute its mean, standard deviation, and range using built-in functions (don't hardcode the answers).</span>
-<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercise 2</span></span>
-<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a>In a sentence or two: why might a biologist care about *designing* an experiment carefully, rather than just collecting data and running a statistical test afterward? There's no single right answer — this is meant to get you thinking ahead of Week 2.</span>
-<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a><span class="fu">## Wrap-up</span></span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>Create a vector <span class="in">`body_mass`</span> with 5 values of your choosing (grams). Compute its mean, standard deviation, and range using built-in functions (don't hardcode the answers).</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercise 2</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>In a sentence or two: why might a biologist care about *designing* an experiment carefully, rather than just collecting data and running a statistical test afterward? There's no single right answer — this is meant to get you thinking ahead of Week 2.</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a>Keep this file — the exercises here feed directly into this week's <span class="co">[</span><span class="ot">assignment</span><span class="co">](../assignments/week01-assignment.qmd)</span>. Next week we start on the principles of experimental design, and the basics of R syntax.</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a><span class="fu">## Wrap-up</span></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a>Keep this file — the exercises here feed directly into this week's <span class="co">[</span><span class="ot">assignment</span><span class="co">](../assignments/week01-assignment.qmd)</span>. Next week we start on the principles of experimental design, and the basics of R syntax.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

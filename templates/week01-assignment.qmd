@@ -4,7 +4,7 @@ subtitle: "Setup and first steps in R"
 format: typst
 ---
 
-Complete this after Wednesday's tutorial. As with all assignments, this is graded on completion, not correctness — the point is to show you engaged with the material. Once completed, render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 2's lecture (Monday). Late assignments follow the policy in the [syllabus](../syllabus.qmd#assignments): up to three weeks late, docked 2% per day.
+Complete this after Wednesday's tutorial. As with all assignments, this is graded on completion, not correctness — the point is to show you engaged with the material. Once completed, render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 2's lecture (Monday). Late assignments follow the policy in the syllabus: up to three weeks late, docked 2% per day.
 
 ## Part 1: Reflection
 
@@ -14,25 +14,23 @@ Complete this after Wednesday's tutorial. As with all assignments, this is grade
 
 ## Part 2: R warm-up
 
-1.  Create a vector of 8 numeric values representing a measurement of your choosing (e.g., body lengths, leaf counts, reaction times; incorporate the trait type into the object name).
+1.  Create a vector of 8 numeric values representing imaginary measurements of your choosing (e.g., body lengths, leaf counts, reaction times). Incorporate the trait type into the object name.
 
 ```{r}
 
 ```
 
-2.  Compute its mean, standard deviation, minimum, and maximum using built-in R functions — don't hardcode the answers.
+2.  Double check the length of your vector.
 
 ```{r}
 
 ```
 
-3.  Make a histogram of your vector using `ggplot2`.
+3.  Compute your vector's mean, standard deviation, minimum, and maximum using built-in R functions — don't hardcode the answers.
 
 ```{r}
 
 ```
-
-4.  In one sentence, describe the shape of the distribution you see (symmetric? skewed? any obvious outliers?). <!--# Include your answer below -->
 
 ## Part 3: Project folder
 

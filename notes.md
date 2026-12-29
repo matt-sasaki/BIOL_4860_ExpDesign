@@ -27,6 +27,7 @@ For now, students will set up their project folder manually, and then download r
 - First couple Data Safari's I provide the data and figure; last one they find data/figure to recreate
 - Moving towards 'causation'
 - Lectures and tutorials should try to use isotib to visualize data structures <https://kjhealy.github.io/isotib/index.html>
+- Should we re-organize things - bring prep notes, slides, tutorial, assignment(s) to be assigned that week into one directory (course_material), with weekly directories within that (e.g. week_1, week_2)?
 
 ## Things we are not covering
 

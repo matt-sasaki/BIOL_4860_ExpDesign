@@ -123,7 +123,7 @@
     "href": "lectures/week01-tutorial.html#installation-check",
     "title": "Week 1 Tutorial: Getting R Running",
     "section": "Installation check",
-    "text": "Installation check\nRun this chunk. If it errors, come to office hours or post on Canvas for install help — don’t struggle with this alone before Week 2.\n\n1r_version &lt;- R.version.string\nr_version\n2library(tidyverse)\n\n\n1\n\nR.version.string stores a piece of text describing your R version.\n\n2\n\nLoads the tidyverse collection of packages we’ll use all semester.\n\n\n\n\n[1] \"R version 4.3.3 (2024-02-29)\""
+    "text": "Installation check\nRun this chunk. If it errors, come to office hours or post on Canvas for install help — don’t struggle with this alone before Week 2.\n\n1r_version &lt;- R.version.string\nr_version\n2library(tidyverse)\n\n\n1\n\nR.version.string stores a piece of text describing your R version.\n\n2\n\nLoads the tidyverse collection of packages we’ll use all semester.\n\n\n\n\n[1] \"R version 4.1.3 (2022-03-10)\""
   },
   {
     "objectID": "lectures/week01-tutorial.html#a-tour-of-rstudio",
@@ -228,14 +228,14 @@
     "href": "lectures/week01-slides.html#welcome",
     "title": "Course Introduction",
     "section": "Welcome",
-    "text": "Welcome\n\nExperiments are one of the main ways we expand our understanding of biology\nThis course has two trajectories, running side by side all semester:\n\nThe philosophy and critical reasoning behind experiments — how we know things, and how to design studies that can answer a question\nThe technical skills to analyze the data — R, Quarto, and the statistical models behind most of biology\n\nThere is no Monday lecture this week; we start together on Wednesday"
+    "text": "Welcome\n\nThis course has two trajectories, running side by side all semester:\n\nThe philosophy and critical reasoning behind experiments — how we know things, and how to design studies that can answer a question\nThe technical skills to analyze data — R, Quarto, and the methods behind analyzing and visualizing experimental data"
   },
   {
     "objectID": "lectures/week01-slides.html#three-principles-for-this-course",
     "href": "lectures/week01-slides.html#three-principles-for-this-course",
     "title": "Course Introduction",
     "section": "Three principles for this course",
-    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we focus on the reasoning and interpretation more so than on the underlying math\nDo less — a strong foundation now; advanced topics belong in later courses\nApply it to real data — we’ll aim to use data you collected (or could have collected)"
+    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we’ll focus on the reasoning and interpretation more so than on the underlying math\nDo less — we’ll talk about only ~5 analyses throughout this course\nApply it to real data — we’ll aim to use data you collected (or could have collected)"
   },
   {
     "objectID": "lectures/week01-slides.html#how-each-week-works",
@@ -299,5 +299,89 @@
     "title": "Weekly Schedule",
     "section": "Graduate project milestones (BIOL 5860 only)",
     "text": "Graduate project milestones (BIOL 5860 only)\nFour checkpoint deliverables spread across the semester, each documenting one stage of your independent project. See the Assignments overview for the full description. As with weekly assignments, click the name to download the blank .qmd template.\n\n\n\n\n\n\n\n\nDue by end of\nMilestone\nTemplate\n\n\n\n\nWeek 7\nExperimental design and planned hypothesis testing\nPart 1\n\n\nWeek 10\nData carpentry and exploration\nPart 2\n\n\nWeek 13\nStatistical modeling\nPart 3\n\n\nWeek 14\nVisualization\nPart 4\n\n\nWeek 15\nFinal presentation covering the entire process\n—"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---how-each-week-works",
+    "href": "lectures/week01-slides.html#course-logistics---how-each-week-works",
+    "title": "Course Introduction",
+    "section": "Course Logistics - How each week works",
+    "text": "Course Logistics - How each week works\n\nMonday lecture: a short conceptual intro, an activity or data-collection exercise, then the main lecture component\nWednesday tutorial: hands-on work in R, building directly on the concepts from Monday\nProblem set: focuses on the conceptual components from the week\nData Safari (four times): replicating a published figure from real data\n\nAt the end of each week, you’ll turn in the completed tutorial, problem set, and data safari (when due).\nOffice hours: Tuesdays (1-2pm) and Wednesdays (4-5pm) in Olsen 205"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---where-were-headed",
+    "href": "lectures/week01-slides.html#course-logistics---where-were-headed",
+    "title": "Course Introduction",
+    "section": "Course Logistics - Where we’re headed",
+    "text": "Course Logistics - Where we’re headed\n\n\n\nWeeks\nFocus\n\n\n\n\n1–3\nPrinciples of experimental design and the basics of R\n\n\n4–6\nExploring data: visualization, summaries, distributions\n\n\n7-9\nComparing groups & correlation\n\n\n10\nEverything is a model: linear models, GLMs, mixed models\n\n\n14\nPermutation and simulation\n\n\n15\nFinal project presentations"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---grades",
+    "href": "lectures/week01-slides.html#course-logistics---grades",
+    "title": "Course Introduction",
+    "section": "Course Logistics - Grades",
+    "text": "Course Logistics - Grades\n\nUndergraduate scaleGraduate scale\n\n\n\n\n\n\n\n\nComponent\nPercentage\n\n\n\n\nAssignments\n50%\n\n\nQuizzes\n40%\n\n\nAttendance & Participation\n10%\n\n\n\n\n\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n77–79\n\n\nC\n73–76\n\n\nC-\n70–72\n\n\nD\n60–69\n\n\nF\n&lt; 60\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nPercentage\n\n\n\n\nAssignments\n50%\n\n\nAssignments\n25%\n\n\nQuizzes\n20%\n\n\nAttendance & Participation\n5%\n\n\n\n\n\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n76–79\n\n\nF\n&lt; 75"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#attendance",
+    "href": "lectures/week01-slides.html#attendance",
+    "title": "Course Introduction",
+    "section": "Attendance",
+    "text": "Attendance\nImportant you come to class - attendance / participation counts for up to 10% of your course grade\nAttendance: in-class check-ins/reflection assignments or data collection exercises.\nParticipation: including (but not limited to) in-class discussions, out-of-class surveys, data collection exercises, and office hour visits"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#graduate-scale",
+    "href": "lectures/week01-slides.html#graduate-scale",
+    "title": "Course Introduction",
+    "section": "Graduate scale",
+    "text": "Graduate scale\nProject 50%, Assignments 25%, Quizzes 20%, Attendance & Participation 5%.\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n76–79\n\n\nF\n&lt; 75\n\n\n\n:::"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---biol.5860-project",
+    "href": "lectures/week01-slides.html#course-logistics---biol.5860-project",
+    "title": "Course Introduction",
+    "section": "Course Logistics - BIOL.5860 Project",
+    "text": "Course Logistics - BIOL.5860 Project\nRequired for students enrolled in the graduate section\nOne assignment for each of the main analytic steps covered in the course:\n\nExperimental design and planned hypothesis testing\nData carpentry and exploration\nStatistical modeling\nVisualization\n\nPresented during the last week of the course"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---attendance",
+    "href": "lectures/week01-slides.html#course-logistics---attendance",
+    "title": "Course Introduction",
+    "section": "Course Logistics - Attendance",
+    "text": "Course Logistics - Attendance\nImportant you come to class - attendance / participation counts for up to 10% of your course grade\nAttendance: in-class check-ins/reflection assignments or data collection exercises.\nParticipation: including (but not limited to) in-class discussions, out-of-class surveys, data collection exercises, and office hour visits"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---course-material",
+    "href": "lectures/week01-slides.html#course-logistics---course-material",
+    "title": "Course Introduction",
+    "section": "Course Logistics - Course Material",
+    "text": "Course Logistics - Course Material\nCourse Website: All lecture slides, links to assignments and tutorials\nAssignments submitted via Canvas\n- .qmd file\n- fully rendered PDF"
+  },
+  {
+    "objectID": "assignments/week01-assignment.html",
+    "href": "assignments/week01-assignment.html",
+    "title": "Week 1 Assignment",
+    "section": "",
+    "text": "Complete this after Wednesday’s tutorial. As with all assignments, this is graded on completion, not correctness — the point is to show you engaged with the material. Once completed, render this file to PDF and submit both the .qmd and the rendered .pdf via Canvas before Week 2’s lecture (Monday). Late assignments follow the policy in the syllabus: up to three weeks late, docked 2% per day."
+  },
+  {
+    "objectID": "assignments/week01-assignment.html#part-1-reflection",
+    "href": "assignments/week01-assignment.html#part-1-reflection",
+    "title": "Week 1 Assignment",
+    "section": "Part 1: Reflection",
+    "text": "Part 1: Reflection\n\nIn 3–4 sentences, answer: why might a biologist care about designing an experiment carefully, rather than just collecting data and running a statistical test afterward? Give a concrete example if you can, from your own subfield or otherwise. \nIn 2–3 sentences: what is one reason published results sometimes fail to replicate, and one thing a researcher can do about it?"
+  },
+  {
+    "objectID": "assignments/week01-assignment.html#part-2-r-warm-up",
+    "href": "assignments/week01-assignment.html#part-2-r-warm-up",
+    "title": "Week 1 Assignment",
+    "section": "Part 2: R warm-up",
+    "text": "Part 2: R warm-up\n\nCreate a vector of 8 numeric values representing imaginary measurements of your choosing (e.g., body lengths, leaf counts, reaction times). Incorporate the trait type into the object name.\n\n\nDouble check the length of your vector.\n\n\nCompute your vector’s mean, standard deviation, minimum, and maximum using built-in R functions — don’t hardcode the answers."
+  },
+  {
+    "objectID": "assignments/week01-assignment.html#part-3-project-folder",
+    "href": "assignments/week01-assignment.html#part-3-project-folder",
+    "title": "Week 1 Assignment",
+    "section": "Part 3: Project folder",
+    "text": "Part 3: Project folder\n\nIn one or two sentences, describe where your biol4860 project folder lives on your computer, and how you will organize each week’s files."
   }
 ]

@@ -30,15 +30,15 @@ r_version
 library(tidyverse) # <2>
 ```
 
-1. `R.version.string` stores a piece of text describing your R version.
-2. Loads the `tidyverse` collection of packages we'll use all semester.
+1.  `R.version.string` stores a piece of text describing your R version.
+2.  Loads the `tidyverse` collection of packages we'll use all semester.
 
 ## A tour of RStudio
 
 RStudio has four panes. Open one with **File → New File → Quarto Document** and find each:
 
 | Pane | What it does |
-|---|---|
+|----|----|
 | Source (top left) | Where you write `.qmd` and `.R` files |
 | Console (bottom left) | Where R actually runs code |
 | Environment (top right) | Objects R is currently holding |
@@ -48,7 +48,7 @@ RStudio has four panes. Open one with **File → New File → Quarto Document** 
 
 Every analysis should live in its own **project folder**. For this course, we'll use **one project for the whole semester**, with a folder for each week and one shared folder for data:
 
-```
+```         
 biol4860/
 ├── biol4860.Rproj
 ├── data/
@@ -60,10 +60,10 @@ biol4860/
 └── ...
 ```
 
-1. Make a folder called `biol4860` somewhere you will remember (not inside OneDrive or another synced folder; avoid spaces in the name).
-2. In RStudio: **File → New Project → Existing Directory**, and choose that folder. This creates `biol4860.Rproj`.
-3. Inside it, make a `data/` folder and a `week01/` folder. Save this week's files in `week01/`.
-4. **Always open the project (`biol4860.Rproj`) before you start working**, not an individual file.
+1.  Make a folder called `biol4860` somewhere you will remember (not inside OneDrive or another synced folder; avoid spaces in the name).
+2.  In RStudio: **File → New Project → Existing Directory**, and choose that folder. This creates `biol4860.Rproj`.
+3.  Inside it, make a `data/` folder and a `week01/` folder. Save this week's files in `week01/`.
+4.  **Always open the project (`biol4860.Rproj`) before you start working**, not an individual file.
 
 ## Finding your files with `here()`
 
@@ -76,15 +76,15 @@ here("data", "week04-seeds.csv") # <1>
 read_csv(here("data", "week04-seeds.csv")) # <2>
 ```
 
-1. Builds the full path to `data/week04-seeds.csv`, starting from the project folder. It works no matter which week's folder your file is in.
-2. Use it anywhere a file path goes. We'll use `here()` for every dataset this semester.
+1.  Builds the full path to `data/week04-seeds.csv`, starting from the project folder. It works no matter which week's folder your file is in.
+2.  Use it anywhere a file path goes. We'll use `here()` for every dataset this semester.
 
 If `here()` can't find your files, the most common cause is that you opened the `.qmd` file on its own instead of opening the project.
 
 ## File types you'll see in this course
 
 | Extension | What it is |
-|---|---|
+|----|----|
 | `.R` | Plain R script |
 | `.qmd` | Quarto document (code + prose, like this file) |
 | `.Rproj` | RStudio project file — marks the project folder (`here()` looks for it) |
@@ -101,16 +101,16 @@ sd(wing_length)
 length(wing_length)
 ```
 
-1. `<-` stores the values in an object named `wing_length`.
-2. Functions take an object and return a result.
+1.  `<-` stores the values in an object named `wing_length`.
+2.  Functions take an object and return a result.
 
 ```{r}
 wing_length[1] # <1>
 wing_length[wing_length > 24] # <2>
 ```
 
-1. Square brackets pick out elements by position.
-2. A logical test inside brackets keeps only the values where it is `TRUE`.
+1.  Square brackets pick out elements by position.
+2.  A logical test inside brackets keeps only the values where it is `TRUE`.
 
 ## Your first plot
 
@@ -127,13 +127,15 @@ tibble(wing_length) |>
 
 ## Exercises
 
-::: {.callout-note}
+::: callout-note
 ## Exercise 1
+
 Create a vector `body_mass` with 5 values of your choosing (grams). Compute its mean, standard deviation, and range using built-in functions (don't hardcode the answers).
 :::
 
-::: {.callout-note}
+::: callout-note
 ## Exercise 2
+
 In a sentence or two: why might a biologist care about *designing* an experiment carefully, rather than just collecting data and running a statistical test afterward? There's no single right answer — this is meant to get you thinking ahead of Week 2.
 :::
 

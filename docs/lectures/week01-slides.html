@@ -145,25 +145,23 @@
 <section id="welcome" class="slide level2">
 <h2>Welcome</h2>
 <ul>
-<li>Experiments are one of the main ways we expand our understanding of biology</li>
 <li>This course has <strong>two trajectories</strong>, running side by side all semester:
 <ol type="1">
 <li><strong>The philosophy and critical reasoning behind experiments</strong> — how we know things, and how to design studies that can answer a question</li>
-<li><strong>The technical skills to analyze the data</strong> — R, Quarto, and the statistical models behind most of biology</li>
+<li><strong>The technical skills to analyze data</strong> — R, Quarto, and the methods behind analyzing and visualizing experimental data</li>
 </ol></li>
-<li>There is <strong>no Monday lecture this week</strong>; we start together on Wednesday</li>
 </ul>
 </section>
 <section id="three-principles-for-this-course" class="slide level2">
 <h2>Three principles for this course</h2>
 <ol type="1">
-<li><strong>Qualitative basis for quantitative processes</strong> — we focus on the reasoning and interpretation more so than on the underlying math</li>
-<li><strong>Do less</strong> — a strong foundation now; advanced topics belong in later courses</li>
+<li><strong>Qualitative basis for quantitative processes</strong> — we’ll focus on the reasoning and interpretation more so than on the underlying math</li>
+<li><strong>Do less</strong> — we’ll talk about only ~5 analyses throughout this course</li>
 <li><strong>Apply it to real data</strong> — we’ll aim to use data you collected (or could have collected)</li>
 </ol>
 </section>
-<section id="how-each-week-works" class="slide level2">
-<h2>How each week works</h2>
+<section id="course-logistics---how-each-week-works" class="slide level2">
+<h2>Course Logistics - How each week works</h2>
 <ul>
 <li><strong>Monday lecture:</strong> a short conceptual intro, an activity or data-collection exercise, then the main lecture component</li>
 <li><strong>Wednesday tutorial:</strong> hands-on work in R, building directly on the concepts from Monday</li>
@@ -171,9 +169,208 @@
 <li><strong>Data Safari</strong> (four times): replicating a published figure from real data</li>
 </ul>
 <p>At the end of each week, you’ll turn in the completed tutorial, problem set, and data safari (when due).</p>
+<p><strong>Office hours</strong>: Tuesdays (1-2pm) and Wednesdays (4-5pm) in Olsen 205</p>
 </section>
-<section id="where-were-headed" class="slide level2">
-<h2>Where we’re headed</h2>
+<section id="course-logistics---course-material" class="slide level2">
+<h2>Course Logistics - Course Material</h2>
+<p><a href="https://matt-sasaki.github.io/BIOL_4860_ExpDesign/schedule.html">Course Website</a>: All lecture slides, links to assignments and tutorials</p>
+<p>Assignments submitted via Canvas<br>
+- .qmd file<br>
+- fully rendered PDF</p>
+</section>
+<section id="course-logistics---grades" class="slide level2">
+<h2>Course Logistics - Grades</h2>
+<div class="panel-tabset" style="font-size: 0.9em;">
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Undergraduate scale</a></li><li><a href="#tabset-1-2">Graduate scale</a></li></ul>
+<div class="tab-content" style="font-size: 0.9em;">
+<div id="tabset-1-1">
+<div class="text-center quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Assignments</td>
+<td style="text-align: left;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quizzes</td>
+<td style="text-align: left;">40%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Attendance &amp; Participation</td>
+<td style="text-align: left;">10%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Grade</th>
+<th style="text-align: left;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">94–100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A-</td>
+<td style="text-align: left;">90–93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B+</td>
+<td style="text-align: left;">87–89</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">83–86</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B-</td>
+<td style="text-align: left;">80–82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C+</td>
+<td style="text-align: left;">77–79</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">73–76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C-</td>
+<td style="text-align: left;">70–72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">60–69</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">&lt; 60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="text-center quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Assignments</td>
+<td style="text-align: left;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Assignments</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quizzes</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Attendance &amp; Participation</td>
+<td style="text-align: left;">5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Grade</th>
+<th style="text-align: left;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">94–100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A-</td>
+<td style="text-align: left;">90–93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B+</td>
+<td style="text-align: left;">87–89</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">83–86</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B-</td>
+<td style="text-align: left;">80–82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C+</td>
+<td style="text-align: left;">76–79</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">&lt; 75</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="course-logistics---biol.5860-project" class="slide level2">
+<h2>Course Logistics - BIOL.5860 Project</h2>
+<p>Required for students enrolled in the <strong>graduate</strong> section</p>
+<p>One assignment for each of the main analytic steps covered in the course:</p>
+<ul>
+<li><p>Experimental design and planned hypothesis testing</p></li>
+<li><p>Data carpentry and exploration</p></li>
+<li><p>Statistical modeling</p></li>
+<li><p>Visualization</p></li>
+</ul>
+<p>Presented during the last week of the course</p>
+</section>
+<section id="course-logistics---attendance" class="slide level2">
+<h2>Course Logistics - Attendance</h2>
+<p>Important you come to class - attendance / participation counts for up to 10% of your course grade</p>
+<p><strong>Attendance</strong>: in-class check-ins/reflection assignments or data collection exercises.</p>
+<p><strong>Participation</strong>: including (but not limited to) in-class discussions, out-of-class surveys, data collection exercises, and office hour visits</p>
+</section>
+<section id="an-ai-statement" class="slide level2">
+<h2>An AI statement</h2>
+<ul>
+<li>You are strongly discouraged from using AI and LLM agents in this course</li>
+<li>Using AI when learning to code often blocks the skill you are trying to build</li>
+<li>Any use must be documented, and you must be able to explain your own work</li>
+<li>The full policy is in the <a href="../syllabus.html#academic-integrity-policy">syllabus</a></li>
+</ul>
+</section>
+<section id="course-logistics---where-were-headed" class="slide level2">
+<h2>Course Logistics - Where we’re headed</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -208,15 +405,6 @@
 </tr>
 </tbody>
 </table>
-</section>
-<section id="an-ai-statement" class="slide level2">
-<h2>An AI statement</h2>
-<ul>
-<li>You are strongly discouraged from using AI and LLM agents in this course</li>
-<li>Using AI when learning to code often blocks the skill you are trying to build</li>
-<li>Any use must be documented, and you must be able to explain your own work</li>
-<li>The full policy is in the <a href="../syllabus.html#academic-integrity-policy">syllabus</a></li>
-</ul>
 </section>
 <section id="what-is-an-experiment" class="slide level2">
 <h2>What is an experiment?</h2>
