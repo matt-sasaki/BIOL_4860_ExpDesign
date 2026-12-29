@@ -8,6 +8,7 @@ Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via C
 
 ```{r}
 library(tidyverse)
+library(here)
 library(marginaleffects)
 ```
 

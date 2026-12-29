@@ -17,6 +17,7 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(here) # paths start from the project folder
 library(lme4)
 library(lmerTest) # <1>
 library(marginaleffects)
@@ -126,10 +127,10 @@ Why is the standard error of the `Days` slope bigger with random slopes? What do
 
 ## Our radish experiment: seedlings in dishes in teams
 
-Each seedling's root length is one row, but seedlings in the same dish share an environment, and dishes from the same team share a bench and a set of hands. The radish data are **nested**: seedlings within dishes within teams. Download the [seedling data](../templates/week11-radish-seedlings.csv) and adjust the path (the posted file is a placeholder until the class data are uploaded).
+Each seedling's root length is one row, but seedlings in the same dish share an environment, and dishes from the same team share a bench and a set of hands. The radish data are **nested**: seedlings within dishes within teams. Download the [seedling data](../templates/week11-radish-seedlings.csv) and save it in your project's `data/` folder (the posted file is a placeholder until the class data are uploaded).
 
 ```{r}
-radish <- read_csv("../data/week11-radish-seedlings.csv") |>
+radish <- read_csv(here("data", "week11-radish-seedlings.csv")) |>
   mutate(salt = factor(salt_pct))
 ```
 

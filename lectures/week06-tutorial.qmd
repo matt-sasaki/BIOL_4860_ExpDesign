@@ -15,11 +15,12 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
+library(here) # paths start from the project folder
 set.seed(6)
-batches <- read_csv("../data/week06-seed-batches.csv") # <1>
+batches <- read_csv(here("data", "week06-seed-batches.csv")) # <1>
 ```
 
-1. Monday's seed-batch data (download [here](../templates/week06-seed-batches.csv); adjust the path). One row is one seed; `team` and `batch` identify which 5-seed batch it was weighed in. The posted file is a placeholder until the class data are uploaded.
+1. Monday's seed-batch data (download [here](../templates/week06-seed-batches.csv); save it in your project's `data/` folder). One row is one seed; `team` and `batch` identify which 5-seed batch it was weighed in. The posted file is a placeholder until the class data are uploaded.
 
 ## Common distributions
 

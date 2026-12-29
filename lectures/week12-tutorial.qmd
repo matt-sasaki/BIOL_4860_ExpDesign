@@ -16,11 +16,12 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(here) # paths start from the project folder
 library(marginaleffects)
-dishes <- read_csv("../data/week11-radish-dishes.csv") # <1>
+dishes <- read_csv(here("data", "week11-radish-dishes.csv")) # <1>
 ```
 
-1. One row per petri dish from the class radish experiment (download [here](../templates/week11-radish-dishes.csv) and adjust the path). The posted file is a placeholder until the class data are uploaded.
+1. One row per petri dish from the class radish experiment (download [here](../templates/week11-radish-dishes.csv) and save it in your project's `data/` folder). The posted file is a placeholder until the class data are uploaded.
 
 ## Case study 1: logistic regression
 

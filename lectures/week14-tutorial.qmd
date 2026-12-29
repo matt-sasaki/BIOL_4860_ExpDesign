@@ -16,12 +16,13 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(here) # paths start from the project folder
 library(permute)
-radish <- read_csv("../data/week11-radish-seedlings.csv") # <1>
+radish <- read_csv(here("data", "week11-radish-seedlings.csv")) # <1>
 set.seed(14)
 ```
 
-1. The class radish data (download [here](../templates/week11-radish-seedlings.csv); adjust the path). The posted file is a placeholder until the class data are uploaded.
+1. The class radish data (download [here](../templates/week11-radish-seedlings.csv); save it in your project's `data/` folder). The posted file is a placeholder until the class data are uploaded.
 
 ## Null worlds by simulation
 

@@ -15,11 +15,12 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
-seeds <- read_csv("../data/week04-seeds.csv") # <1>
-survey <- read_csv("../data/week04-class-survey.csv")
+library(here) # paths start from the project folder
+seeds <- read_csv(here("data", "week04-seeds.csv")) # <1>
+survey <- read_csv(here("data", "week04-class-survey.csv"))
 ```
 
-1. The class data from Week 4 (download [seeds](../templates/week04-seeds.csv) and [survey](../templates/week04-class-survey.csv); adjust the paths). Posted files are placeholders until the class data are uploaded.
+1. The class data from Week 4 (download [seeds](../templates/week04-seeds.csv) and [survey](../templates/week04-class-survey.csv); save them in your project's `data/` folder). Posted files are placeholders until the class data are uploaded.
 
 ## Case study: how does seed size scale?
 

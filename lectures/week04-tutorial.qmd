@@ -15,12 +15,13 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
-seeds <- read_csv("../data/week04-seeds.csv") |> # <1>
+library(here) # paths start from the project folder
+seeds <- read_csv(here("data", "week04-seeds.csv")) |> # <1>
   mutate(variety = factor(variety), color = factor(color))
-survey <- read_csv("../data/week04-class-survey.csv")
+survey <- read_csv(here("data", "week04-class-survey.csv"))
 ```
 
-1. This is the dataset the class built in Monday's activity. Download [seeds](../templates/week04-seeds.csv) and the [class survey](../templates/week04-class-survey.csv), and change the path to wherever you saved them. (The files posted with the course are placeholders until the class data are uploaded.)
+1. This is the dataset the class built in Monday's activity. Download [seeds](../templates/week04-seeds.csv) and the [class survey](../templates/week04-class-survey.csv), and save them in your project's `data/` folder. (The files posted with the course are placeholders until the class data are uploaded.)
 
 ## Step 1: structure
 

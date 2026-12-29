@@ -46,22 +46,40 @@ RStudio has four panes. Open one with **File → New File → Quarto Document** 
 
 ## Course and project folders
 
-Every analysis should live in its own **project folder**. For this course:
+Every analysis should live in its own **project folder**. For this course, we'll use **one project for the whole semester**, with a folder for each week and one shared folder for data:
 
 ```
 biol4860/
+├── biol4860.Rproj
+├── data/
+│   └── (datasets we download, never edited by hand)
 ├── week01/
-│   ├── week01-assignment.qmd
-│   └── data/
+│   ├── week01-tutorial.qmd
+│   └── week01-assignment.qmd
 ├── week02/
 └── ...
 ```
 
-1. Make a folder called `biol4860` somewhere you will remember.
-2. In RStudio: **File → New Project → Existing Directory**, and choose that folder.
-3. Keep each week's files in their own subfolder, with data in a `data/` folder.
+1. Make a folder called `biol4860` somewhere you will remember (not inside OneDrive or another synced folder; avoid spaces in the name).
+2. In RStudio: **File → New Project → Existing Directory**, and choose that folder. This creates `biol4860.Rproj`.
+3. Inside it, make a `data/` folder and a `week01/` folder. Save this week's files in `week01/`.
+4. **Always open the project (`biol4860.Rproj`) before you start working**, not an individual file.
 
-Opening the `.Rproj` file sets R's working directory to the project folder, so file paths like `data/file.csv` just work.
+## Finding your files with `here()`
+
+A script has to know *where* a data file is. Different ways of running code (rendering, the Console, a chunk) can start from different folders, so a path like `"data/file.csv"` works in one and breaks in another. The `here` package fixes this: it finds the project folder (the one holding the `.Rproj` file) and builds the path from there.
+
+```{r}
+#| eval: false
+library(here)
+here("data", "week04-seeds.csv") # <1>
+read_csv(here("data", "week04-seeds.csv")) # <2>
+```
+
+1. Builds the full path to `data/week04-seeds.csv`, starting from the project folder. It works no matter which week's folder your file is in.
+2. Use it anywhere a file path goes. We'll use `here()` for every dataset this semester.
+
+If `here()` can't find your files, the most common cause is that you opened the `.qmd` file on its own instead of opening the project.
 
 ## File types you'll see in this course
 
@@ -69,7 +87,7 @@ Opening the `.Rproj` file sets R's working directory to the project folder, so f
 |---|---|
 | `.R` | Plain R script |
 | `.qmd` | Quarto document (code + prose, like this file) |
-| `.Rproj` | RStudio project file — keeps file paths relative |
+| `.Rproj` | RStudio project file — marks the project folder (`here()` looks for it) |
 | `.csv` / `.xlsx` | Tabular data |
 | `.html` / `.pdf` | Rendered output from a `.qmd` |
 

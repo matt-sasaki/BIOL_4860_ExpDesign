@@ -137,14 +137,21 @@
     "href": "lectures/week01-tutorial.html#course-and-project-folders",
     "title": "Week 1 Tutorial: Getting R Running",
     "section": "Course and project folders",
-    "text": "Course and project folders\nEvery analysis should live in its own project folder. For this course:\nbiol4860/\n├── week01/\n│   ├── week01-assignment.qmd\n│   └── data/\n├── week02/\n└── ...\n\nMake a folder called biol4860 somewhere you will remember.\nIn RStudio: File → New Project → Existing Directory, and choose that folder.\nKeep each week’s files in their own subfolder, with data in a data/ folder.\n\nOpening the .Rproj file sets R’s working directory to the project folder, so file paths like data/file.csv just work."
+    "text": "Course and project folders\nEvery analysis should live in its own project folder. For this course, we’ll use one project for the whole semester, with a folder for each week and one shared folder for data:\nbiol4860/\n├── biol4860.Rproj\n├── data/\n│   └── (datasets we download, never edited by hand)\n├── week01/\n│   ├── week01-tutorial.qmd\n│   └── week01-assignment.qmd\n├── week02/\n└── ...\n\nMake a folder called biol4860 somewhere you will remember (not inside OneDrive or another synced folder; avoid spaces in the name).\nIn RStudio: File → New Project → Existing Directory, and choose that folder. This creates biol4860.Rproj.\nInside it, make a data/ folder and a week01/ folder. Save this week’s files in week01/.\nAlways open the project (biol4860.Rproj) before you start working, not an individual file."
+  },
+  {
+    "objectID": "lectures/week01-tutorial.html#finding-your-files-with-here",
+    "href": "lectures/week01-tutorial.html#finding-your-files-with-here",
+    "title": "Week 1 Tutorial: Getting R Running",
+    "section": "Finding your files with here()",
+    "text": "Finding your files with here()\nA script has to know where a data file is. Different ways of running code (rendering, the Console, a chunk) can start from different folders, so a path like \"data/file.csv\" works in one and breaks in another. The here package fixes this: it finds the project folder (the one holding the .Rproj file) and builds the path from there.\n\nlibrary(here)\n1here(\"data\", \"week04-seeds.csv\")\n2read_csv(here(\"data\", \"week04-seeds.csv\"))\n\n\n1\n\nBuilds the full path to data/week04-seeds.csv, starting from the project folder. It works no matter which week’s folder your file is in.\n\n2\n\nUse it anywhere a file path goes. We’ll use here() for every dataset this semester.\n\n\n\n\nIf here() can’t find your files, the most common cause is that you opened the .qmd file on its own instead of opening the project."
   },
   {
     "objectID": "lectures/week01-tutorial.html#file-types-youll-see-in-this-course",
     "href": "lectures/week01-tutorial.html#file-types-youll-see-in-this-course",
     "title": "Week 1 Tutorial: Getting R Running",
     "section": "File types you’ll see in this course",
-    "text": "File types you’ll see in this course\n\n\n\nExtension\nWhat it is\n\n\n\n\n.R\nPlain R script\n\n\n.qmd\nQuarto document (code + prose, like this file)\n\n\n.Rproj\nRStudio project file — keeps file paths relative\n\n\n.csv / .xlsx\nTabular data\n\n\n.html / .pdf\nRendered output from a .qmd"
+    "text": "File types you’ll see in this course\n\n\n\n\n\n\n\nExtension\nWhat it is\n\n\n\n\n.R\nPlain R script\n\n\n.qmd\nQuarto document (code + prose, like this file)\n\n\n.Rproj\nRStudio project file — marks the project folder (here() looks for it)\n\n\n.csv / .xlsx\nTabular data\n\n\n.html / .pdf\nRendered output from a .qmd"
   },
   {
     "objectID": "lectures/week01-tutorial.html#your-first-r",

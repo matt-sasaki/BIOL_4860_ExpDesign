@@ -16,14 +16,15 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(here) # paths start from the project folder
 library(car) # <1>
 library(marginaleffects)
-seeds <- read_csv("../data/week04-seeds.csv") # <2>
-radish <- read_csv("../data/week11-radish-seedlings.csv")
+seeds <- read_csv(here("data", "week04-seeds.csv")) # <2>
+radish <- read_csv(here("data", "week11-radish-seedlings.csv"))
 ```
 
 1. For `Anova()`, which gives Type II and III tests.
-2. Class data: download [seeds](../templates/week04-seeds.csv) and [radish seedlings](../templates/week11-radish-seedlings.csv) and adjust the paths. Posted files are placeholders until the class data are uploaded.
+2. Class data: download [seeds](../templates/week04-seeds.csv) and [radish seedlings](../templates/week11-radish-seedlings.csv) and save them in your project's `data/` folder. Posted files are placeholders until the class data are uploaded.
 
 ## Case study 1: two numeric predictors
 

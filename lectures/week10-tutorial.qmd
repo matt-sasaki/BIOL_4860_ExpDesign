@@ -16,9 +16,10 @@ toc: true
 #| label: setup
 #| message: false
 library(tidyverse)
+library(here) # paths start from the project folder
 library(broom)
 library(marginaleffects)
-seeds <- read_csv("../data/week04-seeds.csv") # <1>
+seeds <- read_csv(here("data", "week04-seeds.csv")) # <1>
 ```
 
 ::: callout-note
@@ -107,7 +108,7 @@ What would `lm(drug1 ~ 1, data = wide)` test? Compare its output to `t.test(wide
 
 ## Case study 2: fitting and interpreting a linear model
 
-We use the class seed data from Week 4, for one variety (`seeds`; download [here](../templates/week04-seeds.csv) and adjust the path). Within a single variety, is a longer seed a heavier seed?
+We use the class seed data from Week 4, for one variety (`seeds`; download [here](../templates/week04-seeds.csv) and save it in your project's `data/` folder). Within a single variety, is a longer seed a heavier seed?
 
 ```{r}
 bb <- seeds |> filter(variety == "Black bean")

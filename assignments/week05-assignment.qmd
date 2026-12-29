@@ -6,7 +6,7 @@ format: typst
 
 Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 6's lecture (Monday). See the [syllabus](../syllabus.qmd#assignments) for the late policy.
 
-Using the class seed data from Week 4 (`week04-seeds.csv`, linked in the [Week 4 tutorial](../lectures/week04-tutorial.qmd); read it with `read_csv()`):
+Using the class seed data from Week 4 (`week04-seeds.csv`, linked in the [Week 4 tutorial](../lectures/week04-tutorial.qmd); read it with `read_csv(here("data", "week04-seeds.csv"))` after `library(tidyverse)` and `library(here)`):
 
 1.  For each `variety`, compute `n`, mean, median, SD, and IQR of `mass_g`.
 

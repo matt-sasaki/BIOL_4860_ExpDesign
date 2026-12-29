@@ -138,7 +138,7 @@ The weekly plan follows `notes.md` (three principles: a qualitative basis for qu
 
 Models are fit with `lm()`, `glm()`, and `lme4`, and interpreted with [`marginaleffects`](https://marginaleffects.com) (`avg_predictions()`, `avg_comparisons()`, `avg_slopes()`, `hypotheses()`). Not covered, by design: model selection, Bayesian approaches, and machine learning.
 
-R packages needed: `tidyverse`, `broom`, `car`, `marginaleffects`, `lme4`, `lmerTest`, `permute`, and `infer`. Note that `marginaleffects` cannot use a column named `group` in `by`/`variables`, so tutorials rename `group` columns from built-in datasets (`sleep`, `PlantGrowth`). The `infer` chunk in the Week 14 tutorial is set to `eval: false` so the site renders without it installed.
+R packages needed: `tidyverse`, `here`, `broom`, `car`, `marginaleffects`, `lme4`, `lmerTest`, `permute`, `palmerpenguins`, and `infer`. Note that `marginaleffects` cannot use a column named `group` in `by`/`variables`, so tutorials rename `group` columns from built-in datasets (`sleep`, `PlantGrowth`). The `infer` chunk in the Week 14 tutorial is set to `eval: false` so the site renders without it installed.
 
 > **Avoid callout blocks (`::: {.callout-*}`) in any `format: typst` file.** Quarto's Typst template pulls in a `fontawesome` package from the internet the moment a document contains a callout, which fails without network access (or behind a restrictive firewall). Weekly assignments and project files use plain **bold-lead-in** text instead (e.g. `**Note:** ...`) for asides that would otherwise be callouts — follow that pattern for new Typst files. Callouts remain totally fine in the site's regular HTML pages (syllabus, schedule, tutorials) — but note that the syllabus and schedule are also rendered to PDF, where the Lua filter above converts them.
 
@@ -185,3 +185,9 @@ to `templates/` (and published) only for released weeks. See `instructor/class-a
 and protocols. Tutorials read data from `../data/...` and link to the published copy in `templates/`.
 
 Week 7 uses the `palmerpenguins` package (`install.packages("palmerpenguins")`).
+
+## Project folders and `here()`
+
+Students keep one R Project for the semester (`biol4860/` with a `data/` folder and a folder per week) and read
+all data with `here("data", "file.csv")`. Tutorials and problem sets follow this. The site itself also has
+an `.Rproj` and a `data/` folder at its root, so `here()` works when you render the site.

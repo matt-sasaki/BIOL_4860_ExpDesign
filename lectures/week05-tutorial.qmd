@@ -15,11 +15,12 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
-seeds <- read_csv("../data/week04-seeds.csv") # <1>
-guesses <- read_csv("../data/week05-mass-guesses.csv")
+library(here) # paths start from the project folder
+seeds <- read_csv(here("data", "week04-seeds.csv")) # <1>
+guesses <- read_csv(here("data", "week05-mass-guesses.csv"))
 ```
 
-1. Class data from Weeks 4–5 (download [seeds](../templates/week04-seeds.csv) and [guesses](../templates/week05-mass-guesses.csv); adjust the paths). Posted files are placeholders until the class data are uploaded.
+1. Class data from Weeks 4–5 (download [seeds](../templates/week04-seeds.csv) and [guesses](../templates/week05-mass-guesses.csv); save them in your project's `data/` folder). Posted files are placeholders until the class data are uploaded.
 
 ## The class's guesses
 

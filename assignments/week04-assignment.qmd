@@ -8,7 +8,7 @@ Render this file to PDF and submit both the `.qmd` and the rendered `.pdf`, alon
 
 **Note:** This week also includes your first [Data Safari exercise](week04-data-safari.qmd) — a separate, short assignment. Both are due at the same time.
 
-Using the class seed data (`week04-seeds.csv`, linked in the [Week 4 tutorial](../lectures/week04-tutorial.qmd); read it with `read_csv()`):
+Using the class seed data (`week04-seeds.csv`, linked in the [Week 4 tutorial](../lectures/week04-tutorial.qmd); read it with `read_csv(here("data", "week04-seeds.csv"))` after `library(tidyverse)` and `library(here)`):
 
 1.  Check the structure of the data (`glimpse()` and `summary()`). Are there any missing or implausible values? <!--# Include your answer below -->
 

@@ -15,6 +15,7 @@ toc: true
 ```{r}
 #| label: setup
 library(tidyverse)
+library(here) # paths start from the project folder
 ```
 
 ## Import and preview
@@ -122,11 +123,11 @@ Why does it matter, for later statistical modeling, whether your data are in wid
 
 ## Our sampling data
 
-On Monday each pair picked 10 seeds by hand ("typical"), and 10 at random, and measured them. Download the [sampling data](../templates/week03-seed-sampling.csv) and the [true mean](../templates/week03-seed-truth.csv) (the posted files are placeholders until the class data are uploaded), and adjust the paths.
+On Monday each pair picked 10 seeds by hand ("typical"), and 10 at random, and measured them. Download the [sampling data](../templates/week03-seed-sampling.csv) and the [true mean](../templates/week03-seed-truth.csv) (the posted files are placeholders until the class data are uploaded), and save them in your project's `data/` folder.
 
 ```{r}
-sampling <- read_csv("../data/week03-seed-sampling.csv")
-truth <- read_csv("../data/week03-seed-truth.csv")$true_mean_length_mm
+sampling <- read_csv(here("data", "week03-seed-sampling.csv"))
+truth <- read_csv(here("data", "week03-seed-truth.csv"))$true_mean_length_mm
 sampling |>
   group_by(method, pair) |>
   summarise(mean_len = mean(length_mm), .groups = "drop") |>
