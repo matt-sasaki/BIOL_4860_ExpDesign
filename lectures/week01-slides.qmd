@@ -22,7 +22,7 @@ format:
 ## Three principles for this course
 
 1.  **Qualitative basis for quantitative processes** — we'll focus on the reasoning and interpretation more so than on the underlying math
-2.  **Do less** — we'll talk about only \~5 analyses throughout this course
+2.  **Do less, well** — we'll talk about only \~5 analyses throughout this course
 3.  **Apply it to real data** — we'll aim to use data you collected (or could have collected)
 
 ## Course Logistics - How each week works
@@ -40,9 +40,9 @@ At the end of each week, you'll turn in the completed tutorial, problem set, and
 
 [Course Website](https://matt-sasaki.github.io/BIOL_4860_ExpDesign/schedule.html): All lecture slides, links to assignments and tutorials
 
-Assignments submitted via Canvas  
-- .qmd file   
-- fully rendered PDF  
+Assignments submitted via Canvas\
+- .qmd file\
+- fully rendered PDF
 
 ## Course Logistics - Grades
 
@@ -75,7 +75,7 @@ Assignments submitted via Canvas
 ::: {.text-center layout-ncol="2"}
 | Component                  | Percentage |
 |----------------------------|------------|
-| Assignments                | 50%        |
+| Project                    | 50%        |
 | Assignments                | 25%        |
 | Quizzes                    | 20%        |
 | Attendance & Participation | 5%         |
@@ -92,6 +92,30 @@ Assignments submitted via Canvas
 :::
 :::::
 
+## Course Logistics - Assignments
+
+**Tutorial** - Assigned weekly, due by end of day Sunday
+
+- Work through how we use R to analyze data
+
+- Wednesday class periods are devoted to tutorials
+
+**Problem Sets** - Assigned weekly, due by end of day Sunday
+
+- Focus on conceptual understanding to tie together lecture and tutorial
+
+**Data Safari** - Assigned intermittently throughout semester
+
+- Re-create a figure from a published study, using the publicly available data
+
+## Course Logistics - Quizzes
+
+Short (\~10 minute), in-class, open note assessments
+
+Typically focus on the previous week's lecture (but anything is fair game)
+
+Take notes & keep them organized
+
 ## Course Logistics - BIOL.5860 Project
 
 Required for students enrolled in the **graduate** section
@@ -106,13 +130,15 @@ One assignment for each of the main analytic steps covered in the course:
 
 - Visualization
 
-Presented during the last week of the course
+- Presented during the last week of the course
+
+Should focus on your own data, but talk to me about other options if you'd prefer to work with something else
 
 ## Course Logistics - Attendance
 
 Important you come to class - attendance / participation counts for up to 10% of your course grade
 
-**Attendance**: in-class check-ins/reflection assignments or data collection exercises.
+**Attendance**: in-class check-ins/reflection assignments or data collection exercises
 
 **Participation**: including (but not limited to) in-class discussions, out-of-class surveys, data collection exercises, and office hour visits
 
@@ -134,22 +160,27 @@ Important you come to class - attendance / participation counts for up to 10% of
 | 14    | Permutation and simulation                               |
 | 15    | Final project presentations                              |
 
+## How do we expand our understanding of biology? 
+
+- Observations vs. experiments?
+
 ## What is an experiment?
 
-- The purpose of experiments is to **estimate the magnitude of causal effects**
-
-## Experimental design: a first overview
-
 - An experiment **intervenes** on something to learn what it causes
-- Good designs make competing explanations unlikely: replication, randomization, controls, blocking
-- Weeks 2–3 are devoted to these ideas
+- Good designs make competing explanations unlikely <!--# cover later: replication, randomization, controls, blocking -->
+- The purpose of experiments is to **estimate the magnitude of causal effects**
 
 ## The replication crisis
 
 - Many published results fail to replicate when other labs repeat them
 - Common contributors: small samples, flexible analyses, selective reporting, pseudoreplication
-- Better design and transparent analysis are the main defenses
-- This is why we write our analysis in code, in a document, that others can rerun
+- Better design and transparent analysis are the main tools we have to reverse this trend
+
+## Why so much emphasis on coding? 
+
+![](/images/bio_meme.JPG){fig-align="center"}
+
+<!--# meme goes here -->
 
 ## This week
 

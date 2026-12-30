@@ -235,7 +235,7 @@
     "href": "lectures/week01-slides.html#three-principles-for-this-course",
     "title": "Course Introduction",
     "section": "Three principles for this course",
-    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we’ll focus on the reasoning and interpretation more so than on the underlying math\nDo less — we’ll talk about only ~5 analyses throughout this course\nApply it to real data — we’ll aim to use data you collected (or could have collected)"
+    "text": "Three principles for this course\n\nQualitative basis for quantitative processes — we’ll focus on the reasoning and interpretation more so than on the underlying math\nDo less, well — we’ll talk about only ~5 analyses throughout this course\nApply it to real data — we’ll aim to use data you collected (or could have collected)"
   },
   {
     "objectID": "lectures/week01-slides.html#how-each-week-works",
@@ -263,7 +263,7 @@
     "href": "lectures/week01-slides.html#what-is-an-experiment",
     "title": "Course Introduction",
     "section": "What is an experiment?",
-    "text": "What is an experiment?\n\nThe purpose of experiments is to estimate the magnitude of causal effects"
+    "text": "What is an experiment?\n\nAn experiment intervenes on something to learn what it causes\nGood designs make competing explanations unlikely \nThe purpose of experiments is to estimate the magnitude of causal effects"
   },
   {
     "objectID": "lectures/week01-slides.html#experimental-design-a-first-overview",
@@ -277,7 +277,7 @@
     "href": "lectures/week01-slides.html#the-replication-crisis",
     "title": "Course Introduction",
     "section": "The replication crisis",
-    "text": "The replication crisis\n\nMany published results fail to replicate when other labs repeat them\nCommon contributors: small samples, flexible analyses, selective reporting, pseudoreplication\nBetter design and transparent analysis are the main defenses\nThis is why we write our analysis in code, in a document, that others can rerun"
+    "text": "The replication crisis\n\nMany published results fail to replicate when other labs repeat them\nCommon contributors: small samples, flexible analyses, selective reporting, pseudoreplication\nBetter design and transparent analysis are the main tools we have to reverse this trend"
   },
   {
     "objectID": "lectures/week01-slides.html#this-week",
@@ -319,7 +319,7 @@
     "href": "lectures/week01-slides.html#course-logistics---grades",
     "title": "Course Introduction",
     "section": "Course Logistics - Grades",
-    "text": "Course Logistics - Grades\n\nUndergraduate scaleGraduate scale\n\n\n\n\n\n\n\n\nComponent\nPercentage\n\n\n\n\nAssignments\n50%\n\n\nQuizzes\n40%\n\n\nAttendance & Participation\n10%\n\n\n\n\n\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n77–79\n\n\nC\n73–76\n\n\nC-\n70–72\n\n\nD\n60–69\n\n\nF\n&lt; 60\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nPercentage\n\n\n\n\nAssignments\n50%\n\n\nAssignments\n25%\n\n\nQuizzes\n20%\n\n\nAttendance & Participation\n5%\n\n\n\n\n\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n76–79\n\n\nF\n&lt; 75"
+    "text": "Course Logistics - Grades\n\nUndergraduate scaleGraduate scale\n\n\n\n\n\n\n\n\nComponent\nPercentage\n\n\n\n\nAssignments\n50%\n\n\nQuizzes\n40%\n\n\nAttendance & Participation\n10%\n\n\n\n\n\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n77–79\n\n\nC\n73–76\n\n\nC-\n70–72\n\n\nD\n60–69\n\n\nF\n&lt; 60\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nPercentage\n\n\n\n\nProject\n50%\n\n\nAssignments\n25%\n\n\nQuizzes\n20%\n\n\nAttendance & Participation\n5%\n\n\n\n\n\n\n\n\nGrade\nPercentage\n\n\n\n\nA\n94–100\n\n\nA-\n90–93\n\n\nB+\n87–89\n\n\nB\n83–86\n\n\nB-\n80–82\n\n\nC+\n76–79\n\n\nF\n&lt; 75"
   },
   {
     "objectID": "lectures/week01-slides.html#attendance",
@@ -340,14 +340,14 @@
     "href": "lectures/week01-slides.html#course-logistics---biol.5860-project",
     "title": "Course Introduction",
     "section": "Course Logistics - BIOL.5860 Project",
-    "text": "Course Logistics - BIOL.5860 Project\nRequired for students enrolled in the graduate section\nOne assignment for each of the main analytic steps covered in the course:\n\nExperimental design and planned hypothesis testing\nData carpentry and exploration\nStatistical modeling\nVisualization\n\nPresented during the last week of the course"
+    "text": "Course Logistics - BIOL.5860 Project\nRequired for students enrolled in the graduate section\nOne assignment for each of the main analytic steps covered in the course:\n\nExperimental design and planned hypothesis testing\nData carpentry and exploration\nStatistical modeling\nVisualization\nPresented during the last week of the course\n\nShould focus on your own data, but talk to me about other options if you’d prefer to work with something else"
   },
   {
     "objectID": "lectures/week01-slides.html#course-logistics---attendance",
     "href": "lectures/week01-slides.html#course-logistics---attendance",
     "title": "Course Introduction",
     "section": "Course Logistics - Attendance",
-    "text": "Course Logistics - Attendance\nImportant you come to class - attendance / participation counts for up to 10% of your course grade\nAttendance: in-class check-ins/reflection assignments or data collection exercises.\nParticipation: including (but not limited to) in-class discussions, out-of-class surveys, data collection exercises, and office hour visits"
+    "text": "Course Logistics - Attendance\nImportant you come to class - attendance / participation counts for up to 10% of your course grade\nAttendance: in-class check-ins/reflection assignments or data collection exercises\nParticipation: including (but not limited to) in-class discussions, out-of-class surveys, data collection exercises, and office hour visits"
   },
   {
     "objectID": "lectures/week01-slides.html#course-logistics---course-material",
@@ -383,5 +383,33 @@
     "title": "Week 1 Assignment",
     "section": "Part 3: Project folder",
     "text": "Part 3: Project folder\n\nIn one or two sentences, describe where your biol4860 project folder lives on your computer, and how you will organize each week’s files."
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---assignments",
+    "href": "lectures/week01-slides.html#course-logistics---assignments",
+    "title": "Course Introduction",
+    "section": "Course Logistics - Assignments",
+    "text": "Course Logistics - Assignments\nTutorial - Assigned weekly, due by end of day Sunday\n\nWork through how we use R to analyze data\nWednesday class periods are devoted to tutorials\n\nProblem Sets - Assigned weekly, due by end of day Sunday\n\nFocus on conceptual understanding to tie together lecture and tutorial\n\nData Safari - Assigned intermittently throughout semester\n\nRe-create a figure from a published study, using the publicly available data"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#course-logistics---quizzes",
+    "href": "lectures/week01-slides.html#course-logistics---quizzes",
+    "title": "Course Introduction",
+    "section": "Course Logistics - Quizzes",
+    "text": "Course Logistics - Quizzes\nShort (~10 minute), in-class, open note assessments\nTypically focus on the previous week’s lecture (but anything is fair game)\nTake notes & keep them organized"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#how-do-we-expand-our-understanding-of-biology",
+    "href": "lectures/week01-slides.html#how-do-we-expand-our-understanding-of-biology",
+    "title": "Course Introduction",
+    "section": "How do we expand our understanding of biology?",
+    "text": "How do we expand our understanding of biology?\n\nObservations vs. experiments?"
+  },
+  {
+    "objectID": "lectures/week01-slides.html#why-so-much-emphasis-on-coding",
+    "href": "lectures/week01-slides.html#why-so-much-emphasis-on-coding",
+    "title": "Course Introduction",
+    "section": "Why so much emphasis on coding?",
+    "text": "Why so much emphasis on coding?"
   }
 ]
