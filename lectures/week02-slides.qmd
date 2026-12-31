@@ -41,7 +41,7 @@ format:
 ## Observational studies vs. experiments
 
 |   | Observational | Experiment |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Who decides the treatment? | Nature (or the subject) | The researcher |
 | Can we claim causation? | Rarely | Yes, if designed well |
 | Main threat | Confounding | Poor control, low replication |

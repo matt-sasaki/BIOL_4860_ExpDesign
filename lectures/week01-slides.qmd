@@ -160,7 +160,7 @@ Important you come to class - attendance / participation counts for up to 10% of
 | 14    | Permutation and simulation                               |
 | 15    | Final project presentations                              |
 
-## How do we expand our understanding of biology? 
+## How do we expand our understanding of biology?
 
 - Observations vs. experiments?
 
@@ -176,7 +176,7 @@ Important you come to class - attendance / participation counts for up to 10% of
 - Common contributors: small samples, flexible analyses, selective reporting, pseudoreplication
 - Better design and transparent analysis are the main tools we have to reverse this trend
 
-## Why so much emphasis on coding? 
+## Why so much emphasis on coding?
 
 ![](/images/bio_meme.JPG){fig-align="center"}
 
