@@ -20,7 +20,7 @@ cfg_lines <- readLines("_quarto.yml", warn = FALSE, encoding = "UTF-8")
 out_line <- grep("^\\s+output-dir:", cfg_lines, value = TRUE)[1]
 out_dir <- if (is.na(out_line)) "_site" else trimws(sub("^\\s+output-dir:", "", out_line))
 
-hidden_lines <- grep("^\\s*-\\s*\"!course_material/(week[0-9]+_|project/)", cfg_lines, value = TRUE)
+hidden_lines <- grep("^\\s*-\\s*\"!course_material/(week[0-9]+_)", cfg_lines, value = TRUE)
 hidden_patterns <- sub("^\\s*-\\s*\"!(.*)\"\\s*$", "\\1", hidden_lines)
 hidden <- unique(unlist(lapply(hidden_patterns, Sys.glob)))
 
@@ -47,7 +47,7 @@ for (f in hidden) {
 all_files <- c(
   Sys.glob("course_material/week*/week*-assignment.qmd"),
   Sys.glob("course_material/week*/week*-data-safari.qmd"),
-  Sys.glob("course_material/project/project-*.qmd")
+  Sys.glob("course_material/week*/week*-project-*.qmd")
 )
 source_files <- setdiff(all_files, hidden)
 

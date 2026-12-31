@@ -30,10 +30,6 @@ project:
     - "!course_material/week12_*/*.qmd"
     - "!course_material/week13_*/*.qmd"
     - "!course_material/week14_*/*.qmd"
-    - "!course_material/project/project-01-*.qmd"
-    - "!course_material/project/project-02-*.qmd"
-    - "!course_material/project/project-03-*.qmd"
-    - "!course_material/project/project-04-*.qmd"
     # ---- end of unreleased content ------------------------------------------
   resources:
     - "templates/*.qmd"
