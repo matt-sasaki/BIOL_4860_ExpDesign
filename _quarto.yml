@@ -17,6 +17,7 @@ project:
     # text (see scripts/build-templates.R and filters/hide-unreleased.lua).
     # The folder's topic (week04_visualization) can be renamed freely; only the
     # week number (week04_) matters.
+    #- "!course_material/week01_*/*.qmd"
     - "!course_material/week02_*/*.qmd"
     - "!course_material/week03_*/*.qmd"
     - "!course_material/week04_*/*.qmd"
