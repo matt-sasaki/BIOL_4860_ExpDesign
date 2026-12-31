@@ -3,7 +3,7 @@
 # 1. Copies every RELEASED student-facing assignment into templates/, verbatim:
 #      course_material/weekNN_*/weekNN-assignment.qmd
 #      course_material/weekNN_*/weekNN-data-safari.qmd
-#      course_material/project/project-0N-*.qmd
+#      course_material/weekNN_*/weekNN-project-*.qmd
 #    so students have a plain static file to download that Quarto's render
 #    pipeline never treats as a document to render. templates/ is excluded from
 #    rendering (see "!templates/*.qmd" in _quarto.yml) and exists solely as

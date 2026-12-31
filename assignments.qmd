@@ -34,10 +34,10 @@ The project is broken into the main analytic steps covered in the course — exp
 
 | Checkpoint | Due by end of |
 |----|----|
-| [Part 1: Experimental design and planned hypothesis testing](course_material/project/project-01-design-and-hypotheses.qmd) | Week 7 |
-| [Part 2: Data carpentry and exploration](course_material/project/project-02-data-carpentry.qmd) | Week 10 |
-| [Part 3: Statistical modeling](course_material/project/project-03-statistical-modeling.qmd) | Week 13 |
-| [Part 4: Visualization](course_material/project/project-04-visualization.qmd) | Week 14 |
+| [Part 1: Experimental design and planned hypothesis testing](course_material/week07_comparisons/week07-project-hypotheses.qmd) | Week 7 |
+| [Part 2: Data carpentry and exploration](course_material/week10_linear-models/week10-project-carpentry.qmd) | Week 10 |
+| [Part 3: Statistical modeling](course_material/week13_mixed-models/week13-project-modeling.qmd) | Week 13 |
+| [Part 4: Visualization](course_material/week14_simulation/week14-project-visualization.qmd) | Week 14 |
 | Final presentation (entire process) | Week 15 |
 
 See the [Schedule](schedule.qmd#graduate-project-milestones-biol-5860-only) for downloadable templates of each checkpoint.
