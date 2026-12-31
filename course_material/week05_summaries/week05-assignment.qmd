@@ -1,0 +1,31 @@
+---
+title: "Week 5 Assignment"
+subtitle: "Exploratory data analysis and visualization II"
+format: typst
+---
+
+Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 6's lecture (Monday). See the [syllabus](../../syllabus.qmd#assignments) for the late policy.
+
+Using the class seed data from Week 4 (`week04-seeds.csv`, linked in the [Week 4 tutorial](../week04_visualization/week04-tutorial.qmd); read it with `read_csv(here("data", "week04-seeds.csv"))` after `library(tidyverse)` and `library(here)`):
+
+1.  For each `variety`, compute `n`, mean, median, SD, and IQR of `mass_g`.
+
+```{r}
+
+```
+
+2.  Which variety has the highest mean `mass_g`? Does it also have the highest median? What does any difference suggest? <!--# Include your answer below -->
+
+3.  Make a plot that shows both the individual data points and the group means.
+
+```{r}
+
+```
+
+4.  Simulate 40 values from `rexp(40)`. Compute the mean and median, then add one value of 20 and compute them again.
+
+```{r}
+
+```
+
+5.  In 2–3 sentences: when would you report the median and IQR instead of the mean and SD? <!--# Include your answer below -->

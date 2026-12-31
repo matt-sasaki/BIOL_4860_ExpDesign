@@ -1,0 +1,137 @@
+---
+title: "Week 9 Tutorial: Correlation"
+subtitle: "Wednesday tutorial · quantifying and interpreting correlation"
+toc: true
+---
+
+## Goals
+
+- Compute and test a correlation in R
+- See what raises and lowers *r*: tightness, slope, curvature, and outliers
+- Distinguish correlation from causation
+
+## Setup
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(here) # paths start from the project folder
+seeds <- read_csv(here("data", "week04-seeds.csv")) # <1>
+survey <- read_csv(here("data", "week04-class-survey.csv"))
+```
+
+1. The class data from Week 4 (download [seeds](../../templates/week04-seeds.csv) and [survey](../../templates/week04-class-survey.csv); save them in your project's `data/` folder). Posted files are placeholders until the class data are uploaded.
+
+## Case study: how does seed size scale?
+
+**Hypothesis:** longer seeds are heavier. **Design:** observational. Measurements on seeds from four varieties, taken by the class (`seeds`).
+
+```{r}
+#| label: fig-scatter
+#| fig-cap: "Seed mass vs. length, all varieties"
+ggplot(seeds, aes(length_mm, mass_g)) +
+  geom_point(alpha = 0.6) +
+  theme_minimal()
+```
+
+```{r}
+cor(seeds$length_mm, seeds$mass_g) # <1>
+cor.test(seeds$length_mm, seeds$mass_g) # <2>
+```
+
+1. Just the coefficient.
+2. Adds a 95% confidence interval and a test of *r* = 0.
+
+The plot is curved, and is dominated by the differences *between* varieties. Does the correlation change **within** one variety?
+
+```{r}
+seeds |>
+  group_by(variety) |>
+  summarise(r = cor(length_mm, mass_g), n = n())
+```
+
+Mass is roughly proportional to volume, so it scales faster than length. What happens to the relationship if you plot `log(mass_g)` against `log(length_mm)`?
+
+```{r}
+#| label: fig-loglog
+#| fig-cap: "Log mass vs. log length"
+ggplot(seeds, aes(log(length_mm), log(mass_g), color = variety)) +
+  geom_point(alpha = 0.6) +
+  theme_minimal()
+```
+
+## Case study: arm span and height
+
+```{r}
+#| label: fig-people
+#| fig-cap: "Arm span vs. height in the class"
+ggplot(survey, aes(height_cm, arm_span_cm)) +
+  geom_point() +
+  theme_minimal()
+cor.test(survey$height_cm, survey$arm_span_cm)
+```
+
+## What contributes to r?
+
+Four simulated datasets, each with 50 points:
+
+```{r}
+set.seed(9)
+x <- runif(50, 0, 10)
+sims <- bind_rows(
+  tibble(set = "A: tight, small slope", x = x, y = 1 + 0.2 * x + rnorm(50, 0, 0.1)),
+  tibble(set = "B: noisy, steep slope", x = x, y = 1 + 5 * x + rnorm(50, 0, 40)),
+  tibble(set = "C: strong curve", x = x, y = (x - 5)^2 + rnorm(50, 0, 1)),
+  tibble(set = "D: one outlier", x = c(x[1:49], 30), y = c(rnorm(49, 5, 1), 40))
+)
+
+sims |>
+  group_by(set) |>
+  summarise(r = cor(x, y), slope = coef(lm(y ~ x))[2])
+```
+
+```{r}
+#| label: fig-sims
+#| fig-cap: "Same statistic, very different stories"
+ggplot(sims, aes(x, y)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~set, scales = "free_y") +
+  theme_minimal()
+```
+
+::: callout-note
+## Exercise 1
+Dataset A has the smallest slope but the largest *r*. Explain why. Which dataset would a straight-line summary misdescribe most?
+:::
+
+## When to use a rank correlation
+
+```{r}
+cor(sims$x[sims$set == "D: one outlier"], sims$y[sims$set == "D: one outlier"])
+cor(sims$x[sims$set == "D: one outlier"], sims$y[sims$set == "D: one outlier"],
+    method = "spearman") # <1>
+```
+
+1. Spearman's correlation uses ranks, so one extreme point has much less pull.
+
+## Correlation, causation, and design
+
+::: callout-important
+## Observational vs. experimental
+The seed and survey data are **observational**: nobody assigned length to seeds, or height to students. A strong correlation tells you the variables are associated, not why. In an experiment where a researcher *assigned* values of X at random, a correlation between X and Y would support a causal claim.
+:::
+
+::: callout-note
+## Exercise 2
+Compute the correlation between `width_mm` and `mass_g` in `seeds`. Is it stronger or weaker than for `length_mm`? Give a biological reason for the difference. Then compute the correlation between `handspan_cm` and `height_cm` in the survey.
+:::
+
+::: callout-note
+## Exercise 3
+Describe an *experiment* (not an observational study) that could test whether a fertilizer causes an increase in seed size. What would you randomize, and what would you measure?
+:::
+
+## Wrap-up
+
+Keep this file — the exercises feed directly into this week's [assignment](week09-assignment.qmd). Next week we turn correlation into a model.

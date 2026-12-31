@@ -1,0 +1,114 @@
+---
+title: "Week 5 Tutorial: Exploratory Data Analysis and Visualization II"
+subtitle: "Wednesday tutorial · summaries and intuition"
+toc: true
+---
+
+## Goals
+
+- Compute and interpret summary statistics by group
+- Build intuition for what means, medians, and spreads do
+- Show data and summaries together
+
+## Setup
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(here) # paths start from the project folder
+seeds <- read_csv(here("data", "week04-seeds.csv")) # <1>
+guesses <- read_csv(here("data", "week05-mass-guesses.csv"))
+```
+
+1. Class data from Weeks 4–5 (download [seeds](../../templates/week04-seeds.csv) and [guesses](../../templates/week05-mass-guesses.csv); save them in your project's `data/` folder). Posted files are placeholders until the class data are uploaded.
+
+## The class's guesses
+
+```{r}
+guesses |>
+  summarise(true = first(true_mass_g), mean = mean(guess_g), median = median(guess_g), sd = sd(guess_g))
+```
+
+```{r}
+#| label: fig-guesses
+#| fig-cap: "Each person's guess of the object's mass. The dashed line is the true mass."
+ggplot(guesses, aes(guess_g)) +
+  geom_dotplot(binwidth = 150, fill = "steelblue") +
+  geom_vline(aes(xintercept = true_mass_g), linetype = "dashed") +
+  labs(x = "Guess (g)", y = NULL) +
+  theme_minimal()
+```
+
+Which is closer to the truth: the mean or the median? What does the shape of the guesses tell you?
+
+## Summaries by group
+
+```{r}
+seeds |>
+  group_by(variety) |> # <1>
+  summarise(n = n(),
+            mean = mean(mass_g),
+            median = median(mass_g),
+            sd = sd(mass_g),
+            iqr = IQR(mass_g),
+            .groups = "drop") |>
+  arrange(desc(mean))
+```
+
+1. Everything after `group_by()` is computed within each variety.
+
+## Summaries and data together
+
+```{r}
+#| label: fig-summary
+#| fig-cap: "Seed mass by variety, with group means"
+ggplot(seeds, aes(reorder(variety, mass_g), mass_g)) +
+  geom_jitter(width = 0.15, alpha = 0.6) +
+  stat_summary(fun = mean, geom = "point", color = "red", size = 3) +
+  coord_flip() +
+  labs(x = "Variety", y = "Mass (g)") +
+  theme_minimal()
+```
+
+## Intuition: what does an outlier do?
+
+```{r}
+set.seed(5)
+x <- rnorm(20, mean = 50, sd = 5)
+c(mean = mean(x), median = median(x), sd = sd(x))
+
+x_out <- c(x, 120) # <1>
+c(mean = mean(x_out), median = median(x_out), sd = sd(x_out))
+```
+
+1. Add one extreme value.
+
+The median barely moves; the mean and SD move a lot.
+
+## Intuition: same mean, different spread
+
+```{r}
+#| label: fig-spread
+#| fig-cap: "Two groups with the same mean but different spread"
+spread_demo <- tibble(
+  group = rep(c("Low spread", "High spread"), each = 100),
+  value = c(rnorm(100, 50, 2), rnorm(100, 50, 10))
+)
+ggplot(spread_demo, aes(value, fill = group)) +
+  geom_density(alpha = 0.5) +
+  theme_minimal()
+```
+
+::: callout-note
+## Exercise 1
+Find the damaged seed in the class seed data (hint: look for an unusually low `mass_g` within its variety). Compute the mean and SD of `mass_g` for each variety with and without it. Which summary changed most, and which barely moved?
+:::
+
+::: callout-note
+## Exercise 2
+Simulate 30 values from a right-skewed distribution (`rexp(30)`). Compute the mean and median. Which better describes a "typical" value, and why?
+:::
+
+## Wrap-up
+
+Keep this file — the exercises feed directly into this week's [assignment](week05-assignment.qmd).

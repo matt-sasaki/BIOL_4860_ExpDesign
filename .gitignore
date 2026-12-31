@@ -9,3 +9,4 @@
 **/*.quarto_ipynb
 outside_material/*
 prep_notes/*
+course_material/*/*-prep.qmd

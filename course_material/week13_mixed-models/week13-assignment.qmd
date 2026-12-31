@@ -1,0 +1,55 @@
+---
+title: "Week 13 Assignment"
+subtitle: "Mixed-effects models"
+format: typst
+---
+
+Render this file to PDF and submit both the `.qmd` and the rendered `.pdf`, along with your Data Safari submission, via Canvas before Week 14's lecture (Monday). See the [syllabus](../../syllabus.qmd#assignments) for the late policy.
+
+**Note:** This week also includes a [Data Safari exercise](week13-data-safari.qmd) — a separate, short assignment. Both are due at the same time.
+
+```{r}
+library(tidyverse)
+library(here)
+library(lme4)
+library(lmerTest)
+library(marginaleffects)
+```
+
+**Part A: Pairing as a mixed model.** Using the built-in `sleep` data (rename `group` to `drug` first):
+
+1.  Run a paired t-test, then fit `lmer(extra ~ drug + (1 | ID))`, and use `avg_comparisons()` to get the drug effect. Do the estimates match?
+
+```{r}
+
+```
+
+**Part B: Nested structure.** Using the class radish seedling data (`week11-radish-seedlings.csv`; convert nothing, use `salt_pct` as numeric):
+
+2.  Plot individual seedling root lengths against `salt_pct`, colored by `light`, and facet by `team`.
+
+```{r}
+
+```
+
+3.  Fit a naive linear model `radicle_mm ~ salt_pct * light`, and a mixed model with `(1 | team/dish)`. Use `avg_comparisons()` to estimate the light effect in each, and compare the standard errors.
+
+```{r}
+
+```
+
+4.  Use `VarCorr()` to compare the dish and team variance components. In 2–3 sentences: what do they tell you, and why is the naive model's standard error too small? <!--# Include your answer below -->
+
+```{r}
+
+```
+
+**Part C: Design structure.**
+
+5.  A student measures 5 fish from each of 4 tanks (2 tanks per temperature treatment). What is the experimental unit for the temperature effect? How would you model it? <!--# Include your answer below -->
+
+6.  A researcher counts parasites in 6 fish from each of 10 ponds, in 3 lakes. What is the random-effects structure? Write the `lmer()` formula. <!--# Include your answer below -->
+
+7.  Each of 15 leaves is cut into 3 discs, and each disc is assigned to a different light condition. Are leaf and light nested or crossed? Write the formula. <!--# Include your answer below -->
+
+8.  In 2–3 sentences: what does `re.form = NA` change in `predictions()`? <!--# Include your answer below -->

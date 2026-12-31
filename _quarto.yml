@@ -7,41 +7,32 @@ project:
     - "!README.md"
     - "!templates/*.qmd"
     - "!prep_notes/*"
+    - "!course_material/*/*-prep.qmd"
     - "!outside_material/*"
     # ---- UNRELEASED CONTENT -------------------------------------------------
     # Each line below keeps one week (or project checkpoint) OFF the website.
-    # To release it, delete its line(s) and re-render. Everything is driven by
-    # these lines: files are not rendered or published, no template is copied,
-    # and schedule/assignments links to them turn into plain text
-    # (see scripts/build-templates.R and filters/hide-unreleased.lua).
-    - "!lectures/week02-*.qmd"
-    - "!assignments/week02-*.qmd"
-    - "!lectures/week03-*.qmd"
-    - "!assignments/week03-*.qmd"
-    - "!lectures/week04-*.qmd"
-    - "!assignments/week04-*.qmd"
-    - "!lectures/week05-*.qmd"
-    - "!assignments/week05-*.qmd"
-    - "!lectures/week06-*.qmd"
-    - "!assignments/week06-*.qmd"
-    - "!lectures/week07-*.qmd"
-    - "!assignments/week07-*.qmd"
-    - "!lectures/week09-*.qmd"
-    - "!assignments/week09-*.qmd"
-    - "!lectures/week10-*.qmd"
-    - "!assignments/week10-*.qmd"
-    - "!lectures/week11-*.qmd"
-    - "!assignments/week11-*.qmd"
-    - "!lectures/week12-*.qmd"
-    - "!assignments/week12-*.qmd"
-    - "!lectures/week13-*.qmd"
-    - "!assignments/week13-*.qmd"
-    - "!lectures/week14-*.qmd"
-    - "!assignments/week14-*.qmd"
-    - "!assignments/project-01-*.qmd"
-    - "!assignments/project-02-*.qmd"
-    - "!assignments/project-03-*.qmd"
-    - "!assignments/project-04-*.qmd"
+    # To release it, delete its line and re-render. Everything is driven by
+    # these lines: the week's files are not rendered or published, no template or
+    # data file is copied, and schedule/assignments links to them turn into plain
+    # text (see scripts/build-templates.R and filters/hide-unreleased.lua).
+    # The folder's topic (week04_visualization) can be renamed freely; only the
+    # week number (week04_) matters.
+    - "!course_material/week02_*/*.qmd"
+    - "!course_material/week03_*/*.qmd"
+    - "!course_material/week04_*/*.qmd"
+    - "!course_material/week05_*/*.qmd"
+    - "!course_material/week06_*/*.qmd"
+    - "!course_material/week07_*/*.qmd"
+    - "!course_material/week09_*/*.qmd"
+    - "!course_material/week10_*/*.qmd"
+    - "!course_material/week11_*/*.qmd"
+    - "!course_material/week12_*/*.qmd"
+    - "!course_material/week13_*/*.qmd"
+    - "!course_material/week14_*/*.qmd"
+    - "!course_material/project/project-01-*.qmd"
+    - "!course_material/project/project-02-*.qmd"
+    - "!course_material/project/project-03-*.qmd"
+    - "!course_material/project/project-04-*.qmd"
     # ---- end of unreleased content ------------------------------------------
   resources:
     - "templates/*.qmd"

@@ -1,0 +1,84 @@
+---
+title: "Principles of Experimental Design II"
+subtitle: "Week 3 · BIOL 4860/5860"
+format:
+  revealjs:
+    theme: [default, ../../partials/slides.scss]
+    slide-number: true
+    footer: "BIOL 4860/5860 — Experimental Design and Analysis"
+    transition: fade
+    chalkboard: 
+      theme: whiteboard
+      boardmarker-width: 3
+      grid: false
+---
+
+## Last week
+
+- Hypotheses need a mechanism, and must be testable and falsifiable
+- Experiments beat observation because we control the treatment
+- Control, randomization, replication, and blocking
+
+## Concept: what could go wrong?
+
+- Every design is a promise: *if this pattern appears, here is what caused it*
+- Today: how to draw that promise, how big to make it, and how it breaks
+
+## Sketching a design
+
+- A diagram forces you to name every unit, treatment, and measurement
+- We'll use simple flow charts (Mermaid), which render right in Quarto
+
+```{mermaid}
+flowchart LR
+  A[40 plots] -->|randomize| B[Control: 20 plots]
+  A -->|randomize| C[Amendment: 20 plots]
+  B --> D[Survival of seedlings per plot]
+  C --> D
+```
+
+## Activity: sketch a design from the literature
+
+1.  Pick a paper (or a design from your own lab)
+2.  In pairs, sketch the design on the board:
+    - What is the **experimental unit**?
+    - What are the **treatments**, and how are they assigned?
+    - What is **measured**, and how often?
+3.  Compare with another pair: did you draw the same thing?
+
+## Replication and sample size
+
+- More independent units → smaller standard errors → easier to detect a real effect
+- Power depends on the **effect size**, **variability**, **sample size**, and the **error rate** you accept
+- Increasing sample size is not the only way to gain power: reduce noise, use blocking, or measure more precisely
+- See Lakens, [*Improving Your Statistical Inferences*, ch. 8](https://lakens.github.io/statistical_inferences/08-samplesizejustification.html)
+
+## Logical fallacies, bias, and common mistakes
+
+- **Confounding:** treatment is tangled up with another variable
+- **Selection bias:** who or what ended up in each group
+- **Observer expectation:** you see what you expect to see
+- **Pseudoreplication:** treating non-independent measurements as independent
+- **Post hoc stories:** explaining the result after the fact
+
+## Activity: sampling bias with seeds
+
+- Each pair gets a tray of \~100 mixed dried seeds, laid out in a 10 × 10 grid
+- **Round 1:** hand-pick 10 seeds that look *typical*, and measure each one's length (mm)
+- **Round 2:** pick 10 seeds by random grid coordinates (dice, or `sample()` in R), and measure those
+- Post your two means on the board. Which round is closer to the true mean (measured by the instructor)? Which is more variable?
+- Why does "looks typical" go wrong?
+
+## Putting it together: a design checklist
+
+1.  What is the question? Is the hypothesis testable?
+2.  What is the experimental unit?
+3.  How are treatments assigned? (Randomize.)
+4.  How many units? (Justify it.)
+5.  What could confound the result? (Block, control, or blind.)
+6.  Does the planned analysis match the design?
+
+## This week
+
+- **Wednesday (tutorial):** wrangling data with the tidyverse: import, tidy, reshape, pivot, summarize
+- **Assignment:** sketch a design in Mermaid, and a wrangling exercise

@@ -1,0 +1,73 @@
+---
+title: "Exploratory Data Analysis II: Data Summaries"
+subtitle: "Week 5 · BIOL 4860/5860"
+format:
+  revealjs:
+    theme: [default, ../../partials/slides.scss]
+    slide-number: true
+    footer: "BIOL 4860/5860 — Experimental Design and Analysis"
+    transition: fade
+    chalkboard: 
+      theme: whiteboard
+      boardmarker-width: 3
+      grid: false
+---
+
+## Last week
+
+- Look at the structure, each variable, then relationships
+- Today: how to *summarize* what you see, in numbers
+
+## Concept: a summary is a choice
+
+- A summary compresses many values into one or two numbers
+- Every summary throws something away
+- The skill is knowing what each summary keeps, and what it hides
+
+## Activity: guess the mass
+
+- Look at the mystery object at the front of the room (no touching!)
+- Write down your private guess of its mass in grams, then add it to the board
+- Before we reveal the true mass: compute the mean and median of the guesses. Which is closer to the truth?
+- Now suppose one person guessed 10 times too high. What moves, and what doesn't?
+
+## Measures of center
+
+- **Mean:** the balance point; sensitive to extreme values
+- **Median:** the middle value; resistant to extremes
+- **Mode:** the most common value
+- When they disagree, the distribution is probably skewed
+
+## Measures of spread
+
+- **Range:** max − min; depends on two values only
+- **Interquartile range (IQR):** the middle 50% of the data
+- **Variance and standard deviation:** typical distance from the mean
+- A boxplot shows the median, IQR, and outliers at a glance
+
+## Interpreting summary statistics
+
+``` r
+iris |>
+  group_by(Species) |> # <1>
+  summarise(mean = mean(Sepal.Length), # <2>
+            sd = sd(Sepal.Length),
+            n = n())
+```
+
+1. Split the rows by species.
+2. Compute one row of summary numbers per species.
+
+- Always report **n** with any mean and SD
+- A mean without a spread is half a result
+
+## Heavy on the visuals
+
+- Mean ± SD on a bar chart hides the data
+- Show the points, the boxplot, or both
+- If a summary and a plot disagree, trust the plot and investigate
+
+## This week
+
+- **Wednesday (tutorial):** exploratory data analysis and visualization II: summarizing by group, and building intuition with simulated data
+- **Assignment:** summaries and plots for a new dataset

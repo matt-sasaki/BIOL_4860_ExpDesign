@@ -1,0 +1,147 @@
+---
+title: "Week 7 Tutorial: Group Comparisons"
+subtitle: "Wednesday tutorial · t-test, ANOVA, chi-square, and robust alternatives"
+toc: true
+---
+
+## Goals
+
+-   Choose between a *t*-test, ANOVA, and chi-square test based on the question and the data
+-   Fit each in R and check the assumptions
+-   Use robust alternatives when assumptions fail
+-   Connect the test back to the design question: how many groups, how many replicates, what's the experimental unit?
+
+## Setup
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(car) # <1>
+library(palmerpenguins) # <2>
+```
+
+1. Provides `leveneTest()` for comparing variances.
+2. Measurements of three penguin species near Palmer Station, Antarctica (`penguins`). Install it once with `install.packages("palmerpenguins")`.
+
+## Case study 1: two groups (t-test)
+
+**Hypothesis:** Adelie and Gentoo penguins differ in mean flipper length. **Design:** an *observational* comparison of two independent groups (`penguins`). Nobody assigned penguins to species, so this is a comparison, not an experiment.
+
+```{r}
+two_sp <- penguins |>
+  filter(species %in% c("Adelie", "Gentoo")) |>
+  drop_na(flipper_length_mm) |>
+  mutate(species = droplevels(species))
+two_sp |>
+  group_by(species) |>
+  summarize(n = n(), mean = mean(flipper_length_mm), sd = sd(flipper_length_mm))
+```
+
+```{r}
+t.test(flipper_length_mm ~ species, data = two_sp) # <1>
+```
+
+1. By default R runs **Welch's** t-test, which does not assume equal variances.
+
+::: callout-note
+## Exercise 1
+The built-in `sleep` data record extra sleep for 10 patients, each given both drugs (look at the `ID` column). Run `t.test(extra ~ group, data = sleep)` and then repeat with `paired = TRUE`. Which is the appropriate analysis, and why? How does the p-value change?
+:::
+
+## Case study 2: three groups (ANOVA)
+
+**Hypothesis:** mean body mass differs among the three penguin species. **Design:** three independent groups of unequal size (`penguins`).
+
+```{r}
+pen <- penguins |> drop_na(body_mass_g)
+m1 <- aov(body_mass_g ~ species, data = pen)
+summary(m1)
+```
+
+```{r}
+#| label: fig-diagnostics
+#| fig-cap: "Residual diagnostics for the penguin body-mass ANOVA"
+par(mfrow = c(1, 2))
+plot(m1, which = c(1, 2))
+```
+
+```{r}
+leveneTest(body_mass_g ~ species, data = pen)
+```
+
+```{r}
+TukeyHSD(m1) # <1>
+```
+
+1. Tukey's test compares every pair of groups, and corrects for doing so.
+
+::: callout-note
+## Exercise 2
+Report the ANOVA result (F, df, p) in one sentence suitable for a results section, and state which pairwise comparisons (if any) are significant after Tukey correction.
+:::
+
+## Chi-square: counts in categories
+
+**Hypothesis:** the three penguin species are distributed differently across the three islands.
+
+```{r}
+island_tab <- table(penguins$species, penguins$island)
+island_tab
+chisq.test(island_tab)
+chisq.test(island_tab)$expected # <1>
+```
+
+1. Check that every expected count is at least 5 (some are below 5 here, so treat the p-value with caution, and compare with `fisher.test(island_tab, simulate.p.value = TRUE)`).
+
+For a small 2×2 table, where the chi-square approximation is weaker, we can also use Fisher's exact test. **Hypothesis:** cold stratification changes the proportion of seeds that germinate.
+
+```{r}
+germ <- matrix(c(30, 10, 18, 22), nrow = 2, byrow = TRUE,
+               dimnames = list(treatment = c("Stratified", "Control"),
+                               germinated = c("Yes", "No")))
+germ
+```
+
+```{r}
+chisq.test(germ, correct = FALSE)
+chisq.test(germ, correct = FALSE)$expected
+```
+
+## Robust alternatives
+
+```{r}
+# Unequal variances: Welch's ANOVA
+oneway.test(body_mass_g ~ species, data = pen, var.equal = FALSE)
+```
+
+```{r}
+# Skewed data or outliers: rank-based tests
+kruskal.test(body_mass_g ~ species, data = pen)
+wilcox.test(extra ~ group, data = sleep, exact = FALSE)
+```
+
+```{r}
+# Small counts: Fisher's exact test
+fisher.test(germ)
+```
+
+::: callout-note
+## Exercise 3
+Do the robust tests lead to the same conclusion as the classic ones for the penguin body masses? What does it mean when they agree?
+:::
+
+## From test to design
+
+::: callout-note
+## Exercise 4
+You want to know whether three fertilizer doses affect tomato yield. You have access to one greenhouse with 18 pots on a single bench.
+
+a.  What is the experimental unit?
+b.  Propose a randomization scheme for assigning doses to pots.
+c.  If you suspect a light gradient across the bench, how would you change the design? (Hint: think about blocks.)
+d.  Which test from this tutorial would you use to analyze the resulting data, assuming no blocking?
+:::
+
+## Wrap-up
+
+Keep this file — the exercises feed directly into this week's [assignment](week07-assignment.qmd), which also includes a [Data Safari exercise](week07-data-safari.qmd).

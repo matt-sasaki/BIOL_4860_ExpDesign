@@ -1,0 +1,81 @@
+---
+title: "Multiple Linear Regression"
+subtitle: "Week 11 · BIOL 4860/5860"
+format:
+  revealjs:
+    theme: [default, ../../partials/slides.scss]
+    slide-number: true
+    footer: "BIOL 4860/5860 — Experimental Design and Analysis"
+    transition: fade
+    chalkboard: 
+      theme: whiteboard
+      boardmarker-width: 3
+      grid: false
+---
+
+## Last week
+
+- A t-test, ANOVA, and a regression are all `lm()` with one predictor
+- Today: **more than one predictor**: the models real experiments need
+
+## Concept: regression with multiple factors
+
+- Biological outcomes rarely depend on one thing
+- We want the effect of each predictor, **holding the others constant**
+- `lm(y ~ x1 + x2)` or `lm(y ~ A + B)`
+
+## Activity: set up the radish experiment
+
+- **Question:** do salt and light affect radish seed germination and early root growth, and does the effect of one depend on the other?
+- Each group draws 4 of the 8 treatment cards (4 salt levels × light/dark). Each card is one **dish**
+- Per dish: filter paper in a petri dish, 10 radish seeds, 5 mL of the salt solution (0, 0.5, 1, or 2%), a label with group + treatment
+- Light dishes go on the windowsill, dark dishes in the box. We'll measure on Wednesday: how many seeds germinated, and the root length of each seedling (mm)
+- **Before we measure:** predict the effect of salt, the effect of light, and whether one depends on the other
+
+## Problems with using many t-tests
+
+- Six groups means 15 pairwise t-tests, each with a 5% false-positive rate
+- Separate tests ignore what the other predictors explain
+- A single model uses all the data to estimate the noise, with one coherent set of assumptions
+
+## Reading a multiple regression
+
+- Each coefficient is the effect of one predictor, **with the others held fixed**
+- Adding a predictor can change another's coefficient (confounding, correlated predictors)
+- `marginaleffects` still answers the questions in the units of the data:
+  - `avg_slopes(m)`: the slope of each predictor
+  - `avg_comparisons(m)`: the difference between groups
+
+## Type I, II, and III ANOVA
+
+- With **balanced** data, the order of terms doesn't matter
+- With **unbalanced** data, how we partition the variation does:
+  - **Type I:** sequential; each term after the ones before it
+  - **Type II:** each term after all others, ignoring interactions
+  - **Type III:** each term after all others, including interactions
+- In R: `anova(m)` is Type I; `car::Anova(m, type = 2)` or `type = 3`
+
+## Interactions
+
+- `y ~ A * B` means `y ~ A + B + A:B`
+- "Does the effect of A depend on B?" is a question about `A:B`
+- With an interaction, "the effect of A" has no single value
+
+## Effect sizes, part II
+
+- With interactions, report effects **conditional** on the other predictor
+- `avg_comparisons(m, variables = "A", by = "B")`: the effect of A at each level of B
+- `avg_slopes(m, variables = "x", by = "group")`: the slope within each group
+- Standardized: divide by the residual SD
+
+## Multi-factorial experiments
+
+- **One-factor-at-a-time** designs can never reveal an interaction
+- **Full factorial:** every combination of levels; efficient and tells you about interactions
+- **Space-filling** and fractional designs: when there are too many combinations to run them all
+- The design decides which model you can fit
+
+## This week
+
+- **Wednesday (tutorial):** fit multiple regressions with and without interactions, and calculate and interpret effect sizes
+- **Assignment:** due this week

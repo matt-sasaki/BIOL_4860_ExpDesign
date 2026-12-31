@@ -1,0 +1,72 @@
+---
+title: "Exploratory Data Analysis III: Distributions"
+subtitle: "Week 6 · BIOL 4860/5860"
+format:
+  revealjs:
+    theme: [default, ../../partials/slides.scss]
+    slide-number: true
+    footer: "BIOL 4860/5860 — Experimental Design and Analysis"
+    transition: fade
+    chalkboard: 
+      theme: whiteboard
+      boardmarker-width: 3
+      grid: false
+---
+
+## Last week
+
+- Summaries: center and spread
+- Today: the **distribution** that generates the data, and the **parameters** that describe it
+
+## Concept: summaries point to a distribution
+
+- A distribution says which values are likely
+- The summaries we compute are estimates of the distribution's *parameters*
+- Different types of data come from different families of distributions
+
+## Variance, SD, and standard error
+
+- **Variance / SD:** how spread out the *observations* are
+- **Standard error (SE):** how uncertain our *estimate of the mean* is
+- $SE = SD / \sqrt{n}$
+- SD describes the data; SE describes the estimate. More data shrinks SE, not SD
+
+## Activity: seeds in batches
+
+- Each group weighs 5 seeds at a time (grams, two decimals), and repeats for 10 batches. Record each seed's mass
+- Compute the **SD of the individual seed masses**, and the **SD of the 10 batch means**
+- Pool every group's batch means on the board
+- How spread out are the *means*, compared to the individual seeds? Predict the ratio before you compute it
+
+## Types of distributions and their parameters
+
+| Distribution | Data | Parameters |
+|----|----|----|
+| Normal | Continuous, symmetric | mean, SD |
+| Binomial | Successes out of *n* trials | *n*, probability |
+| Poisson | Counts | rate (mean = variance) |
+| Exponential | Waiting times | rate |
+| Uniform | Equal chance across a range | min, max |
+
+## The normal distribution
+
+- Symmetric, bell-shaped, described by the mean and SD
+- About 68% of values within 1 SD, 95% within 2 SD
+- Many statistics are approximately normal when *n* is large (the central limit theorem)
+
+## Using distributions to summarize data
+
+``` r
+x <- rnorm(100, mean = 20, sd = 3) # <1>
+quantile(x, c(0.025, 0.5, 0.975)) # <2>
+```
+
+1. Draw 100 random values from a normal distribution.
+2. The middle 95% of the values.
+
+- A confidence interval describes the **mean**; a prediction or reference interval describes **individuals**
+
+## This week
+
+- **Wednesday (tutorial):** exploratory data analysis and visualization III: simulating distributions, SD vs. SE
+- **Assignment:** simulate, summarize, and interpret

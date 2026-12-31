@@ -1,0 +1,129 @@
+---
+title: "Week 6 Tutorial: Exploratory Data Analysis and Visualization III"
+subtitle: "Wednesday tutorial · distributions, SD, and SE"
+toc: true
+---
+
+## Goals
+
+- Simulate data from several distributions, and recognize their shapes
+- Distinguish SD from SE
+- See the central limit theorem happen
+
+## Setup
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(here) # paths start from the project folder
+set.seed(6)
+batches <- read_csv(here("data", "week06-seed-batches.csv")) # <1>
+```
+
+1. Monday's seed-batch data (download [here](../../templates/week06-seed-batches.csv); save it in your project's `data/` folder). One row is one seed; `team` and `batch` identify which 5-seed batch it was weighed in. The posted file is a placeholder until the class data are uploaded.
+
+## Common distributions
+
+```{r}
+#| label: fig-dists
+#| fig-cap: "Four common distributions"
+n <- 1000
+dists <- tibble(
+  normal = rnorm(n, mean = 20, sd = 3),
+  binomial = rbinom(n, size = 20, prob = 0.3),
+  poisson = rpois(n, lambda = 4),
+  exponential = rexp(n, rate = 0.5)
+) |>
+  pivot_longer(everything(), names_to = "distribution", values_to = "value")
+
+ggplot(dists, aes(value)) +
+  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  facet_wrap(~distribution, scales = "free") +
+  theme_minimal()
+```
+
+## SD vs. SE
+
+```{r}
+x <- rnorm(25, mean = 50, sd = 8)
+c(sd = sd(x), se = sd(x) / sqrt(length(x))) # <1>
+```
+
+1. SE shrinks with the square root of the sample size.
+
+```{r}
+#| label: fig-se
+#| fig-cap: "SD stays flat, SE shrinks, as sample size grows"
+sizes <- c(5, 10, 20, 50, 100, 500)
+map_dfr(sizes, \(n) {
+  x <- rnorm(n, 50, 8)
+  tibble(n = n, SD = sd(x), SE = sd(x) / sqrt(n))
+}) |>
+  pivot_longer(c(SD, SE), names_to = "statistic") |>
+  ggplot(aes(n, value, color = statistic)) +
+  geom_line() +
+  geom_point() +
+  scale_x_log10() +
+  theme_minimal()
+```
+
+## Our seed batches
+
+Each row is one seed's mass. We weighed seeds five at a time, so we can compare the spread of **single seeds** with the spread of **batch means**.
+
+```{r}
+single <- batches |> summarise(sd_single = sd(mass_g))
+batch_means <- batches |>
+  group_by(team, batch) |>
+  summarise(mean_mass = mean(mass_g), .groups = "drop")
+c(single, sd_of_batch_means = sd(batch_means$mean_mass),
+  predicted_se = single$sd_single / sqrt(5)) # <1>
+```
+
+1. If batch means vary only by sampling, their SD should be close to the single-seed SD divided by $\sqrt{5}$.
+
+```{r}
+#| label: fig-batches
+#| fig-cap: "Single seeds (top) vs. means of 5 seeds (bottom), same scale"
+bind_rows(
+  batches |> transmute(kind = "Single seeds", mass_g),
+  batch_means |> transmute(kind = "Batch means (n = 5)", mass_g = mean_mass)
+) |>
+  ggplot(aes(mass_g)) +
+  geom_histogram(bins = 25, fill = "steelblue", color = "white") +
+  facet_wrap(~kind, ncol = 1) +
+  theme_minimal()
+```
+
+## The sampling distribution of the mean
+
+```{r}
+#| label: fig-clt
+#| fig-cap: "Means of skewed samples are approximately normal"
+means <- replicate(2000, mean(rexp(30, rate = 1))) # <1>
+ggplot(tibble(means), aes(means)) +
+  geom_histogram(bins = 40, fill = "steelblue", color = "white") +
+  theme_minimal()
+```
+
+1. Draw 30 values from a skewed distribution, take the mean, and repeat 2,000 times.
+
+The raw data are skewed, but the means are close to normal, and their spread is about $1/\sqrt{30}$.
+
+```{r}
+c(sd_of_means = sd(means), predicted_se = 1 / sqrt(30))
+```
+
+::: callout-note
+## Exercise 1
+Repeat the sampling-distribution simulation with samples of size 5 and size 100. How does the spread of the means change? Compare your answer to what happened in the seed-batch data.
+:::
+
+::: callout-note
+## Exercise 2
+Which distribution would you use for: (a) the number of seeds that germinate out of 50 sown, (b) the number of aphids on a leaf, (c) body mass of adult mice? Explain.
+:::
+
+## Wrap-up
+
+Keep this file — the exercises feed directly into this week's [assignment](week06-assignment.qmd).

@@ -1,0 +1,45 @@
+---
+title: "Week 2 Assignment"
+subtitle: "Principles of experimental design I; basics of R"
+format: typst
+---
+
+Complete this after Wednesday's tutorial. Render this file to PDF and submit both the `.qmd` and the rendered `.pdf` via Canvas before Week 3's lecture (Monday). See the [syllabus](../../syllabus.qmd#assignments) for the late policy.
+
+## Part 1: Hypothesis exercise
+
+Using the [spurious correlations](https://www.tylervigen.com/spurious-correlations) site, pick one chart you did not use in class.
+
+1.  Name the two variables. <!--# Include your answer below -->
+
+2.  Write a hypothesis that links them, including a **mechanism**. <!--# Include your answer below -->
+
+3.  Explain why your hypothesis is **testable** and **falsifiable**: what result would count against it? <!--# Include your answer below -->
+
+4.  Describe, in 3–4 sentences, an experiment (not an observational comparison) that could test it, including the experimental unit and the treatment. <!--# Include your answer below -->
+
+## Part 2: Basics of R
+
+1.  Create a numeric vector `body_mass` with 6 values and a character vector `species` with 6 labels (two species).
+
+```{r}
+
+```
+
+2.  Use `class()` and `str()` to report the data type of each. Then use a logical test to find which animals weigh more than the mean.
+
+```{r}
+
+```
+
+3.  Convert `species` to a factor, and print its levels.
+
+```{r}
+
+```
+
+4.  Combine the two into a tibble, and describe in one sentence what each row represents. <!--# Include your answer below -->
+
+```{r}
+
+```

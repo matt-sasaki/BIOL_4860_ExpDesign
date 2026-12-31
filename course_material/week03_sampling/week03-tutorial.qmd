@@ -1,0 +1,146 @@
+---
+title: "Week 3 Tutorial: Data Wrangling with the Tidyverse"
+subtitle: "Wednesday tutorial · import, tidy, reshape, pivot, summarize"
+toc: true
+---
+
+## Goals
+
+- Import data from `.csv` and inspect it before doing anything else
+- Practice the core `dplyr` verbs, and summarize by group
+- Reshape data with `pivot_longer()` and `pivot_wider()`
+
+## Setup
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(here) # paths start from the project folder
+```
+
+## Import and preview
+
+We'll simulate writing out and reading back a small dataset, since you won't always start with your own `.csv`. In your own work, replace this with `read_csv("data/your_file.csv")`.
+
+```{r}
+set.seed(42)
+growth_wide <- tibble(
+  plant_id = 1:12,
+  treatment = rep(c("Control", "Fertilizer"), each = 6),
+  height_wk1 = round(rnorm(12, 10, 1), 1),
+  height_wk2 = round(rnorm(12, 14, 1.5), 1),
+  height_wk3 = round(rnorm(12, 18, 2), 1)
+)
+
+tmp <- tempfile(fileext = ".csv")
+write_csv(growth_wide, tmp)
+growth_wide <- read_csv(tmp) # <1>
+```
+
+1. `read_csv()` reads a file into a tibble. Always look before you touch.
+
+```{r}
+glimpse(growth_wide)
+summary(growth_wide)
+```
+
+## Core dplyr verbs
+
+```{r}
+growth_wide |>
+  filter(treatment == "Fertilizer") |> # <1>
+  select(plant_id, height_wk3) |> # <2>
+  arrange(desc(height_wk3)) # <3>
+```
+
+1. Keep some rows.
+2. Keep some columns.
+3. Sort.
+
+```{r}
+growth_wide |>
+  mutate(growth_wk1_to_wk3 = height_wk3 - height_wk1) |> # <1>
+  group_by(treatment) |> # <2>
+  summarise(mean_growth = mean(growth_wk1_to_wk3), n = n(), .groups = "drop") # <3>
+```
+
+1. Add or change a column.
+2. Split the data by group.
+3. Collapse each group to a summary.
+
+## Tidy data: wide → long
+
+Most statistical models in R expect **long/tidy** data: one row per observation, not one row per subject with repeated-measure columns.
+
+```{r}
+growth_long <- growth_wide |>
+  pivot_longer(
+    cols = starts_with("height_wk"),
+    names_to = "week",
+    names_prefix = "height_wk",
+    values_to = "height"
+  ) |>
+  mutate(week = as.integer(week))
+
+growth_long
+```
+
+```{r}
+#| label: fig-growth
+#| fig-cap: "Plant height over time by treatment"
+ggplot(growth_long, aes(week, height, group = plant_id, color = treatment)) +
+  geom_line(alpha = 0.5) +
+  geom_point() +
+  theme_minimal()
+```
+
+## Long → wide
+
+```{r}
+growth_long |>
+  pivot_wider(names_from = week, values_from = height, names_prefix = "wk_")
+```
+
+## Combining tables
+
+```{r}
+site_info <- tibble(treatment = c("Control", "Fertilizer"),
+                    bench = c("north", "south"))
+growth_long |>
+  left_join(site_info, by = "treatment") |>
+  head()
+```
+
+::: callout-note
+## Exercise 1
+Add a column `total_growth` to `growth_wide` (week 3 height minus week 1 height) and identify the plant with the largest total growth in each treatment group, using `slice_max()`.
+:::
+
+::: callout-note
+## Exercise 2
+Why does it matter, for later statistical modeling, whether your data are in wide or long format? Answer in 2–3 sentences, referencing the concept of the experimental/observational unit.
+:::
+
+## Our sampling data
+
+On Monday each pair picked 10 seeds by hand ("typical"), and 10 at random, and measured them. Download the [sampling data](../../templates/week03-seed-sampling.csv) and the [true mean](../../templates/week03-seed-truth.csv) (the posted files are placeholders until the class data are uploaded), and save them in your project's `data/` folder.
+
+```{r}
+sampling <- read_csv(here("data", "week03-seed-sampling.csv"))
+truth <- read_csv(here("data", "week03-seed-truth.csv"))$true_mean_length_mm
+sampling |>
+  group_by(method, pair) |>
+  summarise(mean_len = mean(length_mm), .groups = "drop") |>
+  group_by(method) |>
+  summarise(mean_of_means = mean(mean_len), sd_of_means = sd(mean_len),
+            bias = mean_of_means - truth)
+```
+
+::: callout-note
+## Exercise 3
+Which method was biased, and in which direction? Which was more variable? Explain, in terms of how people choose "typical" seeds, why a method can be both precise and wrong.
+:::
+
+## Wrap-up
+
+Keep this file — the exercises here feed directly into this week's [assignment](week03-assignment.qmd). Next week we begin exploratory data analysis.
