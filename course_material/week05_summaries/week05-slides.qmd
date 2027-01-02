@@ -55,8 +55,8 @@ iris |>
             n = n())
 ```
 
-1. Split the rows by species.
-2. Compute one row of summary numbers per species.
+1.  Split the rows by species.
+2.  Compute one row of summary numbers per species.
 
 - Always report **n** with any mean and SD
 - A mean without a spread is half a result

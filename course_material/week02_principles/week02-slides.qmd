@@ -15,12 +15,32 @@ format:
 
 ## Concept: how do we know things?
 
-- You observe that plants near a stream look healthier
-- Which of these would convince you that the stream *causes* it?
-  - A. More photos of healthy plants near the stream
-  - B. A statistical test on measurements from 50 plants
-  - C. Moving some plants to the stream, and others away, at random
-- Discuss with a neighbor for two minutes
+- You observe that plants on South Campus look healthier than the plants on North Campus
+- Which of these would convince you that the campus location *causes* the differences?
+  - A. More photos of plants on the two campuses
+  - B. Quantitative measurements from 50 plants on each campus
+  - C. Moving some plants to the opposite campus, at random
+- Think-pair-share
+- What are some of the other questions that naturally come up?
+  - Are the same species present?
+  - What is it about the two campuses? Does this generalize across other systems?
+  - What's happening at the molecular level?
+
+## Observational studies vs. experiments
+
+|   | Observational | Experiment |
+|----|----|----|
+| Who decides the treatment? | Nature (or the subject) | The researcher |
+| Can we claim causation? | Rarely | Yes, if designed well |
+| Main threat | Confounding | Poor control, low replication, bias |
+
+## Experimental Cycle
+
+PPDAC from Spiegelhalter
+
+This week focuses on hypotheses and the central principles of experimental design.
+
+Next week focuses on communicating these designs, replication and sample size, and bias.
 
 ## Find your unicorn
 
@@ -29,22 +49,50 @@ format:
   1.  A **mechanism**: *why* would this be true?
   2.  It is **testable**: you could collect data that bears on it
   3.  It is **falsifiable**: some result would show it is wrong
-- "Unicorns exist" is easy to state, and impossible to falsify; the converse (Unicorns do not exist) can easily be falsified
+- "Unicorns exist" is easy to state, and impossible to falsify; the converse (Unicorns do not exist) is just as easy to state, but can easily be falsified
 
 ## Activity: hypotheses from spurious correlations
 
 1.  Open [tylervigen.com/spurious-correlations](https://www.tylervigen.com/spurious-correlations) and pick one chart
 2.  Write a hypothesis that links the two variables. It must include a **mechanism**, and be **testable** and **falsifiable**
 3.  Swap with a neighbor: can they think of a result that would falsify it?
-4.  What would an *experiment* look like, as opposed to this observational pattern?
+4.  These are observational patterns - What would an *experiment* look like to test your hypothesis?
 
-## Observational studies vs. experiments
+## Experimental "Design"
 
-|   | Observational | Experiment |
-|----|----|----|
-| Who decides the treatment? | Nature (or the subject) | The researcher |
-| Can we claim causation? | Rarely | Yes, if designed well |
-| Main threat | Confounding | Poor control, low replication |
+The logical structure of an experiment
+
+- a set of treatments
+
+- a specification of the experimental units (animals, cell lines, and samples)
+
+- a procedure for assigning treatments to units
+
+- a specification of the response units and the quantity to be measured as a response
+
+## Language of Experimental Design
+
+Experiment
+
+Treatment
+
+Response
+
+## Validity
+
+***Is the system even capable of providing a relevant answer to the question?***
+
+Internal
+
+- Soundness of the scientific rationale, statistical properties such as precision of estimates, and the measures taken against the risk of bias
+
+External
+
+- Replicability and the generalizability of inferences
+
+## Picking a model system
+
+Krogh vs. Inverse Krogh
 
 ## The core principles
 

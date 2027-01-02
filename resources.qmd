@@ -1,0 +1,13 @@
+---
+title: "Useful Resources"
+page-layout: full
+toc: false
+---
+
+I've collected materials here that might be of interest / useful to folks that want to dive a little deeper into some of these topics we cover in this course.
+
+## Recommended Books
+
+- David Spiegelhalter. 2019. *The Art of Statistics: How to Learn from Data*. New York: Basic Books.
+
+- A.J. Underwood. 1997. *Experiments in Ecology: Their Logical Design and Interpretation Using Analysis of Variance*. Cambridge: Cambridge University Press.

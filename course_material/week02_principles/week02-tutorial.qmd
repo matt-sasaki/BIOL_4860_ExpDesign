@@ -29,9 +29,9 @@ sqrt(81)
 log(100)
 ```
 
-1. R follows the usual order of operations.
-2. Integer division.
-3. The remainder.
+1.  R follows the usual order of operations.
+2.  Integer division.
+3.  The remainder.
 
 ## Objects
 
@@ -41,17 +41,17 @@ mean_height <- 13.7
 n_plants * mean_height
 ```
 
-1. `<-` assigns a value to a name. Names are case-sensitive.
+1.  `<-` assigns a value to a name. Names are case-sensitive.
 
 ## Data types
 
-| Type | Example | Used for |
-|---|---|---|
-| numeric (`double`) | `3.14` | Measurements |
-| integer | `5L` | Counts |
-| character | `"control"` | Labels, text |
-| logical | `TRUE` | Yes/no tests |
-| factor | `factor("A")` | Categories with levels |
+| Type               | Example       | Used for               |
+|--------------------|---------------|------------------------|
+| numeric (`double`) | `3.14`        | Measurements           |
+| integer            | `5L`          | Counts                 |
+| character          | `"control"`   | Labels, text           |
+| logical            | `TRUE`        | Yes/no tests           |
+| factor             | `factor("A")` | Categories with levels |
 
 ```{r}
 class(3.14)
@@ -72,9 +72,9 @@ body_mass[2] # <3>
 mean(body_mass)
 ```
 
-1. `c()` combines values.
-2. Comparisons apply to every element.
-3. Brackets select by position.
+1.  `c()` combines values.
+2.  Comparisons apply to every element.
+3.  Brackets select by position.
 
 Mixing types forces R to pick one:
 
@@ -91,7 +91,7 @@ levels(treatment)
 table(treatment)
 ```
 
-1. The first level is the **reference level** in statistical models. We'll rely on that later in the course.
+1.  The first level is the **reference level** in statistical models. We'll rely on that later in the course.
 
 ## Data frames
 
@@ -110,17 +110,19 @@ d$body_mass
 round(3.14159, digits = 2) # <1>
 ```
 
-1. Arguments can be named, which makes code easier to read.
+1.  Arguments can be named, which makes code easier to read.
 
 Type `?round` in the console to open a function's documentation. Read the "Usage" and "Examples" sections first.
 
 ::: callout-note
 ## Exercise 1
+
 Create a character vector `site` with 6 values (two sites, three plants each) and a numeric vector `height`. Combine them into a tibble, and compute the mean height of the plants at each site (hint: `d$height[d$site == "..."]`).
 :::
 
 ::: callout-note
 ## Exercise 2
+
 What does `class()` say about `c(1, 2, "3")`? Why? What would you expect `mean()` of that vector to do?
 :::
 
